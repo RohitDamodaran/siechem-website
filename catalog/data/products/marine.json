@@ -249,979 +249,6 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/a41b9096f6-3d.jpg?v=1795604911249"
     },
     {
-      "id": "6c6bbccd96",
-      "family": "marine",
-      "name": "RFA-FRHF Marine Cable",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm2 Per Conductor",
-        "Outer Diameter in mm approx.",
-        "Copper Index",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "",
-          "Kg/Km",
-          ""
-        ],
-        [
-          "331 08 01",
-          "1 x 2 x 0.75",
-          "8.42",
-          "13.06",
-          "79"
-        ],
-        [
-          "332 08 01",
-          "1 x 4 x 0.75",
-          "9.76",
-          "26.12",
-          "115"
-        ],
-        [
-          "331 08 02",
-          "2 x 2 x 0.75",
-          "12.29",
-          "26.12",
-          "140"
-        ],
-        [
-          "331 08 04",
-          "4 x 2 x 0.75",
-          "14.16",
-          "52.23",
-          "202"
-        ],
-        [
-          "331 08 07",
-          "7 x 2 x 0.75",
-          "16.93",
-          "91.40",
-          "300"
-        ],
-        [
-          "331 08 08",
-          "8 x 2 x 0.75",
-          "18.93",
-          "104.46",
-          "341"
-        ],
-        [
-          "331 08 10",
-          "10 x 2 x 0.75",
-          "21.78",
-          "130.58",
-          "429"
-        ],
-        [
-          "331 08 12",
-          "12 x 2 x 0.75",
-          "22.49",
-          "156.69",
-          "482"
-        ],
-        [
-          "331 08 14",
-          "14 x 2 x 0.75",
-          "23.80",
-          "182.81",
-          "550"
-        ],
-        [
-          "331 08 19",
-          "19 x 2 x 0.75",
-          "26.62",
-          "248.10",
-          "704"
-        ],
-        [
-          "331 08 24",
-          "24 x 2 x 0.75",
-          "31.47",
-          "313.38",
-          "897"
-        ]
-      ],
-      "catalogueNo": "331/332",
-      "info": {
-        "features": [
-          "Flame retardant : IEC - 60332-1-2",
-          "Fire resistant : IEC 60331-21",
-          "Halogen free : IEC 60754 series",
-          "Smoke emission : IEC 61034 series"
-        ],
-        "technical": [
-          "Temperature Range : - 40⁰C to +120⁰C",
-          "Rated Voltage (U₀/U) : 150/250V (300V)"
-        ],
-        "application": [
-          "Fixed installations on ships",
-          "(EMC) Minimizes radio interferences",
-          "and electrical influences"
-        ],
-        "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 2",
-          "Insulation : Mica tape & Cross Linked Polyethylene",
-          "Bedding : Separator tape",
-          "Screen : Drain wire tinned copper & aluminium polyester tape coverage 100%",
-          "Sheath :  Cross Linked Polyolefin, standard colour Orange, Other colours on request"
-        ]
-      }
-    },
-    {
-      "id": "23cbd60f2c",
-      "family": "marine",
-      "name": "LKEM-HF Marine Cable",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm2 Per Conductor",
-        "Outer Diameter in mm approx.",
-        "Copper Index",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "",
-          "Kg/Km",
-          ""
-        ],
-        [
-          "318 08 XX*",
-          "1C x 0.75",
-          "2.74",
-          "6.40",
-          "14"
-        ],
-        [
-          "318 10 XX",
-          "1C x 1.0",
-          "2.91",
-          "8.53",
-          "16"
-        ],
-        [
-          "318 13 XX",
-          "1C x 1.5",
-          "3.19",
-          "12.80",
-          "22"
-        ],
-        [
-          "318 16 XX",
-          "1C x 2.5",
-          "3.65",
-          "21.34",
-          "32"
-        ],
-        [
-          "318 19 XX",
-          "1C x 4",
-          "4.2",
-          "34.14",
-          "47"
-        ],
-        [
-          "318 23 XX",
-          "1C x 6",
-          "4.79",
-          "51.21",
-          "66"
-        ],
-        [
-          "318 27 XX",
-          "1C x 10",
-          "5.72",
-          "85.34",
-          "104"
-        ],
-        [
-          "318 28 XX",
-          "1C x 16",
-          "7.21",
-          "132.28",
-          "162"
-        ],
-        [
-          "318 30 XX",
-          "1C x 25",
-          "9.1",
-          "206.69",
-          "254"
-        ],
-        [
-          "318 32 XX",
-          "1C x 35",
-          "10.51",
-          "289.37",
-          "349"
-        ],
-        [
-          "318 34 XX",
-          "1C x 50",
-          "12.63",
-          "413.39",
-          "501"
-        ],
-        [
-          "318 37 XX",
-          "1C x 70",
-          "15",
-          "578.74",
-          "701"
-        ],
-        [
-          "318 38 XX",
-          "1C x 95",
-          "17.04",
-          "785.43",
-          "939"
-        ],
-        [
-          "318 41 XX",
-          "1C x 120",
-          "18.9",
-          "992.12",
-          "1172"
-        ]
-      ],
-      "catalogueNo": "318",
-      "info": {
-        "features": [
-          "Flame retardant : IEC -60332-1-2",
-          "Halogen free : IEC 60754 series",
-          "Smoke emission : IEC 61034 series Number"
-        ],
-        "technical": [
-          "Temperature Range : -40⁰C to +120⁰C",
-          "Rated Voltage (U⁰/U) : 0.6/1k V (1.2kV)",
-          "Test Voltage : 3.5 kV"
-        ],
-        "application": [
-          "Fixed installations in Ships, Switchboards, Control panels and other enclosures"
-        ],
-        "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 5",
-          "Insulation : Cross Linked Polyethylene"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/23cbd60f2c.jpg?v=1795264684025",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/23cbd60f2c-3d.jpg?v=1795263971520"
-    },
-    {
-      "id": "48b887262a",
-      "family": "marine",
-      "name": "LKM-FRHF Fire Resistant Marine Cable",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm2 Per Conductor",
-        "Outer Diameter in mm approx.",
-        "Copper Index",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "",
-          "Kg/Km",
-          ""
-        ],
-        [
-          "316 13 02",
-          "2C x 1.5",
-          "9.43",
-          "26.12",
-          "106"
-        ],
-        [
-          "316 16 02",
-          "2C x 2.5",
-          "10.77",
-          "43.53",
-          "143"
-        ],
-        [
-          "316 19 02",
-          "2C x 4.0",
-          "11.94",
-          "69.64",
-          "185"
-        ],
-        [
-          "316 13 03",
-          "3C x 1.5",
-          "10.00",
-          "39.17",
-          "132"
-        ],
-        [
-          "316 16 03",
-          "3C x 2.5",
-          "11.45",
-          "65.29",
-          "181"
-        ],
-        [
-          "316 19 03",
-          "3C x 4",
-          "12.70",
-          "104.46",
-          "240"
-        ],
-        [
-          "316 23 03",
-          "3C x 6",
-          "14.03",
-          "156.69",
-          "313"
-        ],
-        [
-          "316 27 03",
-          "3C x 10",
-          "16.20",
-          "261.15",
-          "455"
-        ],
-        [
-          "316 28 03",
-          "3C x 16",
-          "18.42",
-          "404.79",
-          "638"
-        ],
-        [
-          "316 30 03",
-          "3C x 25",
-          "21.92",
-          "632.48",
-          "946"
-        ],
-        [
-          "316 32 03",
-          "3C x 35",
-          "25.79",
-          "885.47",
-          "1320"
-        ],
-        [
-          "316 34 03",
-          "3C x 50",
-          "28.22",
-          "1264.96",
-          "1746"
-        ],
-        [
-          "316 37 03",
-          "3C x 70",
-          "32.42",
-          "1770.94",
-          "2458"
-        ],
-        [
-          "316 38 03",
-          "3C x 95",
-          "36.62",
-          "2403.42",
-          "3253"
-        ],
-        [
-          "316 13 04",
-          "4C x 1.5",
-          "10.92",
-          "52.23",
-          "163"
-        ],
-        [
-          "316 16 04",
-          "4C x 2.5",
-          "12.54",
-          "87.05",
-          "226"
-        ],
-        [
-          "316 19 04",
-          "4C x 4",
-          "13.95",
-          "139.28",
-          "302"
-        ],
-        [
-          "316 23 04",
-          "4C x 6",
-          "15.44",
-          "208.92",
-          "397"
-        ],
-        [
-          "316 27 04",
-          "4C x 10",
-          "17.87",
-          "348.20",
-          "581"
-        ],
-        [
-          "316 28 04",
-          "4C x 16",
-          "20.36",
-          "539.72",
-          "821"
-        ],
-        [
-          "316 30 04",
-          "4C x 25",
-          "24.28",
-          "843.31",
-          "1229"
-        ],
-        [
-          "316 32 04",
-          "4C x 35",
-          "28.62",
-          "1180.63",
-          "1707"
-        ],
-        [
-          "316 34 04",
-          "4C x 50",
-          "31.33",
-          "1686.61",
-          "2261"
-        ],
-        [
-          "316 13 05",
-          "5C x 1.5",
-          "11.92",
-          "65.29",
-          "195"
-        ],
-        [
-          "316 16 05",
-          "5C x 2.5",
-          "13.73",
-          "108.81",
-          "272"
-        ],
-        [
-          "316 13 07",
-          "7C x 1.5",
-          "12.98",
-          "91.40",
-          "248"
-        ],
-        [
-          "316 16 07",
-          "7C x 2.5",
-          "14.99",
-          "152.34",
-          "351"
-        ],
-        [
-          "316 13 12",
-          "12C x 1.5",
-          "17.11",
-          "156.69",
-          "410"
-        ],
-        [
-          "316 16 12",
-          "12C x 2.5",
-          "19.89",
-          "261.15",
-          "585"
-        ],
-        [
-          "316 13 19",
-          "19C x 1.5",
-          "20.09",
-          "248.10",
-          "600"
-        ],
-        [
-          "316 16 19",
-          "19C x 2.5 ",
-          "23.44",
-          "413.49",
-          "668"
-        ],
-        [
-          "316 13 27",
-          "27C x 1.5 ",
-          "24.18",
-          "352.56",
-          "841"
-        ],
-        [
-          "316 13 37",
-          "37C x 1.5 ",
-          "27.20",
-          "483.13",
-          "1108"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Flame retardant : IEC - 60332-1-2",
-          "Fire resistant : IEC 60331-21 series",
-          "Halogen free : IEC 60754 series",
-          "Smoke emission : IEC 61034 series"
-        ],
-        "technical": [
-          "Temperature Range : - 40⁰C to +120⁰C",
-          "Rated Voltage (U⁰/U) :  0.6/1k V (1.2kV)",
-          "Test Voltage : 3.5 kV"
-        ],
-        "application": [
-          "Fixed installations on ships"
-        ],
-        "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire.IEC 60228 Class 2",
-          "Insulation : Mica tape & Cross Linked Polyethylene",
-          "Bedding : Separator tape",
-          "Outer Sheath : Cross Linked Polyolefin, Standard colour Orange Other colours on request"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/48b887262a.jpg?v=1795262882266",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/48b887262a-3d.jpg?v=1795262897265"
-    },
-    {
-      "id": "51a1bc29a0",
-      "family": "marine",
-      "name": "WIRING CABLE - SY",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm2 Per Conductor",
-        "Outer Diameter in mm approx.",
-        "Copper Index",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "",
-          "Kg/Km",
-          ""
-        ],
-        [
-          "313 23 XX*",
-          "1 x 6",
-          "8.3",
-          "52.4",
-          "178"
-        ],
-        [
-          "313 27 XX",
-          "1 x 10",
-          "10.3",
-          "90.8",
-          "251"
-        ],
-        [
-          "313 28 XX",
-          "1 x 16",
-          "10.3",
-          "148.4",
-          "323"
-        ],
-        [
-          "313 30 XX",
-          "1 x 25",
-          "13.7",
-          "234.5",
-          "477"
-        ],
-        [
-          "313 32 XX",
-          "1 x 35",
-          "15.2",
-          "330.0",
-          "595"
-        ],
-        [
-          "313 34 XX",
-          "1 x 50",
-          "18.1",
-          "474.5",
-          "818"
-        ],
-        [
-          "313 37 XX",
-          "1 x 70",
-          "21.1",
-          "666.0",
-          "1121"
-        ],
-        [
-          "313 38 XX",
-          "1 x 95",
-          "22.8",
-          "905.0",
-          "1415"
-        ]
-      ],
-      "catalogueNo": "313",
-      "info": {
-        "features": [
-          "Flame resistant : IEC -60332-1",
-          "Oil resistant : DIN VDE 0250",
-          "Chemical resistant",
-          "Self extinguish Number"
-        ],
-        "technical": [
-          "Temperature Range : -40⁰C to +70⁰C",
-          "Rated Voltage (U₀/U) : 250 V",
-          "Test Voltage : 1500 V",
-          "Bending Radius (Min.) : 7.5 x Cable Diameter Flexing : +5⁰C to +70⁰C",
-          "Short-circuit temp. (Max.) : 160⁰C"
-        ],
-        "application": [
-          "Fixed installations on ships and offshore units in all locations below the upper metallic deck Minimizes radio interferences and electrical influences",
-          "Installation on passenger ships"
-        ],
-        "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 5 (Tinned on request)",
-          "Insulation : PVC",
-          "Screen : Tinned Steel wire braid",
-          "Outer Sheath : PVC (Black)"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/51a1bc29a0.jpg?v=1795252959181",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/51a1bc29a0-3d.jpg?v=1795252972578"
-    },
-    {
-      "id": "new-mwkctjdf",
-      "family": "marine",
-      "name": "TABLE C2 : Twin and Three Core Cables",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm² Per Conductor",
-        "No. of Wires (Typical Values x Single wires Dia. (Max.)",
-        "Overall Diameter in (Nom.)",
-        "Max. Conductor Resistance at 20⁰C",
-        "Current Rating",
-        "Approx. Weight of cable"
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "mm",
-          "mm",
-          "Ω/km",
-          "Amps",
-          "Kg/Km"
-        ],
-        [
-          "N5013-6828A1",
-          "2C x 0.75",
-          "24/0.21",
-          "8.2",
-          "26.7",
-          "13.6",
-          "80"
-        ],
-        [
-          "N5013-6828",
-          "2C x 1",
-          "32/0.21",
-          "8.6",
-          "20.0",
-          "18.5",
-          "90"
-        ],
-        [
-          "N5013-6829",
-          "2C x 1.5",
-          "30/0.26",
-          "9.0",
-          "13.7",
-          "26.4",
-          "124"
-        ],
-        [
-          "N5013-6830",
-          "2C x 2.5",
-          "50/0.26",
-          "10.4",
-          "8.21",
-          "34.4",
-          "168"
-        ],
-        [
-          "N5013-6831",
-          " 2C x 4",
-          "56/0.31",
-          "11.5",
-          "5.09",
-          "44.0",
-          "217"
-        ],
-        [
-          "N5013-6832",
-          "2C x 6",
-          "84/0.31",
-          "13.1",
-          "3.39",
-          "63.2",
-          "296"
-        ],
-        [
-          "N5013-6833",
-          "2C x 10",
-          "80/0.41",
-          "16.2",
-          "1.95",
-          "80.0",
-          "450"
-        ],
-        [
-          "N5013-6834",
-          "2C x 16",
-          "126/0.41",
-          "19.0",
-          "1.24",
-          "112",
-          "663"
-        ],
-        [
-          "N5013-6835",
-          "2C x 25",
-          "189/0.41",
-          "22.2",
-          "0.795",
-          "132",
-          "845"
-        ],
-        [
-          "N5013-6836",
-          "2C x 35",
-          "259/0.41",
-          "24.4",
-          "0.565",
-          "160",
-          "1030"
-        ],
-        [
-          "N5013-6837",
-          "2C x 50",
-          "378/0.41",
-          "28.0",
-          "0.393",
-          "200",
-          "1450"
-        ],
-        [
-          "N5013-6838",
-          "2C x 70",
-          "348/0.51",
-          "32.2",
-          "0.277",
-          "252",
-          "2150"
-        ],
-        [
-          "N5013-6839",
-          "2C x 95",
-          "456/0.51",
-          "36.8",
-          "0.210",
-          "304",
-          "2484"
-        ],
-        [
-          "N5013-6840A1",
-          "3C x 0.75",
-          "24/0.21",
-          "8.5",
-          "26.7",
-          "11.9",
-          "95"
-        ],
-        [
-          "N5013-6840",
-          "3C x 1",
-          "32/0.21",
-          "9.1",
-          "20.0",
-          "16.1",
-          "115"
-        ],
-        [
-          "N5013-6841",
-          "3C x 1.5",
-          "30/0.26",
-          "9.5",
-          "13.7",
-          "23.1",
-          "138"
-        ],
-        [
-          "N5013-6842",
-          "3C x 2.5",
-          "50/0.26",
-          "11.1",
-          "8.21",
-          "30.1",
-          "205"
-        ],
-        [
-          "N5013-6843",
-          "3C x 4",
-          "56/0.31",
-          "12.1",
-          "5.09",
-          "38.5",
-          "260"
-        ],
-        [
-          "N5013-6844",
-          "3C x 6",
-          "84/0.31",
-          "13.9",
-          "3.39",
-          "55.3",
-          "361"
-        ],
-        [
-          "N5013-6845",
-          "3C x 10",
-          "80/0.41",
-          "17.4",
-          "1.95",
-          "70.0",
-          "590"
-        ],
-        [
-          "N5013-6846",
-          "3C x 16",
-          "126/0.41",
-          "20.1",
-          "1.24",
-          "98.0",
-          "818"
-        ],
-        [
-          "N5013-6847",
-          "3C x 25",
-          "189/0.41",
-          "23.8",
-          "0.795",
-          "115",
-          "1200"
-        ],
-        [
-          "N5013-6848",
-          "3C x 35",
-          "259/0.41",
-          "25.9",
-          "0.565",
-          "140",
-          "1575"
-        ],
-        [
-          "N5013-6849",
-          "3C x 50",
-          "378/0.41",
-          "30.0",
-          "0.393",
-          "175",
-          "1822"
-        ],
-        [
-          "N5013-6850",
-          "3C X 70",
-          "348/0.51",
-          "34.7",
-          "0.277",
-          "220",
-          "2442"
-        ],
-        [
-          "N5013-6851",
-          "3C x 95",
-          "456/0.51",
-          "39.5",
-          "0.210",
-          "266",
-          "3820"
-        ],
-        [
-          "N5013-6852",
-          "3C x 120",
-          "570/ 0.51",
-          "44.2",
-          "0.164",
-          "294",
-          "4575"
-        ],
-        [
-          "N5013-6853",
-          "3C x 150",
-          "741/0.51",
-          "48.7",
-          "0.132",
-          "336",
-          "5480"
-        ],
-        [
-          "N5013-6854",
-          "3C x 185",
-          "893/0.51",
-          "52.8",
-          "0.108",
-          "392",
-          "6400"
-        ],
-        [
-          "N5013-6855",
-          "3C x 240",
-          "1184/0.51",
-          "58.7",
-          "0.082",
-          "462",
-          "8788"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Fire retardant",
-          "Halogen free"
-        ],
-        "technical": [
-          "Temperature Range :  -30⁰C to +120⁰C",
-          "Rated Voltage (U₀/U) : 440 V",
-          "Test Voltage : 2-3.5 kV",
-          "Bending Radius(Min)",
-          "Flexing : 10 x Cable Diameter",
-          "Fixed : 4 x Cable Diameter",
-          "Specification : EED 50-13 (Rev 2)"
-        ],
-        "application": [
-          "Power, Lightning, Control & Communication",
-          "and Instrumentation circuits in surface ships",
-          "and submarines.",
-          "Used in fuel and lubrication oils, hydraulic",
-          "fluids and water surfaces."
-        ],
-        "construction": [
-          "Conductor : Circular Electroplated, annealed tinned",
-          "flexible copper wire (Class 5) complying with IS : 8130 -1984",
-          "Insulation : Electron Beam Cross Linked Silicone",
-          "Rubber Compound",
-          "Protective Tape : Glass Braid / Lacquer",
-          "Binder Tape : Glass Mica Tape",
-          "Outer Sheath : Electron Beam Cross Linked Polyolefin Compound"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwkctjdf.jpg?v=1795685612581",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwkctjdf-3d.jpg?v=1795685629440"
-    },
-    {
       "id": "new-mwivzt62",
       "family": "marine",
       "name": "LKM-HF",
@@ -1721,82 +748,6 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwivzt62-3d.jpg?v=1795261547165"
     },
     {
-      "id": "new-mwivhh1x",
-      "family": "marine",
-      "name": " XLFMKK",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm Per Conductor",
-        "Outer Diameter in mm approx.",
-        "Copper Index",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "",
-          "Kg/Km",
-          ""
-        ],
-        [
-          "314 08 02",
-          "2 x 2 x 0.75",
-          "160",
-          "155",
-          "400"
-        ],
-        [
-          "314 08 04",
-          "4 x 2 x 0.75",
-          "277",
-          "272",
-          "520"
-        ],
-        [
-          "314 08 11",
-          "11 x 2 x 0.75",
-          "658",
-          "653",
-          "1110"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Flame retardant : IEC - 60332-3 (Cat A)",
-          "Test and Material : VG 8878"
-        ],
-        "technical": [
-          "Temperature Range : - 40⁰C to +85⁰C",
-          "Rated Voltage (U₀/U) : 250 V",
-          "Test Voltage  : 1.5 kV",
-          "Bending Radius (Min.) : 5 x Cable Diameter",
-          "Short-circuit temp.(Max.) : 160⁰C"
-        ],
-        "application": [
-          "Fixed installations on marine craft",
-          "Minimizes radio interferences and",
-          "electrical influences",
-          "For open deck applications in passenger",
-          "ships"
-        ],
-        "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire.  IEC 60228 Class 5 (Tinned on request)",
-          "Insulation : PVC with polyamid coating",
-          "Cores laidup in pair, pairs laid up concentrically",
-          "Separator : Glass Mica Tape",
-          "Pair-Screening : Electrolytic Copper Braided Screen",
-          "Separator : Al-Mylar Tape",
-          "Inner Sheath : PVC",
-          "Separator : Water blocking tape",
-          "Screen : Electrolytic Copper Braided Screen",
-          "Outer Sheath (85% coverage) :  Flame retardant, PVC based compound (Green)"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwivhh1x.jpg?v=1795258046568",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwivhh1x-3d.jpg?v=1795258063216"
-    },
-    {
       "id": "42f7f03c96",
       "family": "marine",
       "name": "LKAM-HF Marine cable",
@@ -1965,7 +916,9 @@
           "Standard colour Grey or Black, Other",
           "colours on request"
         ]
-      }
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/42f7f03c96.jpg?v=1796126011119",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/42f7f03c96-3d.jpg?v=1796126027718"
     },
     {
       "id": "b8c0f380da",
@@ -2546,6 +1499,1199 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/d70a1ec21d-3d.jpg?v=1795515505959"
     },
     {
+      "id": "51a1bc29a0",
+      "family": "marine",
+      "name": "WIRING CABLE - SY",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm2 Per Conductor",
+        "Outer Diameter in mm approx.",
+        "Copper Index",
+        "Total Weight Kg/Km approx."
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "Kg/Km",
+          ""
+        ],
+        [
+          "313 23 XX*",
+          "1 x 6",
+          "8.3",
+          "52.4",
+          "178"
+        ],
+        [
+          "313 27 XX",
+          "1 x 10",
+          "10.3",
+          "90.8",
+          "251"
+        ],
+        [
+          "313 28 XX",
+          "1 x 16",
+          "10.3",
+          "148.4",
+          "323"
+        ],
+        [
+          "313 30 XX",
+          "1 x 25",
+          "13.7",
+          "234.5",
+          "477"
+        ],
+        [
+          "313 32 XX",
+          "1 x 35",
+          "15.2",
+          "330.0",
+          "595"
+        ],
+        [
+          "313 34 XX",
+          "1 x 50",
+          "18.1",
+          "474.5",
+          "818"
+        ],
+        [
+          "313 37 XX",
+          "1 x 70",
+          "21.1",
+          "666.0",
+          "1121"
+        ],
+        [
+          "313 38 XX",
+          "1 x 95",
+          "22.8",
+          "905.0",
+          "1415"
+        ]
+      ],
+      "catalogueNo": "313",
+      "info": {
+        "features": [
+          "Flame resistant : IEC -60332-1",
+          "Oil resistant : DIN VDE 0250",
+          "Chemical resistant",
+          "Self extinguish Number"
+        ],
+        "technical": [
+          "Temperature Range : -40⁰C to +70⁰C",
+          "Rated Voltage (U₀/U) : 250 V",
+          "Test Voltage : 1500 V",
+          "Bending Radius (Min.) : 7.5 x Cable Diameter Flexing : +5⁰C to +70⁰C",
+          "Short-circuit temp. (Max.) : 160⁰C"
+        ],
+        "application": [
+          "Fixed installations on ships and offshore units in all locations below the upper metallic deck Minimizes radio interferences and electrical influences",
+          "Installation on passenger ships"
+        ],
+        "construction": [
+          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 5 (Tinned on request)",
+          "Insulation : PVC",
+          "Screen : Tinned Steel wire braid",
+          "Outer Sheath : PVC (Black)"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/51a1bc29a0.jpg?v=1795252959181",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/51a1bc29a0-3d.jpg?v=1795252972578"
+    },
+    {
+      "id": "new-mwkctjdf",
+      "family": "marine",
+      "name": "TABLE C2 : Twin and Three Core Cables",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm² Per Conductor",
+        "No. of Wires (Typical Values x Single wires Dia. (Max.)",
+        "Overall Diameter in (Nom.)",
+        "Max. Conductor Resistance at 20⁰C",
+        "Current Rating",
+        "Approx. Weight of cable"
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "mm",
+          "mm",
+          "Ω/km",
+          "Amps",
+          "Kg/Km"
+        ],
+        [
+          "N5013-6828A1",
+          "2C x 0.75",
+          "24/0.21",
+          "8.2",
+          "26.7",
+          "13.6",
+          "80"
+        ],
+        [
+          "N5013-6828",
+          "2C x 1",
+          "32/0.21",
+          "8.6",
+          "20.0",
+          "18.5",
+          "90"
+        ],
+        [
+          "N5013-6829",
+          "2C x 1.5",
+          "30/0.26",
+          "9.0",
+          "13.7",
+          "26.4",
+          "124"
+        ],
+        [
+          "N5013-6830",
+          "2C x 2.5",
+          "50/0.26",
+          "10.4",
+          "8.21",
+          "34.4",
+          "168"
+        ],
+        [
+          "N5013-6831",
+          " 2C x 4",
+          "56/0.31",
+          "11.5",
+          "5.09",
+          "44.0",
+          "217"
+        ],
+        [
+          "N5013-6832",
+          "2C x 6",
+          "84/0.31",
+          "13.1",
+          "3.39",
+          "63.2",
+          "296"
+        ],
+        [
+          "N5013-6833",
+          "2C x 10",
+          "80/0.41",
+          "16.2",
+          "1.95",
+          "80.0",
+          "450"
+        ],
+        [
+          "N5013-6834",
+          "2C x 16",
+          "126/0.41",
+          "19.0",
+          "1.24",
+          "112",
+          "663"
+        ],
+        [
+          "N5013-6835",
+          "2C x 25",
+          "189/0.41",
+          "22.2",
+          "0.795",
+          "132",
+          "845"
+        ],
+        [
+          "N5013-6836",
+          "2C x 35",
+          "259/0.41",
+          "24.4",
+          "0.565",
+          "160",
+          "1030"
+        ],
+        [
+          "N5013-6837",
+          "2C x 50",
+          "378/0.41",
+          "28.0",
+          "0.393",
+          "200",
+          "1450"
+        ],
+        [
+          "N5013-6838",
+          "2C x 70",
+          "348/0.51",
+          "32.2",
+          "0.277",
+          "252",
+          "2150"
+        ],
+        [
+          "N5013-6839",
+          "2C x 95",
+          "456/0.51",
+          "36.8",
+          "0.210",
+          "304",
+          "2484"
+        ],
+        [
+          "N5013-6840A1",
+          "3C x 0.75",
+          "24/0.21",
+          "8.5",
+          "26.7",
+          "11.9",
+          "95"
+        ],
+        [
+          "N5013-6840",
+          "3C x 1",
+          "32/0.21",
+          "9.1",
+          "20.0",
+          "16.1",
+          "115"
+        ],
+        [
+          "N5013-6841",
+          "3C x 1.5",
+          "30/0.26",
+          "9.5",
+          "13.7",
+          "23.1",
+          "138"
+        ],
+        [
+          "N5013-6842",
+          "3C x 2.5",
+          "50/0.26",
+          "11.1",
+          "8.21",
+          "30.1",
+          "205"
+        ],
+        [
+          "N5013-6843",
+          "3C x 4",
+          "56/0.31",
+          "12.1",
+          "5.09",
+          "38.5",
+          "260"
+        ],
+        [
+          "N5013-6844",
+          "3C x 6",
+          "84/0.31",
+          "13.9",
+          "3.39",
+          "55.3",
+          "361"
+        ],
+        [
+          "N5013-6845",
+          "3C x 10",
+          "80/0.41",
+          "17.4",
+          "1.95",
+          "70.0",
+          "590"
+        ],
+        [
+          "N5013-6846",
+          "3C x 16",
+          "126/0.41",
+          "20.1",
+          "1.24",
+          "98.0",
+          "818"
+        ],
+        [
+          "N5013-6847",
+          "3C x 25",
+          "189/0.41",
+          "23.8",
+          "0.795",
+          "115",
+          "1200"
+        ],
+        [
+          "N5013-6848",
+          "3C x 35",
+          "259/0.41",
+          "25.9",
+          "0.565",
+          "140",
+          "1575"
+        ],
+        [
+          "N5013-6849",
+          "3C x 50",
+          "378/0.41",
+          "30.0",
+          "0.393",
+          "175",
+          "1822"
+        ],
+        [
+          "N5013-6850",
+          "3C X 70",
+          "348/0.51",
+          "34.7",
+          "0.277",
+          "220",
+          "2442"
+        ],
+        [
+          "N5013-6851",
+          "3C x 95",
+          "456/0.51",
+          "39.5",
+          "0.210",
+          "266",
+          "3820"
+        ],
+        [
+          "N5013-6852",
+          "3C x 120",
+          "570/ 0.51",
+          "44.2",
+          "0.164",
+          "294",
+          "4575"
+        ],
+        [
+          "N5013-6853",
+          "3C x 150",
+          "741/0.51",
+          "48.7",
+          "0.132",
+          "336",
+          "5480"
+        ],
+        [
+          "N5013-6854",
+          "3C x 185",
+          "893/0.51",
+          "52.8",
+          "0.108",
+          "392",
+          "6400"
+        ],
+        [
+          "N5013-6855",
+          "3C x 240",
+          "1184/0.51",
+          "58.7",
+          "0.082",
+          "462",
+          "8788"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Fire retardant",
+          "Halogen free"
+        ],
+        "technical": [
+          "Temperature Range :  -30⁰C to +120⁰C",
+          "Rated Voltage (U₀/U) : 440 V",
+          "Test Voltage : 2-3.5 kV",
+          "Bending Radius(Min)",
+          "Flexing : 10 x Cable Diameter",
+          "Fixed : 4 x Cable Diameter",
+          "Specification : EED 50-13 (Rev 2)"
+        ],
+        "application": [
+          "Power, Lightning, Control & Communication",
+          "and Instrumentation circuits in surface ships",
+          "and submarines.",
+          "Used in fuel and lubrication oils, hydraulic",
+          "fluids and water surfaces."
+        ],
+        "construction": [
+          "Conductor : Circular Electroplated, annealed tinned",
+          "flexible copper wire (Class 5) complying with IS : 8130 -1984",
+          "Insulation : Electron Beam Cross Linked Silicone",
+          "Rubber Compound",
+          "Protective Tape : Glass Braid / Lacquer",
+          "Binder Tape : Glass Mica Tape",
+          "Outer Sheath : Electron Beam Cross Linked Polyolefin Compound"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwkctjdf.jpg?v=1795685612581",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwkctjdf-3d.jpg?v=1795685629440"
+    },
+    {
+      "id": "new-mwiscj2g",
+      "family": "marine",
+      "name": "FMGSGO",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm² Per Conductor",
+        "Outer Diameter in mm approx.",
+        "Copper Index",
+        "Total Weight\n    Kg/Km approx."
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "Kg/Km",
+          ""
+        ],
+        [
+          "307 08 02",
+          "2 x 2 x 0.75",
+          "9.0",
+          "89",
+          "110"
+        ],
+        [
+          "307 08 04",
+          " 4 x 2 x 0.75",
+          "12.5",
+          "142",
+          "190"
+        ],
+        [
+          "307 08 06",
+          " 6 x 2 x 0.75",
+          "14.5",
+          "189",
+          "260"
+        ],
+        [
+          "307 08 08",
+          "8 x 2 x 0.75",
+          "15.5",
+          "225",
+          "310"
+        ],
+        [
+          "307 08 10",
+          "10 x 2 x 0.75",
+          "17.0",
+          "272",
+          "380"
+        ],
+        [
+          "307 08 14",
+          "14 x 2 x 0.75",
+          "18.5",
+          "338",
+          "465"
+        ],
+        [
+          "307 08 16",
+          "16 x 2 x 0.75",
+          "20.0",
+          "373",
+          "520"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant : IEC - 60332-3 (Cat A)",
+          "Non corrosive and low toxic gas emission",
+          "Electron Beam Cross Linked",
+          "Halogen free",
+          "Oil resistant"
+        ],
+        "technical": [
+          "Temperature Range : - 40⁰C to +120⁰C",
+          "Rated Voltage (U₀/U) : 250V",
+          "Insulation Resistance : 1400 MOhms x km",
+          "Bending Radius(Min) : 5 x Cable Diameter",
+          "Max. capacity at 800 Hz : 250nF/km",
+          "Max. Conductor Temp. in Service : 85⁰C",
+          "Short-circuit temp (max.) : 280⁰C"
+        ],
+        "application": [
+          "Fixed installations on marine craft",
+          "Minimizes radio interferences and",
+          "electrical influences",
+          "Fire resistant insulation"
+        ],
+        "construction": [
+          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 2 (Class 5 / tinned on request)",
+          "Insulation :  Electron Beam Cross Linked Polyolefin",
+          "Screen :  Electrolytic Copper Braided Screen",
+          "Separator Foil : Polyester Tape",
+          "Outer Sheath : Electron Beam Cross Linked Polyolefin (Black)"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwiscj2g.jpg?v=1796106874452",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwiscj2g-3d.jpg?v=1795088683933"
+    },
+    {
+      "id": "new-mwirmpna",
+      "family": "marine",
+      "name": "FMGCH",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm² Per Conductor",
+        "Outer Diameter in mm approx.",
+        "Copper Index",
+        "Total Weight Kg/Km approx."
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "Kg/Km",
+          ""
+        ],
+        [
+          "306 08 01",
+          "1 x 2 x 0.75",
+          "8.5",
+          "62",
+          "90"
+        ],
+        [
+          "306 08 02",
+          "2 x 2 x 0.75",
+          "9.0",
+          "87",
+          "130"
+        ],
+        [
+          "306 08 04",
+          "4 x 2 x 0.75",
+          "13.0",
+          "153",
+          "230"
+        ],
+        [
+          "306 08 07",
+          "7 x 2 x 0.75",
+          "15.5",
+          "230",
+          "340"
+        ],
+        [
+          "306 08 10",
+          "10 x 2 x 0.75",
+          "18.5",
+          "319",
+          "470"
+        ],
+        [
+          "306 08 14",
+          "14 x 2 x 0.75",
+          "21.0",
+          "445",
+          "610"
+        ],
+        [
+          "306 08 19",
+          "19 x 2 x 0.75",
+          "24.0",
+          "525",
+          "770"
+        ],
+        [
+          "306 08 24",
+          "24 x 2 x 0.75",
+          "27.0",
+          "663",
+          "950"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant : IEC - 60332-3 (Cat A)",
+          "Tests & Materials : IEC - 60092/375",
+          "Halogen free : IEC 60754 / 1-2",
+          "Electron Beam Cross Linked",
+          "Smoke Density : IEC 61034/1-2",
+          "Gases corrosivity : IEC 60754-2",
+          "Gases toxicity : No toxicity to",
+          "IEC 60754-1",
+          "Oil resistant"
+        ],
+        "technical": [
+          "Temperature Range : - 40C to +120C",
+          "Rated Voltage (U/U)  : 250 V",
+          "Test Voltage  : 1.5 kV",
+          "Bending Radius(Min) :  8 x Cable Diameter",
+          "Max. Conductor Temp. in Service : 85⁰C",
+          "Short-circuit temp (Max.) : 280⁰C"
+        ],
+        "application": [
+          "Used as Control and Communication",
+          "cables in radio, radar & information",
+          "systems of marine vehicles.",
+          "Minimizes radio interferences and",
+          "electrical influences.",
+          "For use in above and below decks."
+        ],
+        "construction": [
+          "Conductor : Electrolytic, stranded, annealed copper wire.  IEC 60228 Class 2 (Class 5 / tinned on request)",
+          "Insulation : HEPR (Halogen free)",
+          "Layup : Cores laid up in pairs, pairs laid up concentrically",
+          "Separator : Glass Mica Tape",
+          "Screen : Electrolytic copper braided screen(90% coverage)",
+          "Separator : Glass Mica Tape",
+          "Outer Sheath : Halogen free, flame retardant, thermoset, polyolefin based jacket compound (Green)"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwirmpna.jpg?v=1796106439632",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwirmpna-3d.jpg?v=1796106500292"
+    },
+    {
+      "id": "6c6bbccd96",
+      "family": "marine",
+      "name": "RFA-FRHF Marine Cable",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm2 Per Conductor",
+        "Outer Diameter in mm approx.",
+        "Copper Index",
+        "Total Weight Kg/Km approx."
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "Kg/Km",
+          ""
+        ],
+        [
+          "331 08 01",
+          "1 x 2 x 0.75",
+          "8.42",
+          "13.06",
+          "79"
+        ],
+        [
+          "332 08 01",
+          "1 x 4 x 0.75",
+          "9.76",
+          "26.12",
+          "115"
+        ],
+        [
+          "331 08 02",
+          "2 x 2 x 0.75",
+          "12.29",
+          "26.12",
+          "140"
+        ],
+        [
+          "331 08 04",
+          "4 x 2 x 0.75",
+          "14.16",
+          "52.23",
+          "202"
+        ],
+        [
+          "331 08 07",
+          "7 x 2 x 0.75",
+          "16.93",
+          "91.40",
+          "300"
+        ],
+        [
+          "331 08 08",
+          "8 x 2 x 0.75",
+          "18.93",
+          "104.46",
+          "341"
+        ],
+        [
+          "331 08 10",
+          "10 x 2 x 0.75",
+          "21.78",
+          "130.58",
+          "429"
+        ],
+        [
+          "331 08 12",
+          "12 x 2 x 0.75",
+          "22.49",
+          "156.69",
+          "482"
+        ],
+        [
+          "331 08 14",
+          "14 x 2 x 0.75",
+          "23.80",
+          "182.81",
+          "550"
+        ],
+        [
+          "331 08 19",
+          "19 x 2 x 0.75",
+          "26.62",
+          "248.10",
+          "704"
+        ],
+        [
+          "331 08 24",
+          "24 x 2 x 0.75",
+          "31.47",
+          "313.38",
+          "897"
+        ]
+      ],
+      "catalogueNo": "331/332",
+      "info": {
+        "features": [
+          "Flame retardant : IEC - 60332-1-2",
+          "Fire resistant : IEC 60331-21",
+          "Halogen free : IEC 60754 series",
+          "Smoke emission : IEC 61034 series"
+        ],
+        "technical": [
+          "Temperature Range : - 40⁰C to +120⁰C",
+          "Rated Voltage (U₀/U) : 150/250V (300V)"
+        ],
+        "application": [
+          "Fixed installations on ships",
+          "(EMC) Minimizes radio interferences",
+          "and electrical influences"
+        ],
+        "construction": [
+          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 2",
+          "Insulation : Mica tape & Cross Linked Polyethylene",
+          "Bedding : Separator tape",
+          "Screen : Drain wire tinned copper & aluminium polyester tape coverage 100%",
+          "Sheath :  Cross Linked Polyolefin, standard colour Orange, Other colours on request"
+        ]
+      }
+    },
+    {
+      "id": "23cbd60f2c",
+      "family": "marine",
+      "name": "LKEM-HF Marine Cable",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm2 Per Conductor",
+        "Outer Diameter in mm approx.",
+        "Copper Index",
+        "Total Weight Kg/Km approx."
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "Kg/Km",
+          ""
+        ],
+        [
+          "318 08 XX*",
+          "1C x 0.75",
+          "2.74",
+          "6.40",
+          "14"
+        ],
+        [
+          "318 10 XX",
+          "1C x 1.0",
+          "2.91",
+          "8.53",
+          "16"
+        ],
+        [
+          "318 13 XX",
+          "1C x 1.5",
+          "3.19",
+          "12.80",
+          "22"
+        ],
+        [
+          "318 16 XX",
+          "1C x 2.5",
+          "3.65",
+          "21.34",
+          "32"
+        ],
+        [
+          "318 19 XX",
+          "1C x 4",
+          "4.2",
+          "34.14",
+          "47"
+        ],
+        [
+          "318 23 XX",
+          "1C x 6",
+          "4.79",
+          "51.21",
+          "66"
+        ],
+        [
+          "318 27 XX",
+          "1C x 10",
+          "5.72",
+          "85.34",
+          "104"
+        ],
+        [
+          "318 28 XX",
+          "1C x 16",
+          "7.21",
+          "132.28",
+          "162"
+        ],
+        [
+          "318 30 XX",
+          "1C x 25",
+          "9.1",
+          "206.69",
+          "254"
+        ],
+        [
+          "318 32 XX",
+          "1C x 35",
+          "10.51",
+          "289.37",
+          "349"
+        ],
+        [
+          "318 34 XX",
+          "1C x 50",
+          "12.63",
+          "413.39",
+          "501"
+        ],
+        [
+          "318 37 XX",
+          "1C x 70",
+          "15",
+          "578.74",
+          "701"
+        ],
+        [
+          "318 38 XX",
+          "1C x 95",
+          "17.04",
+          "785.43",
+          "939"
+        ],
+        [
+          "318 41 XX",
+          "1C x 120",
+          "18.9",
+          "992.12",
+          "1172"
+        ]
+      ],
+      "catalogueNo": "318",
+      "info": {
+        "features": [
+          "Flame retardant : IEC -60332-1-2",
+          "Halogen free : IEC 60754 series",
+          "Smoke emission : IEC 61034 series Number"
+        ],
+        "technical": [
+          "Temperature Range : -40⁰C to +120⁰C",
+          "Rated Voltage (U⁰/U) : 0.6/1k V (1.2kV)",
+          "Test Voltage : 3.5 kV"
+        ],
+        "application": [
+          "Fixed installations in Ships, Switchboards, Control panels and other enclosures"
+        ],
+        "construction": [
+          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 5",
+          "Insulation : Cross Linked Polyethylene"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/23cbd60f2c.jpg?v=1795264684025",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/23cbd60f2c-3d.jpg?v=1795263971520"
+    },
+    {
+      "id": "48b887262a",
+      "family": "marine",
+      "name": "LKM-FRHF Fire Resistant Marine Cable",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm2 Per Conductor",
+        "Outer Diameter in mm approx.",
+        "Copper Index",
+        "Total Weight Kg/Km approx."
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "Kg/Km",
+          ""
+        ],
+        [
+          "316 13 02",
+          "2C x 1.5",
+          "9.43",
+          "26.12",
+          "106"
+        ],
+        [
+          "316 16 02",
+          "2C x 2.5",
+          "10.77",
+          "43.53",
+          "143"
+        ],
+        [
+          "316 19 02",
+          "2C x 4.0",
+          "11.94",
+          "69.64",
+          "185"
+        ],
+        [
+          "316 13 03",
+          "3C x 1.5",
+          "10.00",
+          "39.17",
+          "132"
+        ],
+        [
+          "316 16 03",
+          "3C x 2.5",
+          "11.45",
+          "65.29",
+          "181"
+        ],
+        [
+          "316 19 03",
+          "3C x 4",
+          "12.70",
+          "104.46",
+          "240"
+        ],
+        [
+          "316 23 03",
+          "3C x 6",
+          "14.03",
+          "156.69",
+          "313"
+        ],
+        [
+          "316 27 03",
+          "3C x 10",
+          "16.20",
+          "261.15",
+          "455"
+        ],
+        [
+          "316 28 03",
+          "3C x 16",
+          "18.42",
+          "404.79",
+          "638"
+        ],
+        [
+          "316 30 03",
+          "3C x 25",
+          "21.92",
+          "632.48",
+          "946"
+        ],
+        [
+          "316 32 03",
+          "3C x 35",
+          "25.79",
+          "885.47",
+          "1320"
+        ],
+        [
+          "316 34 03",
+          "3C x 50",
+          "28.22",
+          "1264.96",
+          "1746"
+        ],
+        [
+          "316 37 03",
+          "3C x 70",
+          "32.42",
+          "1770.94",
+          "2458"
+        ],
+        [
+          "316 38 03",
+          "3C x 95",
+          "36.62",
+          "2403.42",
+          "3253"
+        ],
+        [
+          "316 13 04",
+          "4C x 1.5",
+          "10.92",
+          "52.23",
+          "163"
+        ],
+        [
+          "316 16 04",
+          "4C x 2.5",
+          "12.54",
+          "87.05",
+          "226"
+        ],
+        [
+          "316 19 04",
+          "4C x 4",
+          "13.95",
+          "139.28",
+          "302"
+        ],
+        [
+          "316 23 04",
+          "4C x 6",
+          "15.44",
+          "208.92",
+          "397"
+        ],
+        [
+          "316 27 04",
+          "4C x 10",
+          "17.87",
+          "348.20",
+          "581"
+        ],
+        [
+          "316 28 04",
+          "4C x 16",
+          "20.36",
+          "539.72",
+          "821"
+        ],
+        [
+          "316 30 04",
+          "4C x 25",
+          "24.28",
+          "843.31",
+          "1229"
+        ],
+        [
+          "316 32 04",
+          "4C x 35",
+          "28.62",
+          "1180.63",
+          "1707"
+        ],
+        [
+          "316 34 04",
+          "4C x 50",
+          "31.33",
+          "1686.61",
+          "2261"
+        ],
+        [
+          "316 13 05",
+          "5C x 1.5",
+          "11.92",
+          "65.29",
+          "195"
+        ],
+        [
+          "316 16 05",
+          "5C x 2.5",
+          "13.73",
+          "108.81",
+          "272"
+        ],
+        [
+          "316 13 07",
+          "7C x 1.5",
+          "12.98",
+          "91.40",
+          "248"
+        ],
+        [
+          "316 16 07",
+          "7C x 2.5",
+          "14.99",
+          "152.34",
+          "351"
+        ],
+        [
+          "316 13 12",
+          "12C x 1.5",
+          "17.11",
+          "156.69",
+          "410"
+        ],
+        [
+          "316 16 12",
+          "12C x 2.5",
+          "19.89",
+          "261.15",
+          "585"
+        ],
+        [
+          "316 13 19",
+          "19C x 1.5",
+          "20.09",
+          "248.10",
+          "600"
+        ],
+        [
+          "316 16 19",
+          "19C x 2.5 ",
+          "23.44",
+          "413.49",
+          "668"
+        ],
+        [
+          "316 13 27",
+          "27C x 1.5 ",
+          "24.18",
+          "352.56",
+          "841"
+        ],
+        [
+          "316 13 37",
+          "37C x 1.5 ",
+          "27.20",
+          "483.13",
+          "1108"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant : IEC - 60332-1-2",
+          "Fire resistant : IEC 60331-21 series",
+          "Halogen free : IEC 60754 series",
+          "Smoke emission : IEC 61034 series"
+        ],
+        "technical": [
+          "Temperature Range : - 40⁰C to +120⁰C",
+          "Rated Voltage (U⁰/U) :  0.6/1k V (1.2kV)",
+          "Test Voltage : 3.5 kV"
+        ],
+        "application": [
+          "Fixed installations on ships"
+        ],
+        "construction": [
+          "Conductor : Electrolytic, stranded, annealed copper wire.IEC 60228 Class 2",
+          "Insulation : Mica tape & Cross Linked Polyethylene",
+          "Bedding : Separator tape",
+          "Outer Sheath : Cross Linked Polyolefin, Standard colour Orange Other colours on request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/48b887262a.jpg?v=1795262882266",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/48b887262a-3d.jpg?v=1795262897265"
+    },
+    {
       "id": "40689c93be",
       "family": "marine",
       "name": "RFA-HF (I) Marine Cable",
@@ -2712,15 +2858,15 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/48559abf0f-3d.jpg?v=1795496194784"
     },
     {
-      "id": "new-mwiscj2g",
+      "id": "new-mwivhh1x",
       "family": "marine",
-      "name": "FMGSGO",
+      "name": " XLFMKK",
       "headers": [
         "Part Number",
-        "Number of Cores and mm² Per Conductor",
+        "Number of Cores and mm Per Conductor",
         "Outer Diameter in mm approx.",
         "Copper Index",
-        "Total Weight\n    Kg/Km approx."
+        "Total Weight Kg/Km approx."
       ],
       "rows": [
         [
@@ -2731,88 +2877,61 @@
           ""
         ],
         [
-          "307 08 02",
+          "314 08 02",
           "2 x 2 x 0.75",
-          "9.0",
-          "89",
-          "110"
+          "160",
+          "155",
+          "400"
         ],
         [
-          "307 08 04",
-          " 4 x 2 x 0.75",
-          "12.5",
-          "142",
-          "190"
-        ],
-        [
-          "307 08 06",
-          " 6 x 2 x 0.75",
-          "14.5",
-          "189",
-          "260"
-        ],
-        [
-          "307 08 08",
-          "8 x 2 x 0.75",
-          "15.5",
-          "225",
-          "310"
-        ],
-        [
-          "307 08 10",
-          "10 x 2 x 0.75",
-          "17.0",
+          "314 08 04",
+          "4 x 2 x 0.75",
+          "277",
           "272",
-          "380"
-        ],
-        [
-          "307 08 14",
-          "14 x 2 x 0.75",
-          "18.5",
-          "338",
-          "465"
-        ],
-        [
-          "307 08 16",
-          "16 x 2 x 0.75",
-          "20.0",
-          "373",
           "520"
+        ],
+        [
+          "314 08 11",
+          "11 x 2 x 0.75",
+          "658",
+          "653",
+          "1110"
         ]
       ],
       "info": {
         "features": [
           "Flame retardant : IEC - 60332-3 (Cat A)",
-          "Non corrosive and low toxic gas emission",
-          "Electron Beam Cross Linked",
-          "Halogen free",
-          "Oil resistant"
+          "Test and Material : VG 8878"
         ],
         "technical": [
-          "Temperature Range : - 40⁰C to +120⁰C",
-          "Rated Voltage (U₀/U) : 250V",
-          "Insulation Resistance : 1400 MOhms x km",
-          "Bending Radius(Min) : 5 x Cable Diameter",
-          "Max. capacity at 800 Hz : 250nF/km",
-          "Max. Conductor Temp. in Service : 85⁰C",
-          "Short-circuit temp (max.) : 280⁰C"
+          "Temperature Range : - 40⁰C to +85⁰C",
+          "Rated Voltage (U₀/U) : 250 V",
+          "Test Voltage  : 1.5 kV",
+          "Bending Radius (Min.) : 5 x Cable Diameter",
+          "Short-circuit temp.(Max.) : 160⁰C"
         ],
         "application": [
           "Fixed installations on marine craft",
           "Minimizes radio interferences and",
           "electrical influences",
-          "Fire resistant insulation"
+          "For open deck applications in passenger",
+          "ships"
         ],
         "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire. IEC 60228 Class 2 (Class 5 / tinned on request)",
-          "Insulation :  Electron Beam Cross Linked Polyolefin",
-          "Screen :  Electrolytic Copper Braided Screen",
-          "Separator Foil : Polyester Tape",
-          "Outer Sheath : Electron Beam Cross Linked Polyolefin (Black)"
+          "Conductor : Electrolytic, stranded, annealed copper wire.  IEC 60228 Class 5 (Tinned on request)",
+          "Insulation : PVC with polyamid coating",
+          "Cores laidup in pair, pairs laid up concentrically",
+          "Separator : Glass Mica Tape",
+          "Pair-Screening : Electrolytic Copper Braided Screen",
+          "Separator : Al-Mylar Tape",
+          "Inner Sheath : PVC",
+          "Separator : Water blocking tape",
+          "Screen : Electrolytic Copper Braided Screen",
+          "Outer Sheath (85% coverage) :  Flame retardant, PVC based compound (Green)"
         ]
       },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwiscj2g.jpg?v=1795088659960",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwiscj2g-3d.jpg?v=1795088683933"
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwivhh1x.jpg?v=1796123263887",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwivhh1x-3d.jpg?v=1796123280620"
     },
     {
       "id": "144cdc60ef",
@@ -3187,12 +3306,12 @@
       }
     },
     {
-      "id": "new-mwirmpna",
+      "id": "598348bc7b",
       "family": "marine",
-      "name": "FMGCH",
+      "name": "LFMSGSSGO",
       "headers": [
         "Part Number",
-        "Number of Cores and mm² Per Conductor",
+        "Number of Cores and mm2 Per Conductor",
         "Outer Diameter in mm approx.",
         "Copper Index",
         "Total Weight Kg/Km approx."
@@ -3206,102 +3325,55 @@
           ""
         ],
         [
-          "306 08 01",
-          "1 x 2 x 0.75",
-          "8.5",
-          "62",
-          "90"
+          "311 70 05",
+          "5 x 3 x 0.4",
+          "16.0",
+          "243",
+          "450"
         ],
         [
-          "306 08 02",
-          "2 x 2 x 0.75",
-          "9.0",
-          "87",
-          "130"
-        ],
-        [
-          "306 08 04",
-          "4 x 2 x 0.75",
-          "13.0",
-          "153",
-          "230"
-        ],
-        [
-          "306 08 07",
-          "7 x 2 x 0.75",
-          "15.5",
-          "230",
-          "340"
-        ],
-        [
-          "306 08 10",
-          "10 x 2 x 0.75",
-          "18.5",
-          "319",
-          "470"
-        ],
-        [
-          "306 08 14",
-          "14 x 2 x 0.75",
-          "21.0",
-          "445",
-          "610"
-        ],
-        [
-          "306 08 19",
-          "19 x 2 x 0.75",
-          "24.0",
-          "525",
+          "311 70 12",
+          "12 x 3 x 0.4",
+          "23.0",
+          "495",
           "770"
-        ],
-        [
-          "306 08 24",
-          "24 x 2 x 0.75",
-          "27.0",
-          "663",
-          "950"
         ]
       ],
+      "catalogueNo": "311",
       "info": {
         "features": [
           "Flame retardant : IEC - 60332-3 (Cat A)",
-          "Tests & Materials : IEC - 60092/375",
           "Halogen free : IEC 60754 / 1-2",
           "Electron Beam Cross Linked",
-          "Smoke Density : IEC 61034/1-2",
-          "Gases corrosivity : IEC 60754-2",
-          "Gases toxicity : No toxicity to",
-          "IEC 60754-1",
           "Oil resistant"
         ],
         "technical": [
-          "Temperature Range : - 40C to +120C",
-          "Rated Voltage (U/U)  : 250 V",
-          "Test Voltage  : 1.5 kV",
-          "Bending Radius(Min) :  8 x Cable Diameter",
+          "Temperature Range : - 40⁰C to +120⁰C",
+          "Rated Voltage (U₀/U) : 250V",
+          "Bending Radius (Min.) :  6 x Cable Diameter",
           "Max. Conductor Temp. in Service : 85⁰C",
-          "Short-circuit temp (Max.) : 280⁰C"
+          "Short-circuit temp. (Max.) : 280⁰C"
         ],
         "application": [
-          "Used as Control and Communication",
-          "cables in radio, radar & information",
-          "systems of marine vehicles.",
-          "Minimizes radio interferences and",
-          "electrical influences.",
-          "For use in above and below decks."
+          "Fixed installations on marine vehicles",
+          "Fixed installations in power & control",
+          "systems below and above decks"
         ],
         "construction": [
-          "Conductor : Electrolytic, stranded, annealed copper wire.  IEC 60228 Class 2 (Class 5 / tinned on request)",
-          "Insulation : HEPR (Halogen free)",
-          "Layup : Cores laid up in pairs, pairs laid up concentrically",
-          "Separator : Glass Mica Tape",
-          "Screen : Electrolytic copper braided screen(90% coverage)",
-          "Separator : Glass Mica Tape",
-          "Outer Sheath : Halogen free, flame retardant, thermoset, polyolefin based jacket compound (Green)"
+          "Conductor : Electrolytic, stranded, annealed tinned copper wire. IEC 60228 Class 2",
+          "Insulation :  Electron Beam Cross Linked Polyolefin",
+          "Paired Screen :  Electrolytic Tinned Copper Braided Screen",
+          "Separator : Polyester Tape",
+          "Inner Sheath :  Polyester Tape overall inner covering",
+          "Screen : Electrolytic Tinned Copper Braid Screen",
+          "Separator :  Polyester Tape",
+          "Overall Screen : Tinned Copper Braid",
+          "Separator : Polyester Tape",
+          "Outer Sheath  : Elastomer based compound (Black)"
         ]
       },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwirmpna.jpg?v=1795085488405",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mwirmpna-3d.jpg?v=1795084382606"
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/598348bc7b.jpg?v=1796120257153",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/598348bc7b-3d.jpg?v=1796120286162"
     },
     {
       "id": "c9ad50bb02",
@@ -6286,7 +6358,8 @@
           "Standard colour Grey or Black, Other colours on request."
         ]
       },
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/6edbbe3826-3d.jpg?v=1794824798702"
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/6edbbe3826.jpg?v=1796128949487",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/6edbbe3826-3d.jpg?v=1796128864672"
     },
     {
       "id": "8293f96e0e",
@@ -6823,6 +6896,143 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/f000c53337.jpg?v=1795066264037",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/f000c53337-3d.jpg?v=1795066281766"
+    },
+    {
+      "id": "new-mx47dr64",
+      "family": "marine",
+      "name": "Multipair Individually Screened Plus Unscreened Multipair cable - 0.6mm², 600V Marine Cable",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm² Per Conductor",
+        "No. of Wires (Typical Values) x Single Wire Dia. (Max.)",
+        "Overall Diameter in (Nom.)",
+        "Max. Conductor Resistance at 20⁰C",
+        "Current Rating (Air ambient 50⁰C) at 50-60 Hz",
+        "Approx. Weight of Cable"
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "mm",
+          "Ω/km",
+          "Amps",
+          "Kg/Km"
+        ],
+        [
+          "N6145020887",
+          "6P x 0.6",
+          "19 / 0.2",
+          "11.4/12.5",
+          "33.2",
+          "2.0",
+          "170"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Fire retardant",
+          "Halogen free"
+        ],
+        "technical": [
+          "Temperature Range : - 65⁰C to +120⁰C",
+          "Rated Voltage (U₀/U) : 600 V",
+          "Test Voltage : 1.5 kV",
+          "Bending Radius(Min)",
+          "Flexing : 10 x Cable Diameter",
+          "Fixed : 4 x Cable Diameter",
+          "Specification : EED 50-12 (Rev 3)"
+        ],
+        "application": [
+          "Power, Lightning, Control & Communication",
+          "and Instrumentation circuits in surface ships",
+          "and submarines.",
+          "Used in fuel and lubrication oils, hydraulic",
+          "fluids and water surfaces."
+        ],
+        "construction": [
+          "Conductor : Circular Electroplated, annealed tinned flexible copper wire (Class 5) complying",
+          "with IS : 8130 -1984",
+          "Insulation : Electron Beam Cross Linked Dual layer Polyolefin Compound",
+          "Cores Laid up",
+          "Braiding : Annealed Tinned Copper braid (95% coverage)",
+          "Screen-Insulation : Electron Beam Cross Linked Polyolefin Compound",
+          "Pairs Laid up",
+          "Separator Tape : Polyester tape",
+          "Outer Sheath : Electron Beam Cross Linked Polyolefin Compound"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mx47dr64.jpg?v=1796103280818",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/new-mx47dr64-3d.jpg?v=1796103299473"
+    },
+    {
+      "id": "2a89cd8b7f",
+      "family": "marine",
+      "name": "Multipair Individually Screened Plus Unscreened Multipair Cables, Collectively Screened 0.6mm² Marine Cable",
+      "headers": [
+        "Part Number",
+        "Number of Cores and mm2 Per Conductor",
+        "Overall Diameter in (Nom.)",
+        "Max. Conductor Resistance at 200 C",
+        "Current Rating (Air ambient 50 0C) at 50-60 Hz",
+        "Approx. Weight of Cable"
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "mm",
+          "Ω/km",
+          "Amps",
+          "Kg/Km"
+        ],
+        [
+          "N6145020886",
+          "2P x 0.6",
+          "11.2/12.61",
+          "33.2",
+          "3.0",
+          "200"
+        ]
+      ],
+      "catalogueNo": "50-12",
+      "info": {
+        "features": [
+          "Fire retardant",
+          "Halogen free"
+        ],
+        "technical": [
+          "Temperature Range :  - 65⁰C to +120⁰C",
+          "Rated Voltage (U₀/U) : 600 V",
+          "Test Voltage  : 1.5 kV",
+          "Bending Radius(Min)",
+          "Flexing : 10 x Cable Diameter",
+          "Fixed : 4 x Cable Diameter",
+          "Specification : EED 50-12 (Rev 3)"
+        ],
+        "application": [
+          "Power, Lightning, Control & Communication",
+          "and Instrumentation circuits in surface ships",
+          "and submarines.",
+          "Used in fuel and lubrication oils, hydraulic",
+          "fluids and water surfaces."
+        ],
+        "construction": [
+          "Conductor :  Circular Electroplated, annealed tinned flexible copper wire (Class 5) complying",
+          "with IS : 8130 -1984",
+          "Insulation : Electron Beam Cross Linked Dual layer Polyolefin Compound",
+          "Cores Laid up",
+          "Braiding : Annealed Tinned Copper braid (95% coverage)",
+          "Screen-Insulation : Electron Beam Cross Linked Polyolefin Compound",
+          "Pairs Laid up",
+          "Separator Tape : Polyester tape",
+          "Braiding : Annealed Tinned Copper braid (95% coverage)",
+          "Outer Sheath : Electron Beam Cross Linked Polyolefin Compound"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/2a89cd8b7f.jpg?v=1796101828095",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/2a89cd8b7f-3d.jpg?v=1796099461117"
     },
     {
       "id": "ebd9288c40",
@@ -7588,76 +7798,6 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/0ffd17ae69.jpg?v=1795251851397",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/0ffd17ae69-3d.jpg?v=1795251867930"
-    },
-    {
-      "id": "598348bc7b",
-      "family": "marine",
-      "name": "LFMSGSSGO",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm2 Per Conductor",
-        "Outer Diameter in mm approx.",
-        "Copper Index",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "",
-          "Kg/Km",
-          ""
-        ],
-        [
-          "311 70 05",
-          "5 x 3 x 0.4",
-          "16.0",
-          "243",
-          "450"
-        ],
-        [
-          "311 70 12",
-          "12 x 3 x 0.4",
-          "23.0",
-          "495",
-          "770"
-        ]
-      ],
-      "catalogueNo": "311",
-      "info": {
-        "features": [
-          "Flame retardant : IEC - 60332-3 (Cat A)",
-          "Halogen free : IEC 60754 / 1-2",
-          "Electron Beam Cross Linked",
-          "Oil resistant"
-        ],
-        "technical": [
-          "Temperature Range : - 40⁰C to +120⁰C",
-          "Rated Voltage (U₀/U) : 250V",
-          "Bending Radius (Min.) :  6 x Cable Diameter",
-          "Max. Conductor Temp. in Service : 85⁰C",
-          "Short-circuit temp. (Max.) : 280⁰C"
-        ],
-        "application": [
-          "Fixed installations on marine vehicles",
-          "Fixed installations in power & control",
-          "systems below and above decks"
-        ],
-        "construction": [
-          "Conductor : Electrolytic, stranded, annealed tinned copper wire. IEC 60228 Class 2",
-          "Insulation :  Electron Beam Cross Linked Polyolefin",
-          "Paired Screen :  Electrolytic Tinned Copper Braided Screen",
-          "Separator : Polyester Tape",
-          "Inner Sheath :  Polyester Tape overall inner covering",
-          "Screen : Electrolytic Tinned Copper Braid Screen",
-          "Separator :  Polyester Tape",
-          "Overall Screen : Tinned Copper Braid",
-          "Separator : Polyester Tape",
-          "Outer Sheath  : Elastomer based compound (Black)"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/598348bc7b.jpg?v=1795159887299",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/598348bc7b-3d.jpg?v=1795159910469"
     },
     {
       "id": "new-mwitf71t",
@@ -8865,75 +9005,9 @@
       }
     },
     {
-      "id": "2a89cd8b7f",
-      "family": "marine",
-      "name": "Multipair Individually Screened Plus Unscreened Multipair Cables, Collectively Screened Marine Cable",
-      "headers": [
-        "Part Number",
-        "Number of Cores and mm2 Per Conductor",
-        "Overall Diameter in (Nom.)",
-        "Max. Conductor Resistance at 200 C",
-        "Current Rating (Air ambient 50 0C) at 50-60 Hz",
-        "Approx. Weight of Cable"
-      ],
-      "rows": [
-        [
-          "",
-          "",
-          "mm",
-          "Ω/km",
-          "Amps",
-          "Kg/Km"
-        ],
-        [
-          "N6145020886",
-          "2P x 0.6",
-          "11.2/12.61",
-          "33.2",
-          "3.0",
-          "200"
-        ]
-      ],
-      "catalogueNo": "50-12",
-      "info": {
-        "features": [
-          "Fire retardant",
-          "Halogen free"
-        ],
-        "technical": [
-          "Temperature Range :  - 65⁰C to +120⁰C",
-          "Rated Voltage (U₀/U) : 600 V",
-          "Test Voltage  : 1.5 kV",
-          "Bending Radius(Min)",
-          "Flexing : 10 x Cable Diameter",
-          "Fixed : 4 x Cable Diameter",
-          "Specification : EED 50-12 (Rev 3)"
-        ],
-        "application": [
-          "Power, Lightning, Control & Communication",
-          "and Instrumentation circuits in surface ships",
-          "and submarines.",
-          "Used in fuel and lubrication oils, hydraulic",
-          "fluids and water surfaces."
-        ],
-        "construction": [
-          "Conductor :  Circular Electroplated, annealed tinned flexible copper wire (Class 5) complying",
-          "with IS : 8130 -1984",
-          "Insulation : Electron Beam Cross Linked Dual layer Polyolefin Compound",
-          "Cores Laid up",
-          "Braiding : Annealed Tinned Copper braid (95% coverage)",
-          "Screen-Insulation : Electron Beam Cross Linked Polyolefin Compound",
-          "Pairs Laid up",
-          "Separator Tape : Polyester tape",
-          "Braiding : Annealed Tinned Copper braid (95% coverage)",
-          "Outer Sheath : Electron Beam Cross Linked Polyolefin Compound"
-        ]
-      }
-    },
-    {
       "id": "8da612b887",
       "family": "marine",
-      "name": "Individually Screened Plus UnScreened Quad Cables Collectively Screened Marine Cable",
+      "name": "Individually Screened Plus Unscreened Quad Cables Collectively Screened Marine Cable",
       "headers": [
         "Part Number",
         "Number of Cores and mm2 Per Conductor",
@@ -9003,7 +9077,9 @@
           "Separator Tape : Polyester tape",
           "Outer Sheath : Electron Beam Cross Linked Polyolefin Compound"
         ]
-      }
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/8da612b887.jpg?v=1796098338320",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/marine/8da612b887-3d.jpg?v=1796098352813"
     },
     {
       "id": "new-mwk8dulb",
