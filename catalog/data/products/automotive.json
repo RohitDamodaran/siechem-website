@@ -32182,6 +32182,159 @@
       ]
     },
     {
+      "id": "new-mx5o1ooi",
+      "family": "automotive",
+      "name": "FLR9Y-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C Bare / Tinned",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "D27206XX",
+          "0.50",
+          "16",
+          "0.21",
+          "1.10",
+          "0.22",
+          "1.4 / 1.6",
+          "6",
+          "37.1 / 38.2",
+          "15"
+        ],
+        [
+          "D27208XX",
+          "0.75",
+          "24",
+          "0.21",
+          "1.30",
+          "0.24",
+          "1.7 / 1.9",
+          "9",
+          "24.7 / 25.4",
+          "19"
+        ],
+        [
+          "D27210XX",
+          "1.00",
+          "32",
+          "0.21",
+          "1.50",
+          "0.24",
+          "1.9 / 2.1",
+          "12",
+          "18.5 / 19.1",
+          "24"
+        ],
+        [
+          "D27213XX",
+          "1.50",
+          "30",
+          "0.26",
+          "1.80",
+          "0.24",
+          "2.2 / 2.4",
+          "18",
+          "12.7 / 13.0",
+          "30"
+        ],
+        [
+          "D27214XX",
+          "2.00",
+          "28",
+          "0.31",
+          "2.00",
+          "0.28",
+          "2.5 / 2.8",
+          "22",
+          "9.42 / 9.69",
+          "37"
+        ],
+        [
+          "D27216XX",
+          "2.50",
+          "50",
+          "0.26",
+          "2.20",
+          "0.28",
+          "2.7 / 3.0",
+          "27",
+          "7.60 / 7.82",
+          "42"
+        ],
+        [
+          "D27219XX",
+          "4.00",
+          "56",
+          "0.31",
+          "2.80",
+          "0.32",
+          "3.4 / 3.7",
+          "41",
+          "4.71 / 4.85",
+          "58"
+        ],
+        [
+          "D27223XX",
+          "6.00",
+          "84",
+          "0.31",
+          "3.10",
+          "0.32",
+          "4.0 / 4.3",
+          "59",
+          "3.14 / 3.23",
+          "75"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "FL : Automotive cable",
+          "R : Reduced wall thickness",
+          "9Y : PP (Reduced wall thickness)"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor, (Asymmetrical Structure B)",
+          "Tinned on request",
+          "Insulation : PP low halogenated, (Reduced wall thickness)"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4nxb42.png?v=1796127545520",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4nxb42-3d.png?v=1796127549152"
+    },
+    {
       "id": "b6a296a1c7",
       "family": "automotive",
       "name": "Auto 180E-B",
@@ -32331,6 +32484,159 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/b6a296a1c7.png?v=1794892750229",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/b6a296a1c7-3d.png?v=1794892754347"
+    },
+    {
+      "id": "new-mx5rc767",
+      "family": "automotive",
+      "name": "FLR9Y-C",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C Bare / Tinned",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "D27305XX",
+          "0.35",
+          "19",
+          "0.16",
+          "0.90",
+          "0.22",
+          "1.4 / 1.6",
+          "5",
+          "54.4 / 55.5",
+          "12"
+        ],
+        [
+          "D27306XX",
+          "0.50",
+          "26",
+          "0.16",
+          "1.10",
+          "0.24",
+          "1.7 / 1.9",
+          "6",
+          "37.1 / 38.2",
+          "15"
+        ],
+        [
+          "D27308XX",
+          "0.75",
+          "38",
+          "0.16",
+          "1.30",
+          "0.24",
+          "1.9 / 2.1",
+          "9",
+          "24.7 / 25.4",
+          "19"
+        ],
+        [
+          "D27310XX",
+          "1.00",
+          "54",
+          "0.16",
+          "1.50",
+          "0.24",
+          "2.2 / 2.4",
+          "12",
+          "18.5 / 19.1",
+          "24"
+        ],
+        [
+          "D27313XX",
+          "1.50",
+          "76",
+          "0.16",
+          "1.80",
+          "0.28",
+          "2.5 / 2.8",
+          "18",
+          "12.7 / 13.0",
+          "30"
+        ],
+        [
+          "D27316XX",
+          "2.50",
+          "140",
+          "0.16",
+          "2.20",
+          "0.28",
+          "2.7 / 3.0",
+          "27",
+          "7.60 / 7.82",
+          "42"
+        ],
+        [
+          "D27319XX",
+          "4.00",
+          "224",
+          "0.16",
+          "2.80",
+          "0.32",
+          "3.4 / 3.7",
+          "41",
+          "4.71 / 4.85",
+          "58"
+        ],
+        [
+          "D27323XX",
+          "6.00",
+          "320",
+          "0.16",
+          "3.40",
+          "0.32",
+          "4.0 / 4.3",
+          "59",
+          "3.14 / 3.23",
+          "75"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "FL : Automotive cable",
+          "R : Reduced wall thickness",
+          "9Y : PP (Reduced wall thickness)"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor, (Asymmetrical Structure B)",
+          "Tinned on request",
+          "Insulation : PP low halogenated, (Reduced wall thickness)"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx5rc767.png?v=1796193741436",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx5rc767-3d.png?v=1796193807519"
     },
     {
       "id": "new-mwvpu9nx",
@@ -34174,6 +34480,204 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/2a86bdeee2.png?v=1795177576230",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/2a86bdeee2-3d.png?v=1795177579995"
+    },
+    {
+      "id": "new-mx5ruaiv",
+      "family": "automotive",
+      "name": "A4 2X-TAD",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "D19025XX",
+          "8.00",
+          "98",
+          "0.33",
+          "4.3",
+          "0.32",
+          "4.6 / 5.0",
+          "587",
+          "2.38",
+          "103"
+        ],
+        [
+          "D19027XX",
+          "10.00",
+          "63",
+          "0.46",
+          "4.5",
+          "0.48",
+          "5.3 / 6.0",
+          "111",
+          "1.82",
+          "120"
+        ],
+        [
+          "D19028XX",
+          "16.00",
+          "105",
+          "0.46",
+          "6.3",
+          "0.52",
+          "1.9 / 2.1",
+          "180",
+          "1.16",
+          "162"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Electron beam cross linked",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +150°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bendin radius : 3 x Cable OD",
+          "Standard : ES-AU5T-1A348-AA"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Stranded bare copper conductor (Symmetrical structure A)",
+          "Insulation : EBXL - XLPE",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx5ruaiv.png?v=1796198227619",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx5ruaiv-3d.png?v=1796198230370"
+    },
+    {
+      "id": "new-mx5xusx7",
+      "family": "automotive",
+      "name": "A4 2X-TBD",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "D19225XX",
+          "8",
+          "240",
+          "0.21",
+          "4.3",
+          "0.32",
+          "4.6 / 5.0",
+          "87",
+          "2.38",
+          "103"
+        ],
+        [
+          "D19227XX",
+          "10",
+          "320",
+          "0.21",
+          "4.5",
+          "0.48",
+          "5.3 / 6.0",
+          "111",
+          "1.82",
+          "120"
+        ],
+        [
+          "D19228XX",
+          "16",
+          "512",
+          "0.21",
+          "6.3",
+          "0.52",
+          "6.4 / 7.2",
+          "180",
+          "1.16",
+          "162"
+        ],
+        [
+          "D19230XX",
+          "25",
+          "790",
+          "0.21",
+          "7.8",
+          "0.52",
+          "7.9 / 8.7",
+          "253",
+          "0.743",
+          "213"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Electron beam cross linked",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +150°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bendin radius : 3 x Cable OD",
+          "Standard : ES-AU5T-1A348-AA"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Stranded bare copper conductor (Symmetrical structure A)",
+          "Insulation : EBXL - XLPE",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx5ruaiv.png?v=1796198227619",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx5ruaiv-3d.png?v=1796198230370"
     },
     {
       "id": "new-mwvq99fw",
@@ -38385,6 +38889,211 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/3f76af1eb8-3d.png?v=1794920711201"
     },
     {
+      "id": "new-mx60ihcx",
+      "family": "automotive",
+      "name": "FLR7Y-A5-TAD",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "C85702XX",
+          "0.22",
+          "7",
+          "0.21",
+          "0.70",
+          "0.20",
+          "1.10 / 1.20",
+          "3",
+          "84.8",
+          "11"
+        ],
+        [
+          "D85705XX",
+          "0.35",
+          "7",
+          "0.27",
+          "0.90",
+          "0.20",
+          "1.20 / 1.40",
+          "5",
+          "54.4",
+          "14"
+        ],
+        [
+          "D85706XX",
+          "0.50",
+          "19",
+          "0.19",
+          "1.10",
+          "0.22",
+          "1.40 / 1.60",
+          "6",
+          "37.1",
+          "18"
+        ],
+        [
+          "D85708XX",
+          "0.75",
+          "19",
+          "0.24",
+          "1.30",
+          "0.24",
+          "1.70 / 1.90",
+          "9",
+          "24.7",
+          "23"
+        ],
+        [
+          "D85710XX",
+          "1.00",
+          "19",
+          "0.27",
+          "1.50",
+          "0.24",
+          "1.90 / 2.10",
+          "12",
+          "18.5",
+          "28"
+        ],
+        [
+          "D85713XX",
+          "1.50",
+          "19",
+          "0.33",
+          "1.80",
+          "0.24",
+          "2.20 / 2.40",
+          "17",
+          "12.7",
+          "36"
+        ],
+        [
+          "D85714XX",
+          "2.00",
+          "19",
+          "0.38",
+          "2.00",
+          "0.28",
+          "2.50 / 2.80",
+          "22",
+          "9.42",
+          "44"
+        ],
+        [
+          "D85716XX",
+          "2.50",
+          "37",
+          "0.29",
+          "2.20",
+          "0.28",
+          "2.70 / 3.00",
+          "27",
+          "7.60",
+          "50"
+        ],
+        [
+          "D85717XX",
+          "3.00",
+          "37",
+          "0.34",
+          "2.40",
+          "0.32",
+          "3.10 / 3.40",
+          "33",
+          "6.15",
+          "58"
+        ],
+        [
+          "D85719XX",
+          "4.00",
+          "37",
+          "0.38",
+          "2.80",
+          "0.32",
+          "3.40 / 3.70",
+          "41",
+          "4.71",
+          "68"
+        ],
+        [
+          "C85721XX",
+          "5.00",
+          "37",
+          "0.43",
+          "3.10",
+          "0.32",
+          "3.90 / 4.20",
+          "52",
+          "3.94",
+          "78"
+        ],
+        [
+          "C85723XX",
+          "6.00",
+          "37",
+          "0.45",
+          "3.40",
+          "0.32",
+          "4.00 / 4.30",
+          "62",
+          "3.14",
+          "89"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Electron beam cross linked",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +175°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bending radius : 5 x Cable OD",
+          "FL : Automotive Cable",
+          "R : Reduced wall thickness",
+          "7Y : Ethylene tetrafluoroethylene (ETFE)",
+          "A5 : Class E",
+          "Standard : ES-AU5T-1A348-AA"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor, Symmetrical structure A",
+          "Insulation : Ethylene tetrafluoroethylene (ETFE) (Thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx60ihcx.png?v=1796209338432",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx60ihcx-3d.png?v=1796209342087"
+    },
+    {
       "id": "efa18c090b",
       "family": "automotive",
       "name": "WXC RoHS ",
@@ -42523,6 +43232,211 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx33ltmo-3d.png?v=1796033555844"
     },
     {
+      "id": "new-mx61m2mg",
+      "family": "automotive",
+      "name": "FLR7Y-A5-TBD",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "C85805XX",
+          "0.35",
+          "12",
+          "0.21",
+          "0.90",
+          "0.20",
+          "1.20 / 1.40",
+          "5",
+          "54.4",
+          "14"
+        ],
+        [
+          "C85806XX",
+          "0.50",
+          "16",
+          "0.21",
+          "1.10",
+          "0.22",
+          "1.40 / 1.60",
+          "6",
+          "37.1",
+          "18"
+        ],
+        [
+          "C85808XX",
+          "0.75",
+          "24",
+          "0.21",
+          "1.30",
+          "0.24",
+          "1.70 / 1.90",
+          "9",
+          "24.7",
+          "23"
+        ],
+        [
+          "C85810XX",
+          "1.00",
+          "32",
+          "0.21",
+          "1.50",
+          "0.24",
+          "1.90 / 2.10",
+          "12",
+          "18.5",
+          "28"
+        ],
+        [
+          "C85813XX",
+          "1.50",
+          "30",
+          "0.26",
+          "1.80",
+          "0.24",
+          "2.20 / 2.40",
+          "17",
+          "12.7",
+          "36"
+        ],
+        [
+          "C85814XX",
+          "2.00",
+          "28",
+          "0.31",
+          "2.00",
+          "0.28",
+          "2.20 / 2.40",
+          "22",
+          "9.42",
+          "44"
+        ],
+        [
+          "C85816XX",
+          "2.50",
+          "50",
+          "0.26",
+          "2.20",
+          "0.28",
+          "2.50 / 2.80",
+          "27",
+          "7.60",
+          "50"
+        ],
+        [
+          "C85817XX",
+          "3.00",
+          "44",
+          "0.31",
+          "2.40",
+          "0.32",
+          "2.70 / 3.00",
+          "33",
+          "6.15",
+          "58"
+        ],
+        [
+          "C85819XX",
+          "4.00",
+          "56",
+          "0.31",
+          "2.80",
+          "0.32",
+          "3.10 / 3.40",
+          "41",
+          "4.71",
+          "68"
+        ],
+        [
+          "C85821XX",
+          "5.00",
+          "65",
+          "0.33",
+          "3.10",
+          "0.32",
+          "3.40 / 3.70",
+          "52",
+          "3.94",
+          "78"
+        ],
+        [
+          "C85823XX",
+          "6.00",
+          "84",
+          "0.31",
+          "3.40",
+          "0.32",
+          "3.90 / 4.20",
+          "62",
+          "3.14",
+          "89"
+        ],
+        [
+          "C85827XX",
+          "10.00",
+          "80",
+          "0.41",
+          "4.50",
+          "0.48",
+          "4.00 / 4.30",
+          "106",
+          "1.82",
+          "128"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Electron beam cross linked",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +175°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bending radius : 5 x Cable OD",
+          "FL : Automotive Cable",
+          "R : Reduced wall thickness",
+          "7Y : Ethylene tetrafluoroethylene (ETFE)",
+          "A5 : Class E",
+          "Standard : ES-AU5T-1A348-AA"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor, Symmetrical structure A",
+          "Insulation : Ethylene tetrafluoroethylene (ETFE) (Thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx61m2mg.png?v=1796210949449",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx61m2mg-3d.png?v=1796210952495"
+    },
+    {
       "id": "2133632066",
       "family": "automotive",
       "name": "FLR4Y-B",
@@ -42704,6 +43618,199 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/2133632066-3d.png?v=1794995343336"
     },
     {
+      "id": "new-mx63cdav",
+      "family": "automotive",
+      "name": "FLR7Y-A5-TCD",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "D50205XX",
+          "0.35",
+          "12",
+          "0.21",
+          "0.90",
+          "0.20",
+          "1.20 / 1.40",
+          "5",
+          "54.4",
+          "14"
+        ],
+        [
+          "D50206XX",
+          "0.50",
+          "16",
+          "0.21",
+          "1.10",
+          "0.22",
+          "1.40 / 1.60",
+          "6",
+          "37.1",
+          "18"
+        ],
+        [
+          "D50208XX",
+          "0.75",
+          "24",
+          "0.21",
+          "1.30",
+          "0.24",
+          "1.70 / 1.90",
+          "9",
+          "24.7",
+          "23"
+        ],
+        [
+          "D50210XX",
+          "1.00",
+          "32",
+          "0.21",
+          "1.50",
+          "0.24",
+          "1.90 / 2.10",
+          "12",
+          "18.5",
+          "28"
+        ],
+        [
+          "D50213XX",
+          "1.50",
+          "30",
+          "0.26",
+          "1.80",
+          "0.24",
+          "2.20 / 2.40",
+          "17",
+          "12.7",
+          "36"
+        ],
+        [
+          "D50214XX",
+          "2.00",
+          "28",
+          "0.31",
+          "2.00",
+          "0.28",
+          "2.50 / 2.80",
+          "22",
+          "9.42",
+          "44"
+        ],
+        [
+          "D50216XX",
+          "2.50",
+          "50",
+          "0.26",
+          "2.20",
+          "0.28",
+          "2.70 / 3.00",
+          "27",
+          "7.60",
+          "50"
+        ],
+        [
+          "D50217XX",
+          "3.00",
+          "44",
+          "0.31",
+          "2.40",
+          "0.32",
+          "3.10 / 3.40",
+          "33",
+          "6.15",
+          "58"
+        ],
+        [
+          "D50219XX",
+          "4.00",
+          "56",
+          "0.31",
+          "2.80",
+          "0.32",
+          "3.40 / 3.70",
+          "41",
+          "4.71",
+          "68"
+        ],
+        [
+          "D50221XX",
+          "5.00",
+          "65",
+          "0.33",
+          "3.10",
+          "0.32",
+          "3.90 / 4.20",
+          "52",
+          "3.94",
+          "78"
+        ],
+        [
+          "D50223XX",
+          "6.00",
+          "84",
+          "0.31",
+          "3.40",
+          "0.32",
+          "4.00 / 4.30",
+          "62",
+          "3.14",
+          "89"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Electron beam cross linked",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +175°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bending radius : 5 x Cable OD",
+          "FL : Automotive Cable",
+          "R : Reduced wall thickness",
+          "7Y : Ethylene tetrafluoroethylene (ETFE)",
+          "A5 : Class E",
+          "Standard : ES-AU5T-1A348-AA"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor, Symmetrical structure A",
+          "Insulation : Ethylene tetrafluoroethylene (ETFE) (Thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx61m2mg.png?v=1796210949449",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx63cdav-3d.png?v=1796214143204"
+    },
+    {
       "id": "new-mx34beq0",
       "family": "automotive",
       "name": "FLR6YB2G",
@@ -42844,6 +43951,199 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx34u7xk.png?v=1796035060044",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx34u7xk-3d.png?v=1796035063496"
+    },
+    {
+      "id": "new-mx64b3ty",
+      "family": "automotive",
+      "name": "FLR6Y-A6-TAD",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
+        ],
+        [
+          "D50205XX",
+          "0.35",
+          "12",
+          "0.21",
+          "0.90",
+          "0.20",
+          "1.20 / 1.40",
+          "5",
+          "54.4",
+          "14"
+        ],
+        [
+          "D50206XX",
+          "0.50",
+          "16",
+          "0.21",
+          "1.10",
+          "0.22",
+          "1.40 / 1.60",
+          "6",
+          "37.1",
+          "18"
+        ],
+        [
+          "D50208XX",
+          "0.75",
+          "24",
+          "0.21",
+          "1.30",
+          "0.24",
+          "1.70 / 1.90",
+          "9",
+          "24.7",
+          "23"
+        ],
+        [
+          "D50210XX",
+          "1.00",
+          "32",
+          "0.21",
+          "1.50",
+          "0.24",
+          "1.90 / 2.10",
+          "12",
+          "18.5",
+          "28"
+        ],
+        [
+          "D50213XX",
+          "1.50",
+          "30",
+          "0.26",
+          "1.80",
+          "0.24",
+          "2.20 / 2.40",
+          "17",
+          "12.7",
+          "36"
+        ],
+        [
+          "D50214XX",
+          "2.00",
+          "28",
+          "0.31",
+          "2.00",
+          "0.28",
+          "2.50 / 2.80",
+          "22",
+          "9.42",
+          "44"
+        ],
+        [
+          "D50216XX",
+          "2.50",
+          "50",
+          "0.26",
+          "2.20",
+          "0.28",
+          "2.70 / 3.00",
+          "27",
+          "7.60",
+          "50"
+        ],
+        [
+          "D50217XX",
+          "3.00",
+          "44",
+          "0.31",
+          "2.40",
+          "0.32",
+          "3.10 / 3.40",
+          "33",
+          "6.15",
+          "58"
+        ],
+        [
+          "D50219XX",
+          "4.00",
+          "56",
+          "0.31",
+          "2.80",
+          "0.32",
+          "3.40 / 3.70",
+          "41",
+          "4.71",
+          "68"
+        ],
+        [
+          "D50221XX",
+          "5.00",
+          "65",
+          "0.33",
+          "3.10",
+          "0.32",
+          "3.90 / 4.20",
+          "52",
+          "3.94",
+          "78"
+        ],
+        [
+          "D50223XX",
+          "6.00",
+          "84",
+          "0.31",
+          "3.40",
+          "0.32",
+          "4.00 / 4.30",
+          "62",
+          "3.14",
+          "89"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Electron beam cross linked",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +175°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bending radius : 5 x Cable OD",
+          "FL : Automotive Cable",
+          "R : Reduced wall thickness",
+          "7Y : Ethylene tetrafluoroethylene (ETFE)",
+          "A5 : Class E",
+          "Standard : ES-AU5T-1A348-AA"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor, Symmetrical Structure A",
+          "Insulation : Fluorinated Ethylene Propylene (FEP)",
+          "(Thin wall thickness)"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx64b3ty.png?v=1796215479377",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx64b3ty-3d.png?v=1796215485000"
     },
     {
       "id": "new-mx35ae8f",
