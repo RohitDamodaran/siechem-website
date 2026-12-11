@@ -23843,7 +23843,7 @@
           "0.375",
           "0.20",
           "0.9 / 1.0",
-          "1.7",
+          "1.4",
           "315",
           "5",
           "500"
@@ -24905,6 +24905,85 @@
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/bedc99bddc.png?v=1795502408205",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/bedc99bddc-3d.png?v=1795502419585",
       "colorNote": "** We have obtained various approvals, accreditations, and certifications — some of which may not be relevant to this catalog.\nCurrent Carrying capacity given is for the maximum conductor operating of 150°C and ambient air temperature of 40°C. \n* Other length as per Customer order."
+    },
+    {
+      "id": "new-mxihvwwc",
+      "family": "automotive",
+      "name": "FLCuSn03UY",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D22401XX",
+          "0.13",
+          "7",
+          "0.16",
+          "0.55",
+          "0.16",
+          "0.85 / 0.95",
+          "1.9",
+          "170",
+          "5",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "RoHS",
+          "High dielsectric strenght",
+          "Ideal for low-voltage signal and communication system",
+          "High tensile strength",
+          "Resistant to oils, fuels, acids and alkaline",
+          "Low capacitance and power loss"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x Cable OD (Static)",
+          "FL : Automotive cable",
+          "M : Other than plain copper conductor material",
+          "R : Reduced wall thickness",
+          "Y : Soft PVC",
+          "Standard : ISO 19642-4, LV 112-4"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Cu Mg Alloy",
+          "Insulation : Plasticized PVC (Reduced wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxhkok04.png?v=1796908210179",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxhkok04-3d.png?v=1796908213675"
     },
     {
       "id": "562a9e6499",
@@ -26814,6 +26893,86 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4mvjcz-3d.png?v=1796125896319"
     },
     {
+      "id": "new-mxiw366x",
+      "family": "automotive",
+      "name": "FLCuMg02UY",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D22501XX",
+          "0.13",
+          "7",
+          "0.16",
+          "0.55",
+          "0.16",
+          "0.85 / 0.95",
+          "2.20",
+          "170",
+          "5",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Electron Beam Cross Linked",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x Cable OD (Static)",
+          "FL : Automotive cable",
+          "CuMg02 : Copper alloys",
+          "U : Ultrathin thickness of insulation",
+          "Y : Soft PVC",
+          "Standard : ISO 19642-4, LV 112-4"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Copper alloy CuMg 0.2 alloy; IACS 75% Mg content (0.2 ± 0.06%)",
+          "(Symmetrical structure A)",
+          "Insulation : Plasticized PVC (Ultra thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxiw366x.png?v=1796987877853",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxiw366x-3d.png?v=1796987867952"
+    },
+    {
       "id": "0e58c0cd6e",
       "family": "automotive",
       "name": "Metal - Leaf Shielded Camera",
@@ -27969,6 +28128,86 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4n86ky.png?v=1796126387466",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4n86ky-3d.png?v=1796126392733"
+    },
+    {
+      "id": "new-mxiwcf41",
+      "family": "automotive",
+      "name": "FLCuSn03RY",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D49601XX",
+          "0.13",
+          "7",
+          "0.16",
+          "0.55",
+          "0.20",
+          "0.95 / 1.05",
+          "2.0",
+          "170",
+          "5",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Electron Beam Cross Linked",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x Cable OD (Static)",
+          "FL : Automotive cable",
+          "CuMg02 : Copper alloys",
+          "U : Ultrathin thickness of insulation",
+          "Y : Soft PVC",
+          "Standard : ISO 19642-4, LV 112-4"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Copper alloy CuMg 0.2 alloy; IACS 75% Mg content (0.2 ± 0.06%)",
+          "(Symmetrical structure A)",
+          "Insulation : Plasticized PVC (Ultra thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxiwcf41.png?v=1796988420428",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxiwcf41-3d.png?v=1796988426030"
     },
     {
       "id": "am78d034fb",
@@ -30192,6 +30431,86 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/8e5a141546-3d.png?v=1795584839108"
     },
     {
+      "id": "new-mxiwyj8h",
+      "family": "automotive",
+      "name": "FLCuMg02RY",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D48601XX",
+          "0.13",
+          "7",
+          "0.16",
+          "0.55",
+          "0.20",
+          "0.95 / 1.05",
+          "2.0",
+          "136",
+          "5",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Electron Beam Cross Linked",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x Cable OD (Static)",
+          "FL : Automotive cable",
+          "CuMg02 : Copper alloys",
+          "U : Ultrathin thickness of insulation",
+          "Y : Soft PVC",
+          "Standard : ISO 19642-4, LV 112-4"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Copper alloy CuMg 0.2 alloy; IACS 75% Mg content (0.2 ± 0.06%)",
+          "(Symmetrical structure A)",
+          "Insulation : Plasticized PVC (Ultra thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxiwyj8h.png?v=1796989452337",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxiwyj8h-3d.png?v=1796989475737"
+    },
+    {
       "id": "918aa7162a",
       "family": "automotive",
       "name": "Auto 125X-A / FLR2X-A",
@@ -31329,6 +31648,82 @@
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/71ae1d57fd.png?v=1795168004640",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/71ae1d57fd-3d.png?v=1795168008002",
       "colorNote": "Current carrying capacity given is for the maximum conductor operating temperature of 125°C and ambient air temperature of 40°C.\n* Other length as per customer order.\n** We have obtained various approvals, accreditations, and certifications — some of which may not be relevant to this catalog"
+    },
+    {
+      "id": "new-mxizz66u",
+      "family": "automotive",
+      "name": "NF3MR",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D22601XX",
+          "0.13",
+          "7",
+          "0.16",
+          "0.55",
+          "0.20",
+          "0.95 / 1.05",
+          "2",
+          "170",
+          "6",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Electron Beam Cross Linked",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x Cable OD (Static)",
+          "Standard : RNDS-13-00005"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Copper alloy CuMg 0.2 alloy; IACS 75% Mg content (0.2 ± 0.06%)",
+          "(Symmetrical structure A)",
+          "Insulation : Low halogen PP (Thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxizz66u.png?v=1796994338460",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxizz66u-3d.png?v=1796994342618"
     },
     {
       "id": "4a10ef3bff",
