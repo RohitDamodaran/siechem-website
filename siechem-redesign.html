@@ -1,4 +1,4 @@
-﻿<!--
+<!--
   FILE: /siechem-redesign.html
 
   PURPOSE:
@@ -31,26 +31,23 @@
 -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Siechem</title>
-  <meta name="description" content="India's leading specialty wires & cables manufacturer. AS9100, TÜV, UL & MIL-Spec qualified for Aerospace, Automotive, Defence, Solar and Industrial applications.">
-  <meta name="keywords" content="specialty cables, automotive cables, aerospace wires, solar cables, defence cables, MIL-spec, siechem, Chennai">
+  <meta name="description"
+    content="India's leading specialty wires & cables manufacturer. AS9100, TÜV, UL & MIL-Spec qualified for Aerospace, Automotive, Defence, Solar and Industrial applications.">
+  <meta name="keywords"
+    content="specialty cables, automotive cables, aerospace wires, solar cables, defence cables, MIL-spec, siechem, Chennai">
   <meta property="og:title" content="Siechem Wires & Cables — Precision Wiring for Critical Applications">
-  <meta property="og:description" content="India's leading specialty wires & cables manufacturer. AS9100, TÜV, UL & MIL-Spec qualified.">
+  <meta property="og:description"
+    content="India's leading specialty wires & cables manufacturer. AS9100, TÜV, UL & MIL-Spec qualified.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://siechem.vercel.app/">
   <link rel="stylesheet" href="/theme.css">
 
   <style>
-    /* ───────── Color Scheme (Unchanged) ───────── */
-    :root {
-      --accent: #E00000;
-      --accent-2: #B00000;
-      --accent-soft: rgba(224,0,0,0.25);
-    }
-
     /* ───────── Hero Section ───────── */
     .hero-video-section {
       position: relative;
@@ -58,11 +55,15 @@
       min-height: 560px;
       width: 100%;
       overflow: hidden;
-      background: #120505;
+      background: var(--surface-dark);
     }
+
     .hero-video-bg {
       position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       opacity: 1;
       transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
@@ -71,116 +72,137 @@
          amplify the source's compression artefacts. Grading is baked into the
          encode instead. The overlay below handles darkening for text contrast. */
     }
+
     .hero-video-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.10);
+      background: rgba(0, 0, 0, 0.10);
       z-index: 2;
     }
+
     /* Headline band sitting under the video. On its own light background the
        copy no longer needs the text-shadows it carried when overlaid. */
     .hero-statement {
       background: var(--bg);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0 12px;
+      padding: 20px 0 18px;
     }
+
     .hero-statement-inner {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       text-align: center;
     }
+
     .hero-statement-ctas {
       justify-content: center;
       gap: 12px;
       margin-top: 16px;
     }
+
     .hero-eyebrow {
       font-family: var(--mono);
-      font-size: 16px;
-      letter-spacing: 0.1em;
+      font-size: var(--fs-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 8px;
-      font-weight: 500;
+      font-weight: 700;
     }
-    /* Higher-specificity selector (not just .hero-eyebrow-muted alone) --
-       this file has duplicate .hero-eyebrow rules further down (leftover
-       from earlier edits) that reset color:var(--accent) at equal
-       specificity, and being later in source order they were winning over
-       a same-specificity override. */
-    /* line-height (not just margin) is what actually drives most of the
-       visible gap between these two lines -- the sitewide default is 1.6,
-       so even with margin-bottom near zero there was still ~26px of
-       line-box space per line. Tightened to 1.05, close to the text's own
-       cap-height, so the reduction is actually visible. */
-    .hero-eyebrow.hero-eyebrow-muted { color: var(--text-muted); margin-bottom: 0.1px; line-height: 1.05; }
+
+    .hero-eyebrow.hero-eyebrow-muted {
+      color: var(--text-muted);
+      margin-bottom: 0.1px;
+      line-height: 1.05;
+    }
+
     .hero-title {
-      font-size: clamp(20px, 3.2vw, 20px);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -1px;
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .hero-title-sub {
+      font-size: var(--fs-base);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0;
+      margin-bottom: 4px;
       color: var(--text-muted);
     }
+
     .hero-title em {
-      font-style: italic;
-      color: #E00000;
-      font-weight: 900;
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 700;
     }
+
     .hero-subtitle {
-      font-size: 17px;
+      font-size: var(--fs-lede);
       line-height: 1.6;
-      color: rgba(255,255,255,0.95);
-      text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
       margin-bottom: 32px;
       max-width: 720px;
       margin-left: auto;
       margin-right: auto;
     }
-    
+
     /* Hero Search Bar */
     .hero-search-container {
       max-width: 580px;
       margin: 0 auto 32px auto;
       position: relative;
     }
+
     .hero-search-form {
       display: flex;
-      background: rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius:0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0;
       overflow: hidden;
       transition: all 0.25s ease;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
     }
+
     .hero-search-form:focus-within {
       background: #FFFFFF;
       border-color: var(--accent);
     }
+
     .hero-search-input {
       flex: 1;
       padding: 16px 20px;
       border: none;
       background: transparent;
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: var(--fs-base);
       font-weight: 500;
       font-family: inherit;
     }
+
     .hero-search-input::placeholder {
-      color: rgba(255,255,255,0.6);
+      color: rgba(255, 255, 255, 0.6);
       transition: color 0.2s ease;
     }
+
     .hero-search-form:focus-within .hero-search-input {
       color: var(--text);
     }
+
     .hero-search-form:focus-within .hero-search-input::placeholder {
       color: var(--text-faint);
     }
+
     .hero-search-input:focus {
       outline: none;
     }
+
     .hero-search-btn {
       padding: 0 24px;
       background: var(--accent);
@@ -193,17 +215,21 @@
       transition: background 0.15s;
       cursor: pointer;
     }
-    .hero-search-btn:hover {background: var(--accent-2);}
+
+    .hero-search-btn:hover {
+      background: var(--accent-2);
+    }
 
     /* ───────── Product Ribbon ───────── */
     .product-ribbon {
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
       padding: 20px 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
       position: relative;
       z-index: 10;
     }
+
     .ribbon-inner {
       display: flex;
       justify-content: center;
@@ -211,32 +237,41 @@
       gap: 16px;
       flex-wrap: wrap;
     }
+
     .ribbon-label {
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: var(--fs-xs);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--text-muted);
       margin-right: 12px;
     }
+
     .ribbon-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 22px;
+      padding: 10px 20px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius:0;
-      font-size: 13.5px;
-      font-weight: 700;
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      font-weight: 600;
       color: var(--text);
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
+
     .ribbon-link:hover {
-      transform: translateY(-1px); background: var(--accent-soft); border-color: var(--accent); color: var(--accent);}
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .ribbon-link svg {
       transition: transform 0.2s;
     }
+
     .ribbon-link:hover svg {
       transform: translateX(3px);
     }
@@ -245,40 +280,36 @@
     .section-padding {
       padding: 40px 0;
     }
+
     .bg-light-grey {
-      background: #F8FAFC;
+      background: var(--bg-soft);
     }
+
     .section-header {
       max-width: 720px;
       margin: 0 auto 30px auto;
       text-align: center;
     }
+
     .section-eyebrow {
       font-family: var(--mono);
-      font-size: 16px;
+      font-size: var(--fs-xs);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--accent);
-      font-weight: 800;
+      font-weight: 700;
       margin-bottom: 8px;
       display: inline-block;
     }
-        .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 16px;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
+
     .section-title {
-      font-size: clamp(27px, 3.2vw, 30px);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.6px;
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
       color: var(--text);
     }
-    
+
     /* ───────── At a Glance (Premium Video Carousel) ───────── */
     .section-header-carousel {
       display: flex;
@@ -286,14 +317,16 @@
       align-items: flex-end;
       margin-bottom: 40px;
     }
+
     .carousel-nav-buttons {
       display: flex;
       gap: 12px;
     }
+
     .carousel-nav-btn {
       width: 48px;
       height: 48px;
-      border-radius:0;
+      border-radius: 0;
       background: #FFFFFF;
       border: 1.5px solid var(--border-strong);
       color: var(--text-muted);
@@ -302,15 +335,22 @@
       justify-content: center;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
+
     .carousel-nav-btn:hover {
       transform: scale(1.06);
-      box-shadow: 0 4px 12px rgba(224,0,0, 0.12); border-color: var(--accent); color: var(--accent); background: var(--accent-soft);}
+      box-shadow: 0 4px 12px rgba(224, 0, 0, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .carousel-nav-btn:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(224,0,0,0.18);
+      box-shadow: 0 0 0 3px rgba(224, 0, 0, 0.18);
     }
+
     .carousel-scroll-wrap {
       display: flex;
       gap: 24px;
@@ -318,31 +358,40 @@
       scroll-snap-type: x mandatory;
       padding-bottom: 24px;
       scroll-behavior: smooth;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* IE 10+ */
+      scrollbar-width: none;
+      /* Firefox */
+      -ms-overflow-style: none;
+      /* IE 10+ */
     }
+
     .carousel-scroll-wrap::-webkit-scrollbar {
-      display: none; /* WebKit */
+      display: none;
+      /* WebKit */
     }
+
     .video-card {
       flex: 0 0 calc(33.333% - 16px);
       scroll-snap-align: start;
       aspect-ratio: 16 / 10.5;
       min-width: 320px;
       position: relative;
-      border-radius:0;
+      border-radius: var(--radius);
       overflow: hidden;
       background: #FFFFFF;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-card);
       border: 1px solid var(--border);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s ease;
       display: flex;
       flex-direction: column;
     }
+
     .video-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(224,0,0, 0.14); border-color: rgba(224,0,0, 0.35);}
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-border);
+    }
+
     .video-card-inner {
       width: 100%;
       height: 100%;
@@ -351,6 +400,7 @@
       flex-direction: column;
       flex-grow: 1;
     }
+
     .video-card-thumb-wrap {
       position: relative;
       width: 100%;
@@ -358,6 +408,7 @@
       overflow: hidden;
       background: #0D0C0C;
     }
+
     .video-card-video {
       width: 100%;
       height: 100%;
@@ -366,11 +417,13 @@
       transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       filter: grayscale(15%) brightness(95%);
     }
+
     .video-card:hover .video-card-video {
       opacity: 0.9;
       transform: scale(1.05);
       filter: grayscale(0%) brightness(100%);
     }
+
     /* YouTube-backed cards: a static thumbnail image standing in for the
        <video> element above, same treatment so the two card types are
        visually identical at rest and on hover. */
@@ -383,31 +436,37 @@
       transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       filter: grayscale(15%) brightness(95%);
     }
+
     .video-card:hover .video-card-thumb-img {
       opacity: 0.9;
       transform: scale(1.05);
       filter: grayscale(0%) brightness(100%);
     }
+
     .video-card-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.42);
+      background: rgba(0, 0, 0, 0.42);
       z-index: 1;
       transition: background 0.4s ease;
     }
-    .video-card:hover .video-card-overlay {background: rgba(0,0,0,0.42);}
+
+    .video-card:hover .video-card-overlay {
+      background: rgba(0, 0, 0, 0.42);
+    }
+
     .video-card-badge {
       position: absolute;
       top: 18px;
       left: 18px;
       z-index: 2;
-      padding: 6px 12px;
-      border-radius:0;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       background: rgba(17, 24, 39, 0.65);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -415,8 +474,13 @@
       color: #FFFFFF;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .video-card:hover .video-card-badge {
-      box-shadow: 0 4px 12px rgba(224,0,0, 0.4); background: var(--accent); border-color: var(--accent-light);}
+      box-shadow: 0 4px 12px rgba(224, 0, 0, 0.4);
+      background: var(--accent);
+      border-color: var(--accent-light);
+    }
+
     .video-card-play-btn {
       position: absolute;
       top: 50%;
@@ -425,7 +489,7 @@
       z-index: 2;
       width: 58px;
       height: 58px;
-      border-radius:0;
+      border-radius: 0;
       background: rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -437,15 +501,22 @@
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       opacity: 0.9;
     }
+
     .video-card:hover .video-card-play-btn {
       transform: translate(-50%, -50%) scale(1.1);
       opacity: 1;
-      box-shadow: 0 0 24px rgba(224,0,0, 0.65); background: var(--accent); border-color: var(--accent-light); color: #FFFFFF;}
+      box-shadow: 0 0 24px rgba(224, 0, 0, 0.65);
+      background: var(--accent);
+      border-color: var(--accent-light);
+      color: #FFFFFF;
+    }
+
     .video-card-play-btn svg {
       width: 22px;
       height: 22px;
       margin-left: 3px;
     }
+
     .video-card-content {
       position: absolute;
       bottom: 0;
@@ -456,21 +527,26 @@
       color: #FFFFFF;
       transition: all 0.3s ease;
     }
+
     .video-card-title {
-      font-size: 19px;
+      font-size: var(--fs-h3);
       font-weight: 700;
       margin-bottom: 6px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
       color: #FFFFFF;
     }
+
     .video-card-desc {
-      font-size: 13.5px;
+      font-size: var(--fs-sm);
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.82);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
       transition: color 0.3s ease;
     }
-    .video-card:hover .video-card-desc {color: #FFFFFF;}
+
+    .video-card:hover .video-card-desc {
+      color: #FFFFFF;
+    }
 
     /* ───────── Video Lightbox Modal ───────── */
     .video-modal {
@@ -484,10 +560,12 @@
       visibility: hidden;
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .video-modal.open {
       opacity: 1;
       visibility: visible;
     }
+
     .video-modal-backdrop {
       position: absolute;
       inset: 0;
@@ -495,13 +573,14 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+
     .video-modal-container {
       position: relative;
       width: 90%;
       max-width: 960px;
       aspect-ratio: 16 / 9;
       background: #000000;
-      border-radius:0;
+      border-radius: 0;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
@@ -509,9 +588,11 @@
       transform: scale(0.94);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .video-modal.open .video-modal-container {
       transform: scale(1);
     }
+
     .video-modal-close {
       position: absolute;
       top: 24px;
@@ -531,18 +612,22 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
+
     .video-modal-close:hover {
       transform: scale(1.08);
     }
+
     .video-modal-body {
       width: 100%;
       height: 100%;
     }
+
     .video-modal-player {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
+
     /* YouTube-embedded cards get an iframe injected here on open and removed
        on close, so nothing YouTube-related loads until a visitor actually
        clicks to watch. */
@@ -550,6 +635,7 @@
       width: 100%;
       height: 100%;
     }
+
     .video-modal-yt-frame {
       width: 100%;
       height: 100%;
@@ -565,19 +651,23 @@
       gap: 56px;
       align-items: center;
     }
+
     .caps-content h2 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1.25;
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
       margin-bottom: 20px;
     }
+
     .caps-content p {
-      font-size: 15px;
+      font-size: var(--fs-base);
       line-height: 1.65;
       color: var(--text-muted);
       margin-bottom: 24px;
+      max-width: 65ch;
     }
+
     /* Real issuing-body marks (AS 9100D, TÜV, UL) — kept small and inline
        rather than in the old boxed 2x2 grid, so the certifications no longer
        dominate the section's height. */
@@ -588,11 +678,13 @@
       margin-top: 28px;
       flex-wrap: wrap;
     }
+
     .caps-cert-logo {
       height: 44px;
       width: auto;
       object-fit: contain;
     }
+
     /* MIL-Spec and IECEE are real, sitewide-substantiated compliance claims
        (see about.html, customers.html, products.html, testing-facilities.html)
        but neither has a single issuing-body mark to display, so they stay as
@@ -604,69 +696,90 @@
       gap: 8px 18px;
       margin-top: 14px;
     }
+
     .caps-cert-text-item {
-      font-size: 12.5px;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: var(--text-faint);
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .caps-cert-text-item svg { color: var(--accent); flex-shrink: 0; }
+
+    .caps-cert-text-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
     .caps-stats-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius:0;
-      padding: 40px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.01);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
     }
+
     .caps-stat-item {
       padding-bottom: 28px;
       border-bottom: 1px solid var(--border);
     }
+
     .caps-stat-item:last-child {
       padding-bottom: 0;
       border-bottom: none;
     }
+
     .caps-stat-num {
-      font-size: 44px;
+      font-size: var(--fs-display);
       font-weight: 900;
       color: var(--accent);
       line-height: 1;
       margin-bottom: 6px;
       font-family: var(--mono);
-      letter-spacing: -1px;
+      letter-spacing: -0.03em;
     }
+
     .caps-stat-label {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--text);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
     }
+
     .caps-stat-desc {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
       margin-top: 4px;
       line-height: 1.55;
     }
+
     @media (max-width: 640px) {
       .caps-stats-card {
         padding: 40px;
         grid-template-columns: repeat(2, 1fr);
         gap: 0;
       }
+
       .caps-stat-item {
         padding: 16px;
         border-bottom: 1px solid var(--border);
         border-right: 1px solid var(--border);
       }
-      .caps-stat-item:nth-child(even) { border-right: none; }
-      .caps-stat-item:last-child { border-bottom: none; }
-      .caps-stat-item:nth-last-child(2) { border-bottom: none; }
-      .caps-stat-num { font-size: 32px; }
+
+      .caps-stat-item:nth-child(even) {
+        border-right: none;
+      }
+
+      .caps-stat-item:last-child {
+        border-bottom: none;
+      }
+
+      .caps-stat-item:nth-last-child(2) {
+        border-bottom: none;
+      }
     }
 
     /* ───────── Testimonials Section ─────────
@@ -679,20 +792,24 @@
       gap: 18px;
       align-items: stretch;
     }
+
     .tst-card {
       display: flex;
       flex-direction: column;
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius:0;
+      border-radius: var(--radius);
       padding: 24px 24px 22px;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.03);
-      transition: box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.22s var(--ease-out), border-color 0.22s ease, transform 0.22s var(--ease-out);
     }
+
     .tst-card:hover {
-      box-shadow: 0 14px 36px rgba(0,0,0,0.08);
-      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
     }
+
     .tst-head {
       display: flex;
       align-items: center;
@@ -701,14 +818,16 @@
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
+
     /* Fixed tile so a real logo and a lettermark occupy identical space and
        the three cards' headers line up regardless of which is used. */
     /* Wider than tall: the partner files are 155x99 wordmarks, which would
        letterbox to a fraction of the tile if it were square. */
     .tst-logo-tile {
-      width: 76px; height: 54px;
+      width: 76px;
+      height: 54px;
       flex-shrink: 0;
-      border-radius:0;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: #FFFFFF;
       display: flex;
@@ -717,51 +836,64 @@
       overflow: hidden;
       padding: 6px;
     }
+
     .tst-logo-tile img {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
     }
+
     /* Used only where no logo file exists in assets/partners. A typographic
        monogram is honest about that — it never reads as the company's mark. */
     .tst-monogram {
       font-family: var(--mono);
-      font-size: 17px;
+      font-size: var(--fs-lede);
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--accent);
       background: var(--accent-soft);
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
     .tst-company {
-      font-size: 14px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--text);
       line-height: 1.3;
     }
+
     .tst-unit {
-      font-size: 12px;
+      font-size: var(--fs-xs);
       color: var(--text-faint);
       margin-top: 3px;
     }
+
     .tst-quote-mark {
       font-family: Georgia, serif;
-      font-size: 40px;
+      font-size: var(--fs-display);
       line-height: 0.8;
       color: var(--accent-soft);
       user-select: none;
       margin-bottom: 6px;
     }
+
     .tst-text {
-      font-size: 14.5px;
+      font-size: var(--fs-sm);
       font-style: italic;
-      line-height: 1.68;
+      line-height: 1.65;
       color: var(--text-muted);
     }
+
     @media (max-width: 900px) {
-      .tst-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+      .tst-grid {
+        grid-template-columns: 1fr;
+        max-width: 620px;
+        margin: 0 auto;
+      }
     }
 
     /* Client logos */
@@ -773,34 +905,65 @@
       flex-wrap: wrap;
       margin-top: 56px;
     }
+
     .client-logo-item {
-      font-size: 20px;
+      font-size: var(--fs-h3);
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
       color: var(--text-faint);
       text-transform: uppercase;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ───────── Responsive Sizing ───────── */
     @media (max-width: 980px) {
-      .video-card { flex: 0 0 calc(50% - 12px); }
-      .carousel-scroll-wrap { gap: 20px; }
-      .caps-split { grid-template-columns: 1fr; gap: 40px; }
+      .video-card {
+        flex: 0 0 calc(50% - 12px);
+      }
+
+      .carousel-scroll-wrap {
+        gap: 20px;
+      }
+
+      .caps-split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
     }
+
     @media (max-width: 768px) {
+
       /* Video is decorative only now that the headline sits below it, so it
          can be shorter on phones without costing any copy. */
-      .hero-video-section { height: 58vh; min-height: 400px; }
-      .hero-statement { padding: 12px 0 10px; }
-      .hero-subtitle { font-size: 15px; }
-      .tst-card { padding: 20px; }
-      .tst-text { font-size: 14px; }
+      .hero-video-section {
+        height: 58vh;
+        min-height: 400px;
+      }
+
+      .hero-statement {
+        padding: 12px 0 10px;
+      }
+
+      .tst-card {
+        padding: 20px;
+      }
+
+      .tst-text {
+        font-size: var(--fs-sm);
+      }
     }
+
     @media (max-width: 640px) {
       .video-card {
         flex: 0 0 82%;
@@ -810,29 +973,34 @@
         min-width: 0;
         aspect-ratio: auto;
         background: #FFFFFF;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
       }
+
       .video-card-thumb-wrap {
         aspect-ratio: 16 / 9.5;
       }
+
       .video-card-content {
         position: static;
         padding: 18px;
         background: #FFFFFF;
         color: var(--text);
       }
+
       .video-card-title {
         color: var(--text);
-        font-size: 16px;
+        font-size: var(--fs-base);
         margin-bottom: 6px;
         text-shadow: none;
       }
+
       .video-card-desc {
         color: var(--text-muted);
-        font-size: 12.5px;
+        font-size: var(--fs-sm);
         line-height: 1.45;
         text-shadow: none;
       }
+
       .carousel-scroll-wrap {
         gap: 16px;
         padding-left: 20px;
@@ -840,66 +1008,77 @@
         margin-left: -20px;
         margin-right: -20px;
       }
+
       .section-header-carousel {
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
       }
+
       .carousel-nav-buttons {
         width: 100%;
         justify-content: flex-end;
       }
+
       .ribbon-inner {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
         padding: 0 10px;
       }
+
       .ribbon-label {
         grid-column: 1 / -1;
         text-align: center;
         margin-bottom: 4px;
         margin-right: 0;
-        font-size: 11px;
+        font-size: var(--fs-xs);
       }
+
       .ribbon-link {
         padding: 8px 10px;
-        font-size: 12px;
+        font-size: var(--fs-xs);
         justify-content: center;
         text-align: center;
       }
     }
+
     @media (max-width: 520px) {
       .nav-cta {
         display: none !important;
       }
     }
+
     @media (max-width: 480px) {
       .hero-eyebrow {
-        font-size: 13px;
         letter-spacing: 0.08em;
         margin-bottom: 8px;
       }
+
       .hero-search-container {
         display: none;
       }
+
       .btn-ghost-hide-mobile {
         display: none !important;
       }
+
       .caps-cert-logos {
         gap: 18px;
       }
-      .caps-cert-logo { height: 36px; }
-      .caps-content h2 {
-        font-size: 24px;
+
+      .caps-cert-logo {
+        height: 36px;
       }
     }
+
     @media (max-height: 600px) {
       .video-modal-container {
         width: auto;
         height: 85vh;
         aspect-ratio: 16 / 9;
       }
+
       .video-modal-close {
         top: 12px;
         right: 12px;
@@ -907,10 +1086,12 @@
         height: 36px;
       }
     }
+
     /* Mobile Menu request quote sequence */
     .mobile-menu.open .mobile-menu-links a:nth-child(7) {
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s;
     }
+
     /* ─── Trusted By Marquee ─── */
     .trusted-band {
       padding: 40px 0;
@@ -919,21 +1100,24 @@
       border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
-    
+
     .trusted-band-label {
       text-align: center;
       font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 800px;
-      letter-spacing: 0.18em;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-faint);
       margin-bottom: 22px;
+      max-width: none;
     }
+
     .trusted-marquee-row {
       display: flex;
       overflow: hidden;
     }
+
     .trusted-marquee-track {
       display: flex;
       align-items: center;
@@ -941,13 +1125,21 @@
       animation: marqueeSlide 48s linear infinite;
       will-change: transform;
     }
+
     .trusted-band:hover .trusted-marquee-track {
       animation-play-state: paused;
     }
+
     @keyframes marqueeSlide {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
+
     .trusted-item {
       display: inline-flex;
       align-items: center;
@@ -955,6 +1147,7 @@
       padding: 4px 26px;
       border-right: 1px solid var(--border);
     }
+
     /* Every logo file in assets/partners is a uniform 155x99 white-background
        JPEG, so a fixed box keeps the strip optically even without per-logo
        tuning. object-fit:contain guards against any future odd-sized file. */
@@ -964,32 +1157,53 @@
       object-fit: contain;
       transition: transform 0.25s;
     }
-    .trusted-item:hover .trusted-logo { transform: scale(1.06); }
+
+    .trusted-item:hover .trusted-logo {
+      transform: scale(1.06);
+    }
+
     /* The marquee is decorative motion — hold it still for anyone who has
        asked the OS to reduce animation. */
     @media (prefers-reduced-motion: reduce) {
-      .trusted-marquee-track { animation: none; }
-      .trusted-marquee-row { overflow-x: auto; }
+      .trusted-marquee-track {
+        animation: none;
+      }
+
+      .trusted-marquee-row {
+        overflow-x: auto;
+      }
     }
+
     @media (max-width: 640px) {
-      .trusted-logo { width: 88px; height: 56px; }
-      .trusted-item { padding: 4px 18px; }
+      .trusted-logo {
+        width: 88px;
+        height: 56px;
+      }
+
+      .trusted-item {
+        padding: 4px 18px;
+      }
     }
 
     /* ─── Industries We Serve ─── */
-    .ind-section { background: var(--bg); }
+    .ind-section {
+      background: var(--bg);
+    }
+
     .ind-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
+
     .ind-card {
       position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius:0;
+      border-radius: var(--radius);
       padding: 26px 22px 22px;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -997,55 +1211,69 @@
       text-decoration: none;
       color: inherit;
     }
+
     .ind-card::after {
       content: '';
       position: absolute;
-      bottom: 0; left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       height: 3px;
       background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .ind-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 36px rgba(224,0,0,0.10); border-color: var(--accent-border);}
-    .ind-card:hover::after { transform: scaleX(1); }
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-border);
+    }
+
+    .ind-card:hover::after {
+      transform: scaleX(1);
+    }
+
     .ind-img {
       width: calc(100% + 44px);
       height: 140px;
       margin: -26px -22px 14px;
       background-size: cover;
       background-position: center;
-      border-radius:0;
+      border-radius: 0;
       flex-shrink: 0;
     }
+
     .ind-name {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: var(--fs-h3);
+      font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.2px;
+      letter-spacing: -0.015em;
     }
+
     .ind-cert {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: var(--accent);
-      letter-spacing: 0.07em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
+
     .ind-desc {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
       line-height: 1.55;
       flex: 1;
       margin-top: 5px;
     }
+
     .ind-cta {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: var(--accent);
       margin-top: 10px;
@@ -1053,78 +1281,112 @@
       transform: translateX(-6px);
       transition: all 0.25s;
     }
-    .ind-card:hover .ind-cta { opacity: 1; transform: translateX(0); }
-    @media (max-width: 900px) { .ind-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .ind-grid { grid-template-columns: 1fr; } }
+
+    .ind-card:hover .ind-cta {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 900px) {
+      .ind-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ind-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     /* ─── Dark Animated Stats Band ─── */
     .stats-band {
-      background: #111111;
+      background: var(--surface-dark);
       padding: 64px 0;
       position: relative;
       overflow: hidden;
     }
+
     .stats-band::before {
       content: '';
       position: absolute;
-      top: -120px; left: -120px;
-      width: 500px; height: 500px;
+      top: -120px;
+      left: -120px;
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
       background: transparent;
       pointer-events: none;
     }
+
     .stats-band::after {
       content: '';
       position: absolute;
-      bottom: -80px; right: -60px;
-      width: 360px; height: 360px;
+      bottom: -80px;
+      right: -60px;
+      width: 360px;
+      height: 360px;
       border-radius: 50%;
       background: transparent;
       pointer-events: none;
     }
+
     .stats-band-head {
       text-align: center;
       margin-bottom: 48px;
-      position: relative; z-index: 2;
+      position: relative;
+      z-index: 2;
     }
+
     .stats-band-eyebrow {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 10px;
     }
+
     .stats-band-title {
-      font-size: clamp(22px, 3vw, 34px);
-      font-weight: 800;
+      font-size: var(--fs-h2);
+      font-weight: 700;
       color: #FFFFFF;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
     }
+
     .stats-band-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0;
       position: relative;
       z-index: 2;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius:0;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
       overflow: hidden;
     }
+
     .stats-band-item {
       padding: 32px 24px;
       text-align: center;
-      border-right: 1px solid rgba(255,255,255,0.07);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
       transition: background 0.3s;
     }
-    .stats-band-item:hover { background: transparent; }
-    .stats-band-item:last-child { border-right: none; }
+
+    .stats-band-item:hover {
+      background: transparent;
+    }
+
+    .stats-band-item:last-child {
+      border-right: none;
+    }
+
     .stats-num {
-      font-size: clamp(38px, 4.5vw, 56px);
+      font-size: var(--fs-display);
       font-weight: 900;
       font-family: var(--mono);
-      letter-spacing: -2px;
+      letter-spacing: -0.03em;
       line-height: 1;
       display: flex;
       align-items: flex-start;
@@ -1132,45 +1394,63 @@
       gap: 0;
       color: #FFFFFF;
     }
+
     .stats-num .num-suffix {
       color: var(--accent);
       font-size: 0.62em;
       margin-top: 8px;
       letter-spacing: 0;
     }
+
     .stats-label {
-      font-size: 12.5px;
+      font-size: var(--fs-xs);
       font-weight: 700;
-      color: rgba(255,255,255,0.65);
+      color: rgba(255, 255, 255, 0.65);
       text-transform: uppercase;
       letter-spacing: 0.1em;
       margin-top: 10px;
     }
+
     .stats-sub {
-      font-size: 11.5px;
-      color: rgba(255,255,255,0.65);
+      font-size: var(--fs-xs);
+      color: rgba(255, 255, 255, 0.65);
       margin-top: 5px;
       line-height: 1.5;
     }
+
     @media (max-width: 768px) {
-      .stats-band-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats-band-item:nth-child(2) { border-right: none; }
+      .stats-band-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-band-item:nth-child(2) {
+        border-right: none;
+      }
+
       .stats-band-item:nth-child(1),
-      .stats-band-item:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .stats-band-item:nth-child(2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
     }
+
     @media (max-width: 480px) {
-      .stats-band { padding: 44px 0; }
-      .stats-num { font-size: 34px; }
+      .stats-band {
+        padding: 44px 0;
+      }
     }
 
     /* ─── Process Strip ─── */
-    .process-section { background: var(--bg-soft); }
+    .process-section {
+      background: var(--bg-soft);
+    }
+
     .process-track {
       display: flex;
       align-items: flex-start;
       position: relative;
       gap: 0;
     }
+
     .process-connector {
       position: absolute;
       top: 27px;
@@ -1179,17 +1459,20 @@
       height: 2px;
       background: var(--border);
       z-index: 0;
-      border-radius:0;
+      border-radius: 0;
     }
+
     .process-connector-fill {
       position: absolute;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       height: 100%;
       width: 0%;
       background: var(--accent);
-      border-radius:0;
+      border-radius: 0;
       transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
     }
+
     .process-step {
       flex: 1;
       display: flex;
@@ -1200,8 +1483,10 @@
       position: relative;
       z-index: 1;
     }
+
     .process-num {
-      width: 56px; height: 56px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 2px solid var(--border);
@@ -1209,38 +1494,49 @@
       align-items: center;
       justify-content: center;
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--text-faint);
       margin-bottom: 14px;
       transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
+
     .process-step.step-lit .process-num {
       background: var(--accent);
       border-color: var(--accent);
       color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(224,0,0,0.40);
+      box-shadow: 0 6px 20px rgba(224, 0, 0, 0.40);
       transform: scale(1.12);
     }
+
     .process-step-title {
-      font-size: 13px;
+      font-size: var(--fs-base);
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       line-height: 1.3;
     }
+
     .process-step-desc {
-      font-size: 14px;
-      color: var(--text-faint);
-      line-height: 1.5;
-      max-width: 120px;
-      text-align: justify;
-      text-justify: inter-word;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 210px;
+      text-align: center;
     }
+
     @media (max-width: 640px) {
-      .process-track { flex-direction: column; gap: 18px; align-items: stretch; }
-      .process-connector { display: none; }
+      .process-track {
+        flex-direction: column;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .process-connector {
+        display: none;
+      }
+
       /* .process-num, .process-step-title and .process-step-desc are three
          flat siblings in the markup -- at desktop's flex-direction:column
          that's harmless (they just stack top to bottom regardless), but
@@ -1248,28 +1544,50 @@
          side by side instead of the title stacking above its description
          next to the icon. .process-step-body wraps title+desc together so
          the row is just [icon, stacked text]. */
-      .process-step { flex-direction: row; text-align: left; align-items: flex-start; gap: 14px; padding: 0; }
-      .process-num { flex-shrink: 0; margin-bottom: 0; }
-      .process-step-body { flex: 1; min-width: 0; }
-      .process-step-desc { max-width: 100%; }
+      .process-step {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 0;
+      }
+
+      .process-num {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+
+      .process-step-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .process-step-desc {
+        max-width: 100%;
+        text-align: left;
+      }
     }
 
     /* ─── Precision Cable Engineering Section ─── */
     .precision-section {
-      background: #080808;
+      background: var(--surface-dark);
       padding: 76px 0;
       overflow: hidden;
       position: relative;
     }
+
     .precision-section::before {
       content: '';
       position: absolute;
-      top: -180px; right: -180px;
-      width: 600px; height: 600px;
+      top: -180px;
+      right: -180px;
+      width: 600px;
+      height: 600px;
       border-radius: 50%;
       background: transparent;
       pointer-events: none;
     }
+
     .precision-grid {
       max-width: 1280px;
       margin: 0 auto;
@@ -1279,19 +1597,27 @@
       gap: 72px;
       align-items: center;
     }
-    .precision-visual { position: relative; }
+
+    .precision-visual {
+      position: relative;
+    }
+
     .precision-img {
       width: 100%;
       height: auto;
-      border-radius:0;
+      border-radius: 0;
       display: block;
       object-fit: cover;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(224,0,0,0.18);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(224, 0, 0, 0.18);
     }
-    .precision-text-wrap { color: #FFFFFF; }
+
+    .precision-text-wrap {
+      color: #FFFFFF;
+    }
+
     .wire-eyebrow {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1299,75 +1625,112 @@
       margin-bottom: 14px;
       display: block;
     }
+
     .wire-title {
-      font-size: clamp(26px, 3.2vw, 42px);
-      font-weight: 800;
+      font-size: var(--fs-h2);
+      font-weight: 700;
       color: #FFFFFF;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
       line-height: 1.18;
       margin-bottom: 16px;
       font-family: var(--heading);
     }
-    .wire-title em { font-style: normal; color: var(--accent); }
+
+    .wire-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
     .wire-desc {
-      font-size: 15px;
-      color: rgba(255,255,255,0.58);
+      font-size: var(--fs-base);
+      color: rgba(255, 255, 255, 0.58);
       line-height: 1.68;
       margin-bottom: 28px;
       max-width: 480px;
     }
+
     /* Animated wire path */
     .wire-path-wrap {
       margin: 20px 0 28px;
       position: relative;
     }
-    .wire-path-svg { width: 100%; display: block; overflow: visible; }
+
+    .wire-path-svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+    }
+
     /* Layer callout grid */
     .wire-layers {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
+
     .wire-layer-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       padding: 14px 14px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius:0;
-      transition: background 0.2s, border-color 0.2s;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
+      /* no hover colour change -- flat surfaces stay flat */
     }
-    .wire-layer-item:hover {
-      /* no colour change -- flat surfaces stay flat */
-    }
+
     .wire-layer-dot {
-      width: 10px; height: 10px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       flex-shrink: 0;
       margin-top: 3px;
     }
+
     .wire-layer-name {
-      font-size: 12.5px;
+      font-size: var(--fs-xs);
       font-weight: 700;
-      color: rgba(255,255,255,0.88);
+      color: rgba(255, 255, 255, 0.88);
       margin-bottom: 2px;
     }
+
     .wire-layer-spec {
-      font-size: 11px;
-      color: rgba(255,255,255,0.36);
+      font-size: var(--fs-xs);
+      color: rgba(255, 255, 255, 0.36);
       font-family: var(--mono);
       letter-spacing: 0.03em;
     }
+
     @media (max-width: 900px) {
-      .precision-grid { grid-template-columns: 1fr; gap: 44px; padding: 0 24px; }
-      .precision-visual { order: -1; }
-      .precision-img { max-height: 340px; object-fit: cover; }
+      .precision-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding: 0 24px;
+      }
+
+      .precision-visual {
+        order: -1;
+      }
+
+      .precision-img {
+        max-height: 340px;
+        object-fit: cover;
+      }
     }
+
     @media (max-width: 480px) {
-      .precision-section { padding: 48px 0; }
-      .precision-grid { padding: 0 16px; gap: 32px; }
-      .wire-layers { grid-template-columns: 1fr; }
+      .precision-section {
+        padding: 48px 0;
+      }
+
+      .precision-grid {
+        padding: 0 16px;
+        gap: 32px;
+      }
+
+      .wire-layers {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ─── About Siechem Split Section ─── */
@@ -1376,106 +1739,165 @@
       background: var(--bg);
       border-top: 1px solid var(--border);
     }
+
     .about-siechem-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 72px;
       align-items: center;
     }
-    .about-siechem-visual { position: relative; }
+
+    .about-siechem-visual {
+      position: relative;
+    }
+
     .about-siechem-img {
       width: 100%;
-      border-radius:0;
+      border-radius: 0;
       display: block;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.16);
-      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .about-siechem-visual:hover .about-siechem-img { transform: scale(1.02); }
+
+    .about-siechem-visual:hover .about-siechem-img {
+      transform: scale(1.02);
+    }
+
     .about-siechem-badge {
       position: absolute;
-      bottom: -18px; right: -18px;
+      bottom: -18px;
+      right: -18px;
       background: #111111;
       padding: 16px 20px;
-      border-radius:0;
+      border-radius: 0;
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-      border: 1px solid rgba(224,0,0,0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(224, 0, 0, 0.28);
       min-width: 200px;
     }
+
     .about-siechem-badge .badge-star {
-      font-size: 24px;
+      font-size: var(--fs-h2);
       color: var(--accent);
       flex-shrink: 0;
       line-height: 1;
     }
+
     .about-siechem-badge .badge-num {
-      font-size: 22px;
+      font-size: var(--fs-h3);
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
       line-height: 1;
       font-family: var(--heading);
     }
+
     .about-siechem-badge .badge-lbl {
-      font-size: 11px;
-      color: rgba(255,255,255,0.55);
+      font-size: var(--fs-xs);
+      color: rgba(255, 255, 255, 0.55);
       font-family: var(--mono);
       letter-spacing: 0.04em;
       margin-top: 4px;
       line-height: 1.4;
     }
+
     .about-siechem-facts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin: 24px 0 28px;
     }
+
     .about-fact-item {
       padding: 16px 12px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius:0;
+      border-radius: var(--radius);
       border-top: 3px solid var(--accent);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .about-fact-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
+
+    .about-fact-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-border);
+      border-top-color: var(--accent);
+    }
+
     .about-fact-n {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: var(--fs-h3);
+      font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.4px;
+      letter-spacing: -0.02em;
       font-family: var(--heading);
       line-height: 1.1;
     }
+
+    .about-story-copy {
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-size: var(--fs-base);
+      max-width: 65ch;
+    }
+
     .about-fact-l {
-      font-size: 13px;
+      font-size: var(--fs-xs);
       color: var(--text-faint);
       font-family: var(--mono);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       margin-top: 5px;
       line-height: 1.4;
     }
-    .about-siechem-links { display: flex; gap: 12px; flex-wrap: wrap; }
-    @media (max-width: 960px) {
-      .about-siechem-grid { grid-template-columns: 1fr; gap: 40px; }
-      .about-siechem-visual { max-width: 540px; margin: 0 auto; }
-      .about-siechem-badge { right: 8px; bottom: 8px; }
+
+    .about-siechem-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+
+    @media (max-width: 960px) {
+      .about-siechem-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-siechem-visual {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+
+      .about-siechem-badge {
+        right: 8px;
+        bottom: 8px;
+      }
+    }
+
     @media (max-width: 640px) {
-      .about-siechem-section { padding: 48px 0; }
-      .about-siechem-facts { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .about-siechem-badge { display: none; }
+      .about-siechem-section {
+        padding: 48px 0;
+      }
+
+      .about-siechem-facts {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .about-siechem-badge {
+        display: none;
+      }
     }
 
     /* Certifications ticker */
     .cert-ticker-outer {
-      background: #1C1A19;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: var(--surface-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       overflow: hidden;
       padding: 9px 0;
     }
+
     .cert-ticker-inner {
       display: flex;
       align-items: center;
@@ -1483,34 +1905,47 @@
       width: max-content;
       animation: tickerScroll 34s linear infinite;
     }
-    .cert-ticker-outer:hover .cert-ticker-inner { animation-play-state: paused; }
-    @keyframes tickerScroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+
+    .cert-ticker-outer:hover .cert-ticker-inner {
+      animation-play-state: paused;
     }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
     .cert-ticker-item {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 0 28px;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
+      color: rgba(255, 255, 255, 0.55);
       white-space: nowrap;
       transition: color 0.2s;
     }
+
     .cert-ticker-item::before {
       content: '';
-      width: 5px; height: 5px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
     }
   </style>
 </head>
+
 <body>
 
   <!-- Navigation -->
@@ -1522,65 +1957,85 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link active">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger">Company <svg class="nav-dropdown-arrow"
+              width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
         <div class="nav-company-dropdown">
-          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg
+              class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></a>
           <div class="nav-company-menu nav-company-menu-wide">
             <div class="nav-company-grid-3">
               <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
               <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
               <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
-              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation
+                Procedure</a>
               <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
-              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
-              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for
+                Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar
+                PV Plants</a>
               <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
               <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
-              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
-              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
-              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP,
+                PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance
+                Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity
+                Calculation</a>
               <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
-              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses
+                Calculation</a>
               <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
               <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
-              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance
+                Calculation</a>
               <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
               <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
               <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
               <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
-              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature
+                Rating Calculation</a>
               <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
               <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
-              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
-              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam
+                Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp;
+                Cable Life</a>
             </div>
           </div>
         </div>
         <div class="nav-company-dropdown">
-          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg
+              class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></a>
           <div class="nav-company-menu">
             <div class="nav-company-grid">
               <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
@@ -1606,7 +2061,7 @@
         <a href="/company/contact.html" class="nav-cta">
           Request Quote
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
         </a>
         <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Menu">
@@ -1622,547 +2077,710 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle"
+          onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';"
+          aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8"
+            viewBox="0 0 14 8" fill="none">
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
       <div>
-        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="mobile-company-toggle"
+          onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';"
+          aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8"
+            viewBox="0 0 14 8" fill="none">
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></button>
         <div class="mobile-techsup-links" id="mob-ts-links">
-          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a><a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a><a href="/tech-support/ts-cable-handling.html">Cable Handling System</a><a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a><a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a><a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a><a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a><a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a><a href="/tech-support/ts-color-code.html">Color Code Chart</a><a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a><a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a><a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a><a href="/tech-support/ts-derating-factors.html">Derating Factors</a><a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a><a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a><a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a><a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a><a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a><a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a><a href="/tech-support/ts-publication.html">Publication</a><a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a><a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a><a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a><a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a><a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a><a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a><a
+            href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a><a
+            href="/tech-support/ts-cable-handling.html">Cable Handling System</a><a
+            href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a><a
+            href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a><a
+            href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a><a
+            href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a><a
+            href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a><a
+            href="/tech-support/ts-color-code.html">Color Code Chart</a><a
+            href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a><a
+            href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a><a
+            href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a><a
+            href="/tech-support/ts-derating-factors.html">Derating Factors</a><a
+            href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a><a
+            href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a><a
+            href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a><a
+            href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a><a
+            href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a><a
+            href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a><a
+            href="/tech-support/ts-publication.html">Publication</a><a
+            href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a><a
+            href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a><a
+            href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a><a
+            href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a><a
+            href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a><a
+            href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
         </div>
       </div>
       <div>
-        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="mobile-company-toggle"
+          onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';"
+          aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8"
+            viewBox="0 0 14 8" fill="none">
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></button>
         <div class="mobile-resources-links" id="mob-res-links">
-          <a href="/resources/res-5s.html">5S</a><a href="/resources/res-awards.html">Awards / Recognition</a><a href="/resources/res-capabilities.html">Capabilities</a><a href="/resources/res-covid19.html">COVID-19</a><a href="/resources/res-cricket-teams.html">Cricket Teams</a><a href="/resources/res-customer-care.html">Customer Care</a><a href="/resources/res-customer-comments.html">Customer Comments</a><a href="/resources/res-green-technology.html">Green Technology</a><a href="/resources/res-metal-trend.html">Metal Trend</a><a href="/resources/res-part-number-index.html">Part Number Index</a><a href="/resources/res-reach.html">REACH</a><a href="/resources/res-rohs.html">RoHS</a><a href="/resources/res-siechem-erp.html">Siechem ERP</a><a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+          <a href="/resources/res-5s.html">5S</a><a href="/resources/res-awards.html">Awards / Recognition</a><a
+            href="/resources/res-capabilities.html">Capabilities</a><a href="/resources/res-covid19.html">COVID-19</a><a
+            href="/resources/res-cricket-teams.html">Cricket Teams</a><a
+            href="/resources/res-customer-care.html">Customer Care</a><a
+            href="/resources/res-customer-comments.html">Customer Comments</a><a
+            href="/resources/res-green-technology.html">Green Technology</a><a
+            href="/resources/res-metal-trend.html">Metal Trend</a><a href="/resources/res-part-number-index.html">Part
+            Number Index</a><a href="/resources/res-reach.html">REACH</a><a href="/resources/res-rohs.html">RoHS</a><a
+            href="/resources/res-siechem-erp.html">Siechem ERP</a><a href="/resources/res-un-global-compact.html">UN
+            Global Compact</a>
         </div>
       </div>
       <a href="/company/contact.html">Contact Us</a>
-      <a href="/company/contact.html" class="btn btn-primary" style="margin-top: 16px; color: #FFFFFF;">Request Quote</a>
+      <a href="/company/contact.html" class="btn btn-primary" style="margin-top: 16px; color: #FFFFFF;">Request
+        Quote</a>
     </div>
   </div>
 
   <!-- Hero Video Section -->
   <main>
-  <section class="hero-video-section">
-    <video class="hero-video-bg" autoplay loop muted playsinline preload="none" poster="/assets/video-posters/hero-poster.webp" data-src="/video/cable-video-hero.mp4" data-src-mobile="/video/cable-video-hero-mobile.mp4" id="hero-video">
-    </video>
-    <script>
-      // The poster (a frame of the same video) paints immediately; the video
-      // itself is attached from script so it never competes with the first
-      // paint. It used to wait for window "load", which on a phone means every
-      // image on the page (~1 MB) had to finish first, so the video only began
-      // downloading several seconds in. DOMContentLoaded is early enough to
-      // start straight away without touching the critical render path.
-      (function () {
-        var v = document.getElementById('hero-video');
-        if (!v) return;
+    <section class="hero-video-section">
+      <video class="hero-video-bg" autoplay loop muted playsinline preload="none"
+        poster="/assets/video-posters/hero-poster.webp" data-src="/video/cable-video-hero.mp4"
+        data-src-mobile="/video/cable-video-hero-mobile.mp4" id="hero-video">
+      </video>
+      <script>
+        // The poster (a frame of the same video) paints immediately; the video
+        // itself is attached from script so it never competes with the first
+        // paint. It used to wait for window "load", which on a phone means every
+        // image on the page (~1 MB) had to finish first, so the video only began
+        // downloading several seconds in. DOMContentLoaded is early enough to
+        // start straight away without touching the critical render path.
+        (function () {
+          var v = document.getElementById('hero-video');
+          if (!v) return;
 
-        function start() {
-          if (v.getAttribute('src')) return;
-          // Phones and slow links get a 640x360 encode (5 MB instead of 14 MB).
-          // The clip plays at 2.3x, so the network must deliver 2.3x the file's
-          // bitrate just to keep up; the lighter file is what makes that
-          // possible on mobile data.
-          var conn = navigator.connection || {};
-          var small = window.matchMedia('(max-width: 768px)').matches ||
-                      /(^|-)(2g|3g)$/.test(conn.effectiveType || '');
-          v.preload = 'auto';
-          v.src = small && v.dataset.srcMobile ? v.dataset.srcMobile : v.dataset.src;
-          v.play().catch(function () {});
-        }
+          function start() {
+            if (v.getAttribute('src')) return;
+            // Phones and slow links get a 640x360 encode (5 MB instead of 14 MB).
+            // The clip plays at 2.3x, so the network must deliver 2.3x the file's
+            // bitrate just to keep up; the lighter file is what makes that
+            // possible on mobile data.
+            var conn = navigator.connection || {};
+            var small = window.matchMedia('(max-width: 768px)').matches ||
+              /(^|-)(2g|3g)$/.test(conn.effectiveType || '');
+            v.preload = 'auto';
+            v.src = small && v.dataset.srcMobile ? v.dataset.srcMobile : v.dataset.src;
+            v.play().catch(function () { });
+          }
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', start);
-        } else {
-          start();
-        }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', start);
+          } else {
+            start();
+          }
 
-        // Some phones (iOS Low Power Mode, data savers) refuse muted autoplay.
-        // The first touch or scroll counts as a user gesture and starts it.
-        function resume() {
-          if (v.paused && v.getAttribute('src')) v.play().catch(function () {});
-        }
-        ['touchstart', 'pointerdown', 'scroll'].forEach(function (t) {
-          window.addEventListener(t, resume, { once: true, passive: true });
-        });
-      })();
-    </script>
-    <div class="hero-video-overlay"></div>
-    <!-- Scroll indicator -->
-    <div class="scroll-indicator" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8l5 5 5-5"/></svg>
-    </div>
-  </section>
+          // Some phones (iOS Low Power Mode, data savers) refuse muted autoplay.
+          // The first touch or scroll counts as a user gesture and starts it.
+          function resume() {
+            if (v.paused && v.getAttribute('src')) v.play().catch(function () { });
+          }
+          ['touchstart', 'pointerdown', 'scroll'].forEach(function (t) {
+            window.addEventListener(t, resume, { once: true, passive: true });
+          });
+        })();
+      </script>
+      <div class="hero-video-overlay"></div>
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 8l5 5 5-5" />
+        </svg>
+      </div>
+    </section>
 
-  <!-- Hero headline — deliberately below the video rather than overlaid on it.
+    <!-- Hero headline — deliberately below the video rather than overlaid on it.
        Over the footage the copy had to fight a moving background for contrast
        (hence the old text-shadows); in its own band it reads cleanly and the
        video is left uncovered. -->
-  <section class="hero-statement">
-    <div class="container">
-      <div class="hero-statement-inner">
-        <h1 class="hero-title"> <em>Siechem - </em>  India’s No.1 specialty wire & cable manufacturer.</h1>
-        <div class="hero-title">Exported to 60+ countries</div>
-        <div class="hero-title">Reliable online portal automated customers support</div>
+    <section class="hero-statement">
+      <div class="container">
+        <div class="hero-statement-inner">
+          <h1 class="hero-title"> <em>Siechem - </em> India’s No.1 specialty wire & cable manufacturer.</h1>
+          <div class="hero-title-sub">Exported to 60+ countries</div>
+          <div class="hero-title-sub">Reliable online portal automated customers support</div>
 
-        <div class="ctas hero-statement-ctas">
-          <a href="/products/products.html" class="btn btn-primary">Explore Products</a>
-          <a href="/company/contact.html" class="btn btn-ghost">Request Quote</a>
+          <div class="ctas hero-statement-ctas">
+            <a href="/products/products.html" class="btn btn-primary">Explore Products</a>
+            <a href="/company/contact.html" class="btn btn-ghost">Request Quote</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Product Range Ribbon -->
-  <section class="product-ribbon">
-    <div class="container">
-      <div class="ribbon-inner">
-        <span class="ribbon-label">Quick Links:</span>
-        <a href="/products/products.html?view=segment" class="ribbon-link">
-          Cables By Segment
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
-        </a>
-        <a href="/products/products.html?view=standard" class="ribbon-link">
-          Cables By Standard
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
-        </a>
-        <a href="/tech-support/tech-support.html" class="ribbon-link">
-          Technical Support
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
-        </a>
-        <a href="/company/catalogues.html" class="ribbon-link">
-          Product Catalogues
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- At a Glance Section -->
-  <section class="section-padding bg-light-grey glance-section">
-    <div class="container">
-      <div class="section-header-carousel">
-        <div class="section-header-text reveal">
-          <span class="section-eyebrow">Advanced Engineering</span>
-        </div>
-        <div class="carousel-nav-buttons">
-          <button class="carousel-nav-btn" id="carousel-prev" aria-label="Previous slide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button class="carousel-nav-btn" id="carousel-next" aria-label="Next slide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
+    <!-- Product Range Ribbon -->
+    <section class="product-ribbon">
+      <div class="container">
+        <div class="ribbon-inner">
+          <span class="ribbon-label">Quick Links:</span>
+          <a href="/products/products.html?view=segment" class="ribbon-link">
+            Cables By Segment
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round">
+              <path d="M2 6h8M6 2l4 4-4 4" />
+            </svg>
+          </a>
+          <a href="/products/products.html?view=standard" class="ribbon-link">
+            Cables By Standard
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round">
+              <path d="M2 6h8M6 2l4 4-4 4" />
+            </svg>
+          </a>
+          <a href="/tech-support/tech-support.html" class="ribbon-link">
+            Technical Support
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round">
+              <path d="M2 6h8M6 2l4 4-4 4" />
+            </svg>
+          </a>
+          <a href="/company/catalogues.html" class="ribbon-link">
+            Product Catalogues
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round">
+              <path d="M2 6h8M6 2l4 4-4 4" />
+            </svg>
+          </a>
         </div>
       </div>
-      
-      <div class="carousel-scroll-wrap" id="carousel-scroll-wrap">
-        <!-- Video Card 1 -- YouTube (was the self-hosted she-powers-siechem.mp4,
+    </section>
+
+    <!-- At a Glance Section -->
+    <section class="section-padding bg-light-grey glance-section">
+      <div class="container">
+        <div class="section-header-carousel">
+          <div class="section-header-text reveal">
+            <span class="section-eyebrow">Advanced Engineering</span>
+          </div>
+          <div class="carousel-nav-buttons">
+            <button class="carousel-nav-btn" id="carousel-prev" aria-label="Previous slide">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="carousel-nav-btn" id="carousel-next" aria-label="Next slide">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-scroll-wrap" id="carousel-scroll-wrap">
+          <!-- Video Card 1 -- YouTube (was the self-hosted she-powers-siechem.mp4,
              mislabeled under this "Inside Our Factory" title). Thumbnail is
              YouTube's own CDN image, so it costs the page ~18KB instead of the
              video-preload fetch this card used to trigger on load. The iframe
              itself is only created if the card is clicked. -->
-        <div class="video-card" data-youtube-id="tWUvi_J4hjE">
-          <div class="video-card-inner">
-            <div class="video-card-thumb-wrap">
-              <img class="video-card-thumb-img" src="https://i.ytimg.com/vi/tWUvi_J4hjE/hqdefault.jpg" alt="Inside Our Factory — video thumbnail" loading="lazy" width="480" height="360">
-              <div class="video-card-overlay"></div>
-              <div class="video-card-badge">Factory Tour</div>
-              <div class="video-card-play-btn">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 5v14l11-7z" fill="currentColor"/>
-                </svg>
+          <div class="video-card" data-youtube-id="tWUvi_J4hjE">
+            <div class="video-card-inner">
+              <div class="video-card-thumb-wrap">
+                <img class="video-card-thumb-img" src="https://i.ytimg.com/vi/tWUvi_J4hjE/hqdefault.jpg"
+                  alt="Inside Our Factory — video thumbnail" loading="lazy" width="480" height="360">
+                <div class="video-card-overlay"></div>
+                <div class="video-card-badge">Factory Tour</div>
+                <div class="video-card-play-btn">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </div>
               </div>
-            </div>
-            <div class="video-card-content">
-              <h3 class="video-card-title">Inside Our Factory</h3>
-              <p class="video-card-desc">Take a complete tour of our advanced manufacturing plants, raw compounding divisions, and testing laboratories.</p>
+              <div class="video-card-content">
+                <h3 class="video-card-title">Inside Our Factory</h3>
+                <p class="video-card-desc">Take a complete tour of our advanced manufacturing plants, raw compounding
+                  divisions, and testing laboratories.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Video Card 2 -->
-        <div class="video-card" data-video-src="/video/at-a-glance/women-empowerment-v1.mp4">
-          <div class="video-card-inner">
-            <div class="video-card-thumb-wrap">
-              <video class="video-card-video" loop muted playsinline preload="metadata" poster="/assets/video-posters/she-powers-siechem.webp">
-                <source src="/video/at-a-glance/women-empowerment-v1.mp4" type="video/mp4">
-              </video>
-              <div class="video-card-overlay"></div>
-              <div class="video-card-badge">Culture</div>
-              <div class="video-card-play-btn">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 5v14l11-7z" fill="currentColor"/>
-                </svg>
+          <!-- Video Card 2 -->
+          <div class="video-card" data-video-src="/video/at-a-glance/women-empowerment-v1.mp4">
+            <div class="video-card-inner">
+              <div class="video-card-thumb-wrap">
+                <video class="video-card-video" loop muted playsinline preload="metadata"
+                  poster="/assets/video-posters/she-powers-siechem.webp">
+                  <source src="/video/at-a-glance/women-empowerment-v1.mp4" type="video/mp4">
+                </video>
+                <div class="video-card-overlay"></div>
+                <div class="video-card-badge">Culture</div>
+                <div class="video-card-play-btn">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </div>
               </div>
-            </div>
-            <div class="video-card-content">
-              <h3 class="video-card-title">Women Empowerment</h3>
-              <p class="video-card-desc">Dedicated to diversity, engineering excellence, and empowering women in our manufacturing operations.</p>
+              <div class="video-card-content">
+                <h3 class="video-card-title">Women Empowerment</h3>
+                <p class="video-card-desc">Dedicated to diversity, engineering excellence, and empowering women in our
+                  manufacturing operations.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Video Card 3 -- YouTube, replacing the self-hosted happy-labours-day.mp4. -->
-        <div class="video-card" data-youtube-id="80PDBGqzy-4">
-          <div class="video-card-inner">
-            <div class="video-card-thumb-wrap">
-              <img class="video-card-thumb-img" src="https://i.ytimg.com/vi/80PDBGqzy-4/hqdefault.jpg" alt="Happy Labour's Day — video thumbnail" loading="lazy" width="480" height="360">
-              <div class="video-card-overlay"></div>
-              <div class="video-card-badge">Workforce</div>
-              <div class="video-card-play-btn">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 5v14l11-7z" fill="currentColor"/>
-                </svg>
+          <!-- Video Card 3 -- YouTube, replacing the self-hosted happy-labours-day.mp4. -->
+          <div class="video-card" data-youtube-id="80PDBGqzy-4">
+            <div class="video-card-inner">
+              <div class="video-card-thumb-wrap">
+                <img class="video-card-thumb-img" src="https://i.ytimg.com/vi/80PDBGqzy-4/hqdefault.jpg"
+                  alt="Happy Labour's Day — video thumbnail" loading="lazy" width="480" height="360">
+                <div class="video-card-overlay"></div>
+                <div class="video-card-badge">Workforce</div>
+                <div class="video-card-play-btn">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </div>
               </div>
-            </div>
-            <div class="video-card-content">
-              <h3 class="video-card-title">Happy Labour's Day</h3>
-              <p class="video-card-desc">Honoring the hard-working technicians and operators who ensure high quality and zero defects.</p>
+              <div class="video-card-content">
+                <h3 class="video-card-title">Happy Labour's Day</h3>
+                <p class="video-card-desc">Honoring the hard-working technicians and operators who ensure high quality
+                  and zero defects.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══ Trusted By Marquee ═══ -->
-  <section class="trusted-band" aria-label="Trusted by leading companies">
-    <p class="trusted-band-label">Trusted by industry leaders — aerospace · defence · automotive · energy · rail</p>
+    <!-- ═══ Trusted By Marquee ═══ -->
+    <section class="trusted-band" aria-label="Trusted by leading companies">
+      <p class="trusted-band-label">Trusted by industry leaders — aerospace · defence · automotive · energy · rail</p>
 
-    <!-- Single row — scrolls left. The track is rendered twice and the
+      <!-- Single row — scrolls left. The track is rendered twice and the
          keyframe travels exactly -50%, so the second copy lands where the
          first began and the loop has no visible seam. The duplicate is
          aria-hidden so screen readers announce each customer only once. -->
-    <div class="trusted-marquee-row">
-      <div class="trusted-marquee-track">
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/HAL.jpg" alt="HAL" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TATA.jpg" alt="Tata Motors" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/siemens.jpg" alt="Siemens" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/7.ABB-1.jpg" alt="ABB" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Maruti_Suzuki-.jpg" alt="Maruti Suzuki" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Alstom.jpg" alt="Alstom" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Ashok-leyland.jpg" alt="Ashok Leyland" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/BOMBARDIER.jpg" alt="Bombardier" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Hyundai.jpg" alt="Hyundai India" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/CRRC.jpg" alt="CRRC" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Aptiv.jpg" alt="Aptiv" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/6.yazaki.jpg" alt="Yazaki" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/2.ford-2.jpg" alt="Ford India" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/NTPC.jpg" alt="NTPC" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TVS.jpg" alt="TVS Motors" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Renault-Nissian.jpg" alt="Renault-Nissan" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Daimalar.jpg" alt="Daimler India" width="112" height="72" loading="lazy"></span>
-      </div>
-      <div class="trusted-marquee-track" aria-hidden="true">
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/HAL.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TATA.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/siemens.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/7.ABB-1.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Maruti_Suzuki-.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Alstom.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Ashok-leyland.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/BOMBARDIER.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Hyundai.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/CRRC.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Aptiv.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/6.yazaki.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/2.ford-2.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/NTPC.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TVS.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Renault-Nissian.jpg" alt="" width="112" height="72" loading="lazy"></span>
-        <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Daimalar.jpg" alt="" width="112" height="72" loading="lazy"></span>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- Capabilities Section -->
-  <section class="section-padding">
-    <div class="container">
-      <div class="caps-split">
-        <div class="caps-content reveal">
-          <span class="section-eyebrow">Why Choose Siechem</span>
-          <h2>Specialty Engineering - Full Customization</h2>
-          <p>Since 2002, Siechem has been at the forefront of the wire and cable industry, designing and manufacturing over 22 million configurations. We combine technical design consultancy, E-Beam polymer modification, and vertically integrated compounding to build the exact wires your systems require.</p>
-          <p>Our team of applications engineers collaborates directly with clients to optimize weight, flexibility, electrical shield coverage, and environmental survivability for critical systems.</p>
-          
-          <div class="caps-cert-logos">
-            <img class="caps-cert-logo" src="/assets/partners/cer-5.png" alt="AS 9100D Certified" width="44" height="44" loading="lazy">
-            <img class="caps-cert-logo" src="/assets/partners/cer-18.png" alt="TÜV Certified" width="44" height="44" loading="lazy">
-            <img class="caps-cert-logo" src="/assets/partners/UL-.jpg" alt="UL Listed" width="70" height="44" loading="lazy">
-          </div>
-          <div class="caps-cert-text">
-            <span class="caps-cert-text-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.2 3.2L11 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>MIL-Spec Compliance</span>
-            <span class="caps-cert-text-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.2 3.2L11 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>IECEE CB Lab Testing</span>
-          </div>
+      <div class="trusted-marquee-row">
+        <div class="trusted-marquee-track">
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/HAL.jpg" alt="HAL" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TATA.jpg" alt="Tata Motors"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/siemens.jpg" alt="Siemens"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/7.ABB-1.jpg" alt="ABB" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Maruti_Suzuki-.jpg"
+              alt="Maruti Suzuki" width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Alstom.jpg" alt="Alstom"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Ashok-leyland.jpg"
+              alt="Ashok Leyland" width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/BOMBARDIER.jpg" alt="Bombardier"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Hyundai.jpg" alt="Hyundai India"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/CRRC.jpg" alt="CRRC" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Aptiv.jpg" alt="Aptiv" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/6.yazaki.jpg" alt="Yazaki"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/2.ford-2.jpg" alt="Ford India"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/NTPC.jpg" alt="NTPC" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TVS.jpg" alt="TVS Motors"
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Renault-Nissian.jpg"
+              alt="Renault-Nissan" width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Daimalar.jpg" alt="Daimler India"
+              width="112" height="72" loading="lazy"></span>
         </div>
-
-        <div class="caps-stats-card reveal reveal-d2">
-          <div class="caps-stat-item">
-            <div class="caps-stat-num">23M+</div>
-            <div class="caps-stat-label">Cable Configurations</div>
-            <div class="caps-stat-desc">Engineered and documented formulations for global B2B clients.</div>
-          </div>
-          <div class="caps-stat-item">
-            <div class="caps-stat-num">100k</div>
-            <div class="caps-stat-label">Sq. Ft. Facility</div>
-            <div class="caps-stat-desc">State-of-the-art E-beam extrusion and twisting plant in Chennai.</div>
-          </div>
-          <div class="caps-stat-item">
-            <div class="caps-stat-num">38+</div>
-            <div class="caps-stat-label">Tests Per Cable</div>
-            <div class="caps-stat-desc">Hi-pot, flame, oil, and flex testing conducted in our accredited labs.</div>
-          </div>
+        <div class="trusted-marquee-track" aria-hidden="true">
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/HAL.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TATA.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/siemens.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/7.ABB-1.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Maruti_Suzuki-.jpg" alt=""
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Alstom.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Ashok-leyland.jpg" alt=""
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/BOMBARDIER.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Hyundai.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/CRRC.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Aptiv.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/6.yazaki.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/2.ford-2.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/NTPC.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/TVS.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Renault-Nissian.jpg" alt=""
+              width="112" height="72" loading="lazy"></span>
+          <span class="trusted-item"><img class="trusted-logo" src="/assets/partners/Daimalar.jpg" alt="" width="112"
+              height="72" loading="lazy"></span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══ About Siechem ═══ -->
-  <section class="about-siechem-section">
-    <div class="container">
-      <div class="about-siechem-grid">
 
-        <!-- Left: Iconic cable visual -->
-        <div class="about-siechem-visual reveal">
-          <img src="/assets/ppt-images/slide-01-1.webp"
-               alt="Siechem — Crafted with Passion, Engineered to Last"
-               class="about-siechem-img" loading="lazy" width="960" height="540" />
-          <!-- Floating badge -->
-          <div class="about-siechem-badge">
-            <div class="badge-star">★</div>
-            <div>
-              <div class="badge-num">No. 1</div>
-              <div class="badge-lbl">Specialty Cable<br/>Manufacturer in India</div>
+
+    <!-- Capabilities Section -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="caps-split">
+          <div class="caps-content reveal">
+            <span class="section-eyebrow">Why Choose Siechem</span>
+            <h2>Specialty Engineering - Full Customization</h2>
+            <p>Since 2002, Siechem has been at the forefront of the wire and cable industry, designing and manufacturing
+              over 22 million configurations. We combine technical design consultancy, E-Beam polymer modification, and
+              vertically integrated compounding to build the exact wires your systems require.</p>
+            <p>Our team of applications engineers collaborates directly with clients to optimize weight, flexibility,
+              electrical shield coverage, and environmental survivability for critical systems.</p>
+
+            <div class="caps-cert-logos">
+              <img class="caps-cert-logo" src="/assets/partners/cer-5.png" alt="AS 9100D Certified" width="44"
+                height="44" loading="lazy">
+              <img class="caps-cert-logo" src="/assets/partners/cer-18.png" alt="TÜV Certified" width="44" height="44"
+                loading="lazy">
+              <img class="caps-cert-logo" src="/assets/partners/UL-.jpg" alt="UL Listed" width="70" height="44"
+                loading="lazy">
+            </div>
+            <div class="caps-cert-text">
+              <span class="caps-cert-text-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                  <path d="M2 6.5l3.2 3.2L11 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>MIL-Spec Compliance</span>
+              <span class="caps-cert-text-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                  <path d="M2 6.5l3.2 3.2L11 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>IECEE CB Lab Testing</span>
+            </div>
+          </div>
+
+          <div class="caps-stats-card reveal reveal-d2">
+            <div class="caps-stat-item">
+              <div class="caps-stat-num">23M+</div>
+              <div class="caps-stat-label">Cable Configurations</div>
+              <div class="caps-stat-desc">Engineered and documented formulations for global B2B clients.</div>
+            </div>
+            <div class="caps-stat-item">
+              <div class="caps-stat-num">100k</div>
+              <div class="caps-stat-label">Sq. Ft. Facility</div>
+              <div class="caps-stat-desc">State-of-the-art E-beam extrusion and twisting plant in Chennai.</div>
+            </div>
+            <div class="caps-stat-item">
+              <div class="caps-stat-num">38+</div>
+              <div class="caps-stat-label">Tests Per Cable</div>
+              <div class="caps-stat-desc">Hi-pot, flame, oil, and flex testing conducted in our accredited labs.</div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Right: Company story + facts -->
-        <div class="reveal reveal-d1">
-          <span class="section-eyebrow">Our Story</span>
-          <h2 class="section-title" style="margin-bottom:19px;">Built on 4 decades of <em style="font-style:normal;color:var(--accent)">wire expertise</em><br/></h2>
-          <p style="color:var(--text-muted);line-height:1.75;font-size:16px;">Established in 2002 by Mr. P. Damodaren — a cable industry veteran with over 40 years of experience — Siechem has grown from a specialty trading company into India's most trusted specialty cable manufacturer. Our 100,000 sq.ft facility in Pondicherry runs four Electron Beam lines 24×7, zero-debt, A1-rated by ICRA.</p>
+    <!-- ═══ About Siechem ═══ -->
+    <section class="about-siechem-section">
+      <div class="container">
+        <div class="about-siechem-grid">
 
-          <div class="about-siechem-facts">
-            <div class="about-fact-item">
-              <div class="about-fact-n">1000+</div>
-              <div class="about-fact-l">Employees</div>
-            </div>
-            <div class="about-fact-item">
-              <div class="about-fact-n">A1</div>
-              <div class="about-fact-l">ICRA Credit Rating</div>
-            </div>
-            <div class="about-fact-item">
-              <div class="about-fact-n">Zero</div>
-              <div class="about-fact-l">Debt Company</div>
-            </div>
-            <div class="about-fact-item">
-              <div class="about-fact-n">2002</div>
-              <div class="about-fact-l">Year Founded</div>
+          <!-- Left: Iconic cable visual -->
+          <div class="about-siechem-visual reveal">
+            <img src="/assets/ppt-images/slide-01-1.webp" alt="Siechem — Crafted with Passion, Engineered to Last"
+              class="about-siechem-img" loading="lazy" width="960" height="540" />
+            <!-- Floating badge -->
+            <div class="about-siechem-badge">
+              <div class="badge-star">★</div>
+              <div>
+                <div class="badge-num">No. 1</div>
+                <div class="badge-lbl">Specialty Cable<br />Manufacturer in India</div>
+              </div>
             </div>
           </div>
 
-          <div class="about-siechem-links">
-            <a href="/company/about.html" class="btn btn-primary">
-              Company Story
-              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </a>
-            <a href="/company/contact.html" class="btn btn-ghost">Get in Touch</a>
+          <!-- Right: Company story + facts -->
+          <div class="reveal reveal-d1">
+            <span class="section-eyebrow">Our Story</span>
+            <h2 class="section-title" style="margin-bottom:19px;">Built on 4 decades of <em
+                style="font-style:normal;color:var(--accent)">wire expertise</em><br /></h2>
+            <p class="about-story-copy">Established in 2002 by Mr. P. Damodaren
+              — a cable industry veteran with over 40 years of experience — Siechem has grown from a specialty trading
+              company into India's most trusted specialty cable manufacturer. Our 100,000 sq.ft facility in Pondicherry
+              runs four Electron Beam lines 24×7, zero-debt, A1-rated by ICRA.</p>
+
+            <div class="about-siechem-facts">
+              <div class="about-fact-item">
+                <div class="about-fact-n">1000+</div>
+                <div class="about-fact-l">Employees</div>
+              </div>
+              <div class="about-fact-item">
+                <div class="about-fact-n">A1</div>
+                <div class="about-fact-l">ICRA Credit Rating</div>
+              </div>
+              <div class="about-fact-item">
+                <div class="about-fact-n">Zero</div>
+                <div class="about-fact-l">Debt Company</div>
+              </div>
+              <div class="about-fact-item">
+                <div class="about-fact-n">2002</div>
+                <div class="about-fact-l">Year Founded</div>
+              </div>
+            </div>
+
+            <div class="about-siechem-links">
+              <a href="/company/about.html" class="btn btn-primary">
+                Company Story
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </a>
+              <a href="/company/contact.html" class="btn btn-ghost">Get in Touch</a>
+            </div>
           </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Industries We Serve ═══ -->
+    <section class="section-padding ind-section">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom: 36px;">
+          <span class="section-eyebrow">Our Expertise</span>
+          <h2 class="section-title">Industries We Serve</h2>
+        </div>
+        <div class="ind-grid">
+
+          <!-- Aerospace & Defence -->
+          <a class="ind-card reveal">
+            <div class="ind-img"
+              style="background-image:url('/assets/cable-images/1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO.webp');"></div>
+            <div class="ind-name">Aerospace &amp; Defence</div>
+            <div class="ind-cert">AS 9100 · MIL-Spec · DGAQA</div>
+            <div class="ind-cta">View Aerospace Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg></div>
+          </a>
+
+          <!-- Automotive -->
+          <a href="/products/product-family.html#f=automotive" class="ind-card reveal reveal-d1">
+            <div class="ind-img"
+              style="background-image:url('/assets/cable-images/1YcTrAW5QxLtbBdhjuwScwH7SX67Nw79n.webp');"></div>
+            <div class="ind-name">Automotive</div>
+            <div class="ind-cert">SAE J1128 · JASO D611 · IS 14465</div>
+            <div class="ind-cta">View Automotive Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg></div>
+          </a>
+
+          <!-- Marine -->
+          <a href="/products/product-family.html#f=marine" class="ind-card reveal reveal-d2">
+            <div class="ind-img"
+              style="background-image:url('/assets/cable-images/1kZJfoHzA5DU94B_biqFL_utRDQzHY401.webp');"></div>
+            <div class="ind-name">Marine</div>
+            <div class="ind-cert">IEC 60092 · ABS · IR Class</div>
+            <div class="ind-cta">View Marine Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg></div>
+          </a>
+
+          <!-- Railway & Metro -->
+          <a href="/products/product-family.html#f=rolling-stock" class="ind-card reveal">
+            <div class="ind-img"
+              style="background-image:url('/assets/cable-images/1n337Fh4mQvz939KNYsR1HvrjOjo5pKAm.webp');"></div>
+            <div class="ind-name">Railway &amp; Metro</div>
+            <div class="ind-cert">EN 50264 · RDSO · CRRC</div>
+            <div class="ind-cta">View Railway Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg></div>
+          </a>
+
+          <!-- Solar & Renewable -->
+          <a href="/products/product-family.html#f=solar" class="ind-card reveal reveal-d1">
+            <div class="ind-img"
+              style="background-image:url('/assets/cable-images/1CUFs8DPlcldhRvYle78trTIu-HDoCgya.webp');"></div>
+            <div class="ind-name">Solar &amp; Renewable Energy</div>
+            <div class="ind-cert">TÜV · IEC 62930 · UL</div>
+            <div class="ind-cta">View Solar Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg></div>
+          </a>
+
+          <!-- Industrial & Infrastructure -->
+          <a href="/products/product-family.html#f=is7098-power" class="ind-card reveal reveal-d2">
+            <div class="ind-img"
+              style="background-image:url('/assets/cable-images/1gLp94H5x5fW1x4FzFUzHVjQbVjvXgPm0.webp');"></div>
+            <div class="ind-name">Industrial &amp; Infrastructure</div>
+            <div class="ind-cert">IEC 60228 · IS 694 · LSZH</div>
+            <div class="ind-cta">View Industrial Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg></div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Client logos Section -->
+    <section class="section-padding bg-light-grey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Client Testimonials</span>
+          <h2 class="section-title">What our customers say</h2>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Industries We Serve ═══ -->
-  <section class="section-padding ind-section">
-    <div class="container">
-      <div class="section-header reveal" style="margin-bottom: 36px;">
-        <span class="section-eyebrow">Our Expertise</span>
-        <h2 class="section-title">Industries We Serve</h2>
-      </div>
-      <div class="ind-grid">
-
-        <!-- Aerospace & Defence -->
-        <a  class="ind-card reveal">
-          <div class="ind-img" style="background-image:url('/assets/cable-images/1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO.webp');"></div>
-          <div class="ind-name">Aerospace &amp; Defence</div>
-          <div class="ind-cert">AS 9100 · MIL-Spec · DGAQA</div>
-          <div class="ind-cta">View Aerospace Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
-        </a>
-
-        <!-- Automotive -->
-        <a href="/products/product-family.html#f=automotive" class="ind-card reveal reveal-d1">
-          <div class="ind-img" style="background-image:url('/assets/cable-images/1YcTrAW5QxLtbBdhjuwScwH7SX67Nw79n.webp');"></div>
-          <div class="ind-name">Automotive</div>
-          <div class="ind-cert">SAE J1128 · JASO D611 · IS 14465</div>
-          <div class="ind-cta">View Automotive Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
-        </a>
-
-        <!-- Marine -->
-        <a href="/products/product-family.html#f=marine" class="ind-card reveal reveal-d2">
-          <div class="ind-img" style="background-image:url('/assets/cable-images/1kZJfoHzA5DU94B_biqFL_utRDQzHY401.webp');"></div>
-          <div class="ind-name">Marine</div>
-          <div class="ind-cert">IEC 60092 · ABS · IR Class</div>
-          <div class="ind-cta">View Marine Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
-        </a>
-
-        <!-- Railway & Metro -->
-        <a href="/products/product-family.html#f=rolling-stock" class="ind-card reveal">
-          <div class="ind-img" style="background-image:url('/assets/cable-images/1n337Fh4mQvz939KNYsR1HvrjOjo5pKAm.webp');"></div>
-          <div class="ind-name">Railway &amp; Metro</div>
-          <div class="ind-cert">EN 50264 · RDSO · CRRC</div>
-          <div class="ind-cta">View Railway Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
-        </a>
-
-        <!-- Solar & Renewable -->
-        <a href="/products/product-family.html#f=solar" class="ind-card reveal reveal-d1">
-          <div class="ind-img" style="background-image:url('/assets/cable-images/1CUFs8DPlcldhRvYle78trTIu-HDoCgya.webp');"></div>
-          <div class="ind-name">Solar &amp; Renewable Energy</div>
-          <div class="ind-cert">TÜV · IEC 62930 · UL</div>
-          <div class="ind-cta">View Solar Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
-        </a>
-
-        <!-- Industrial & Infrastructure -->
-        <a href="/products/product-family.html#f=is7098-power" class="ind-card reveal reveal-d2">
-          <div class="ind-img" style="background-image:url('/assets/cable-images/1gLp94H5x5fW1x4FzFUzHVjQbVjvXgPm0.webp');"></div>
-          <div class="ind-name">Industrial &amp; Infrastructure</div>
-          <div class="ind-cert">IEC 60228 · IS 694 · LSZH</div>
-          <div class="ind-cta">View Industrial Range <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials & Client logos Section -->
-  <section class="section-padding bg-light-grey">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">Client Testimonials</span>
-        <h2 class="section-title">What our customers say</h2>
-      </div>
-
-      <!-- Logo tiles: Siemens is the only one of these three with a logo file
+        <!-- Logo tiles: Siemens is the only one of these three with a logo file
            in assets/partners, so the other two carry a typographic monogram
            rather than a substituted or invented mark. -->
-      <div class="tst-grid">
-        <article class="tst-card reveal reveal-d1">
-          <div class="tst-head">
-            <div class="tst-logo-tile">
-              <img src="/assets/partners/siemens.jpg" alt="Siemens" width="76" height="54" loading="lazy">
+        <div class="tst-grid">
+          <article class="tst-card reveal reveal-d1">
+            <div class="tst-head">
+              <div class="tst-logo-tile">
+                <img src="/assets/partners/siemens.jpg" alt="Siemens" width="76" height="54" loading="lazy">
+              </div>
+              <div>
+                <div class="tst-company">Siemens</div>
+                <div class="tst-unit">Transportation Systems</div>
+              </div>
             </div>
-            <div>
-              <div class="tst-company">Siemens</div>
-              <div class="tst-unit">Transportation Systems</div>
-            </div>
-          </div>
-          <p class="tst-text">We are highly pleased with the technical consistency and compliance documentation from Siechem. Their ability to deliver customized E-beam crosslinked cables for our high-stress environments makes them an invaluable aerospace partner.</p>
-        </article>
+            <p class="tst-text">We are highly pleased with the technical consistency and compliance documentation from
+              Siechem. Their ability to deliver customized E-beam crosslinked cables for our high-stress environments
+              makes them an invaluable aerospace partner.</p>
+          </article>
 
-        <article class="tst-card reveal reveal-d2">
-          <div class="tst-head">
-            <div class="tst-logo-tile">
-              <img src="/assets/partners/Honeywell_logo.webp" alt="Honeywell" width="76" height="54" loading="lazy">
+          <article class="tst-card reveal reveal-d2">
+            <div class="tst-head">
+              <div class="tst-logo-tile">
+                <img src="/assets/partners/Honeywell_logo.webp" alt="Honeywell" width="76" height="54" loading="lazy">
+              </div>
+              <div>
+                <div class="tst-company">Honeywell</div>
+                <div class="tst-unit">Aerospace Division</div>
+              </div>
             </div>
-            <div>
-              <div class="tst-company">Honeywell</div>
-              <div class="tst-unit">Aerospace Division</div>
-            </div>
-          </div>
-          <p class="tst-text">Honeywell has benefitted directly from Siechem's flexible engineering approach. The high level of quality control in their Chennai laboratories and compliance with military wire standards makes our global sourcing seamless.</p>
-        </article>
+            <p class="tst-text">Honeywell has benefitted directly from Siechem's flexible engineering approach. The high
+              level of quality control in their Chennai laboratories and compliance with military wire standards makes
+              our global sourcing seamless.</p>
+          </article>
 
-        <article class="tst-card reveal reveal-d3">
-          <div class="tst-head">
-            <div class="tst-logo-tile">
-              <img src="assets\partners\ge electric.png" alt="Siemens" width="76" height="54" loading="lazy">
+          <article class="tst-card reveal reveal-d3">
+            <div class="tst-head">
+              <div class="tst-logo-tile">
+                <img src="assets\partners\ge electric.png" alt="Siemens" width="76" height="54" loading="lazy">
+              </div>
+              <div>
+                <div class="tst-company">General Electric</div>
+                <div class="tst-unit">Power &amp; Water</div>
+              </div>
             </div>
-            <div>
-              <div class="tst-company">General Electric</div>
-              <div class="tst-unit">Power &amp; Water</div>
-            </div>
-          </div>
-          <p class="tst-text">Consistent quality, certified custom cable designs, and precise logistics timelines. The team at Siechem makes specifying wires for our offshore energy projects straightforward and efficient.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══ From Design to Delivery — Process Strip ═══ -->
-  <section class="section-padding process-section" id="process-section">
-    <div class="container">
-      <div class="section-header reveal" style="margin-bottom: 40px;">
-        <span class="section-eyebrow">How We Work</span>
-        <h2 class="section-title">From Design to Delivery</h2>
-      </div>
-      <div class="process-track" id="process-track">
-        <!-- Animated connector line -->
-        <div class="process-connector">
-          <div class="process-connector-fill" id="process-fill"></div>
-        </div>
-        <div class="process-step" id="pstep-1">
-          <div class="process-num">01</div>
-          <div class="process-step-body">
-            <div class="process-step-title">Design Consultation</div>
-            <div class="process-step-desc">Application engineers define your exact spec — gauge, insulation, shielding, temperature range.</div>
-          </div>
-        </div>
-        <div class="process-step" id="pstep-2">
-          <div class="process-num">02</div>
-          <div class="process-step-body">
-            <div class="process-step-title">Material Compounding</div>
-            <div class="process-step-desc">In-house polymer compounding lab blends custom insulation to meet your chemical and thermal requirements.</div>
-          </div>
-        </div>
-        <div class="process-step" id="pstep-3">
-          <div class="process-num">03</div>
-          <div class="process-step-body">
-            <div class="process-step-title">E-Beam Processing</div>
-            <div class="process-step-desc">Electron-beam cross-linking upgrades temperature ratings without any additive — a unique Siechem advantage.</div>
-          </div>
-        </div>
-        <div class="process-step" id="pstep-4">
-          <div class="process-num">04</div>
-          <div class="process-step-body">
-            <div class="process-step-title">In-House Testing</div>
-            <div class="process-step-desc">NABL-accredited lab runs 38+ tests: hi-pot, flame, oil immersion, flexing, and salt-spray.</div>
-          </div>
-        </div>
-        <div class="process-step" id="pstep-5">
-          <div class="process-num">05</div>
-          <div class="process-step-body">
-            <div class="process-step-title">Global Delivery</div>
-            <div class="process-step-desc">Full traceability documentation and CoC shipped with every order to any destination worldwide.</div>
-          </div>
+            <p class="tst-text">Consistent quality, certified custom cable designs, and precise logistics timelines. The
+              team at Siechem makes specifying wires for our offshore energy projects straightforward and efficient.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+
+    <!-- ═══ From Design to Delivery — Process Strip ═══ -->
+    <section class="section-padding process-section" id="process-section">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom: 40px;">
+          <span class="section-eyebrow">How We Work</span>
+          <h2 class="section-title">From Design to Delivery</h2>
+        </div>
+        <div class="process-track" id="process-track">
+          <!-- Animated connector line -->
+          <div class="process-connector">
+            <div class="process-connector-fill" id="process-fill"></div>
+          </div>
+          <div class="process-step" id="pstep-1">
+            <div class="process-num">01</div>
+            <div class="process-step-body">
+              <div class="process-step-title">Design Consultation</div>
+              <div class="process-step-desc">Application engineers define your exact spec — gauge, insulation,
+                shielding, temperature range.</div>
+            </div>
+          </div>
+          <div class="process-step" id="pstep-2">
+            <div class="process-num">02</div>
+            <div class="process-step-body">
+              <div class="process-step-title">Material Compounding</div>
+              <div class="process-step-desc">In-house polymer compounding lab blends custom insulation to meet your
+                chemical and thermal requirements.</div>
+            </div>
+          </div>
+          <div class="process-step" id="pstep-3">
+            <div class="process-num">03</div>
+            <div class="process-step-body">
+              <div class="process-step-title">E-Beam Processing</div>
+              <div class="process-step-desc">Electron-beam cross-linking upgrades temperature ratings without any
+                additive — a unique Siechem advantage.</div>
+            </div>
+          </div>
+          <div class="process-step" id="pstep-4">
+            <div class="process-num">04</div>
+            <div class="process-step-body">
+              <div class="process-step-title">In-House Testing</div>
+              <div class="process-step-desc">NABL-accredited lab runs 38+ tests: hi-pot, flame, oil immersion, flexing,
+                and salt-spray.</div>
+            </div>
+          </div>
+          <div class="process-step" id="pstep-5">
+            <div class="process-num">05</div>
+            <div class="process-step-body">
+              <div class="process-step-title">Global Delivery</div>
+              <div class="process-step-desc">Full traceability documentation and CoC shipped with every order to any
+                destination worldwide.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -2170,8 +2788,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
-          <p>India's leading specialty wires &amp; cables manufacturer. Engineering precision for the world's most critical systems since 2002.</p>
+          <a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo-light.png"
+              alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
+          <p>India's leading specialty wires &amp; cables manufacturer. Engineering precision for the world's most
+            critical systems since 2002.</p>
         </div>
         <div class="footer-col">
           <h3>Products</h3>
@@ -2208,7 +2828,11 @@
   <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video Player">
     <div class="video-modal-backdrop"></div>
     <button class="video-modal-close" id="video-modal-close" aria-label="Close modal">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
     </button>
     <div class="video-modal-container">
       <div class="video-modal-body">
@@ -2240,7 +2864,7 @@
         // video's src is assigned lazily on window load, and assigning a new
         // src resets the rate back to 1. Setting it once up front silently
         // did nothing. Re-apply on every load and play.
-        const applyRate = () => { try { heroVideo.playbackRate = 2.3; } catch (e) {} };
+        const applyRate = () => { try { heroVideo.playbackRate = 2.3; } catch (e) { } };
         applyRate();
         heroVideo.addEventListener('loadedmetadata', applyRate);
         heroVideo.addEventListener('play', applyRate);
@@ -2289,7 +2913,7 @@
           const gap = parseFloat(style.gap) || 24;
           wrap.scrollBy({ left: -(cardWidth + gap), behavior: 'smooth' });
         });
-        
+
         const toggleButtons = () => {
           const scrollLeft = wrap.scrollLeft;
           const maxScroll = wrap.scrollWidth - wrap.clientWidth;
@@ -2298,7 +2922,7 @@
           nextBtn.style.opacity = scrollLeft >= maxScroll - 4 ? '0.4' : '1';
           nextBtn.style.pointerEvents = scrollLeft >= maxScroll - 4 ? 'none' : 'auto';
         };
-        
+
         wrap.addEventListener('scroll', toggleButtons);
         window.addEventListener('resize', toggleButtons);
         // Initial setup delay to ensure rendering is complete
@@ -2393,7 +3017,7 @@
         if (modalBackdrop) {
           modalBackdrop.addEventListener('click', closeModal);
         }
-        
+
         // Escape key to close
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && modal.classList.contains('open')) {
@@ -2469,11 +3093,16 @@
     });
   </script>
   <script src="/nav-mobile.js" defer></script>
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js" defer></script>
+  <script src="/assets/lenis.min.js" defer></script>
+  <script src="/assets/smooth-scroll.js" defer></script>
+  <script src="/animations.js" defer></script>
 
   <!-- Back-to-top button -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l5-5 5 5"/></svg>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round">
+      <path d="M4 11l5-5 5 5" />
+    </svg>
   </button>
 
 
@@ -2492,4 +3121,5 @@
     })();
   </script>
 </body>
+
 </html>
