@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,38 +7,415 @@
   <meta name="description" content="The values that guide every decision at Siechem — integrity, quality, transparency, and continuous improvement.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      padding: 80px 0 60px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
     }
-    .stub-coming {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 80px 24px;
+
+    .ev-band {
+      padding: 48px 0;
+    }
+
+    .ev-band-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ev-section-head {
+      margin-bottom: 26px;
+    }
+
+    .ev-section-head h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .ev-section-head p {
+      font-size: var(--fs-base);
+      color: #2B303A;
+      max-width: none;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ── Top 4 Principle Pillars ── */
+    .ev-kpi-band {
+      padding: 32px 0 0;
+    }
+
+    .ev-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-soft);
+
+    .ev-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .ev-kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .ev-kpi-val {
+      font-size: var(--fs-h3);
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .ev-kpi-lbl {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ── Overview & Stakeholder Charter Split ── */
+    .ev-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .ev-prose p {
+      font-size: var(--fs-base);
+      line-height: 1.68;
+      color: #2B303A;
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .ev-prose p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .ev-callout {
+      margin-top: 22px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+    }
+
+    .ev-callout p {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+      max-width: none;
+      margin: 0;
+    }
+
+    .ev-stakeholder-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .ev-st-head {
+      padding: 18px 22px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ev-st-kicker {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .ev-st-head h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .ev-st-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 18px 22px;
+    }
+
+    .ev-st-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ev-st-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── 4 Pillars of Ethical Conduct (2x2 Grid) ── */
+    .ev-pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .ev-pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ev-pillar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .ev-pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .ev-pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .ev-pillar-num {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 4px 9px;
+    }
+
+    .ev-pillar-card h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
       margin-bottom: 8px;
     }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
+
+    .ev-pillar-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: none;
+      margin: 0;
+    }
+
+    /* ── Related Governance Cards ── */
+    .ev-rel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .ev-rel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ev-rel-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .ev-rel-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 3px 9px;
+      margin-bottom: 12px;
+    }
+
+    .ev-rel-card h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .ev-rel-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .ev-rel-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .ev-rel-card:hover .ev-rel-link {
+      color: var(--accent);
+    }
+
+    /* ── Dark Bottom CTA ── */
+    .ev-cta-band {
+      background: var(--surface-dark);
+      color: #fff;
+      padding: 44px 0;
+    }
+
+    .ev-cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .ev-cta-text h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .ev-cta-text p {
+      font-size: var(--fs-base);
+      color: #9CA3AF;
+      max-width: none;
+      margin: 0;
+    }
+
+    .ev-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ev-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      border-radius: var(--radius);
+      transition: background 0.15s;
+    }
+
+    .ev-btn-primary:hover {
+      background: var(--accent-2);
+    }
+
+    .ev-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: transparent;
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .ev-btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .ev-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ev-overview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ev-rel-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ev-band {
+        padding: 36px 0;
+      }
+
+      .ev-kpi-grid,
+      .ev-pillar-grid,
+      .ev-rel-grid,
+      .ev-st-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ev-cta-band {
+        padding: 36px 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -49,32 +426,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -94,54 +523,265 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <!-- 1. Page Hero -->
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Ethical Values</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">Our Principles</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">Ethical Values</h1>
-        <p class="page-lede">The values that guide every decision at Siechem — integrity, quality, transparency, and continuous improvement.</p>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Our Principles</div>
+          <h1 class="page-title">Ethical Values</h1>
+          <p class="page-lede">The values that guide every decision at Siechem &mdash; integrity, quality, transparency, and continuous improvement.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <!-- 2. Top 4 Principle Pillars -->
+  <section class="ev-kpi-band">
     <div class="container">
-      <div style="max-width: 800px;">
+      <div class="ev-kpi-grid fade-up">
+        <div class="ev-kpi-card">
+          <div class="ev-kpi-val">Integrity</div>
+          <div class="ev-kpi-lbl">Uncompromising honesty and accountability in every action</div>
+        </div>
+        <div class="ev-kpi-card">
+          <div class="ev-kpi-val">Transparency</div>
+          <div class="ev-kpi-lbl">Fair, open dealings across all stakeholder relationships</div>
+        </div>
+        <div class="ev-kpi-card">
+          <div class="ev-kpi-val">Compliance</div>
+          <div class="ev-kpi-lbl">Strict adherence to laws, regulations, and internal policies</div>
+        </div>
+        <div class="ev-kpi-card">
+          <div class="ev-kpi-val">Responsibility</div>
+          <div class="ev-kpi-lbl">Inclusive workplace culture and environmental stewardship</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem&rsquo;s management is committed to high ethical standards, integrity, and responsibility in all stakeholder interactions. Trust is the foundation of sustainable relationships, built on fairness, transparency, and accountability.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Employees are trained to act responsibly, remain accountable, and demonstrate respect and professionalism toward colleagues, customers, vendors, financial institutions, government agencies, and all individuals they engage with. Ethical conduct must be consistently reflected across the organization.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">The company promotes honesty and compliance with applicable laws, regulations, and internal policies, and discourages unethical practices, misconduct, and conflicts of interest, addressing any such issues appropriately and promptly.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem fosters an inclusive and respectful workplace that values diversity and equal opportunity, encouraging dignity, collaboration, and mutual respect. It also emphasizes social and environmental responsibility in decision-making processes.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">These principles support long-term growth, stakeholder confidence, and organizational excellence.</p>
+  <!-- 3. Leadership Commitment & Stakeholder Charter -->
+  <section class="ev-band">
+    <div class="container">
+      <div class="ev-overview-grid fade-up">
+        <div class="ev-prose">
+          <div class="ev-section-head">
+            <div class="eyebrow">Management Commitment</div>
+            <h2>Trust Built on Fairness, Transparency &amp; Accountability</h2>
+          </div>
+          <p>Siechem&rsquo;s management is committed to high ethical standards, integrity, and responsibility in all stakeholder interactions. Trust is the foundation of sustainable relationships, built on fairness, transparency, and accountability.</p>
+          <p>Employees are trained to act responsibly, remain accountable, and demonstrate respect and professionalism toward colleagues, customers, vendors, financial institutions, government agencies, and all individuals they engage with. Ethical conduct is consistently reflected across every level of the organization.</p>
+          <div class="ev-callout">
+            <p>These principles support long-term growth, stakeholder confidence, and organizational excellence.</p>
+          </div>
+        </div>
+
+        <aside class="ev-stakeholder-card">
+          <div class="ev-st-head">
+            <div class="ev-st-kicker">Stakeholder Charter</div>
+            <h3>Respect &amp; Professionalism Across Every Relationship</h3>
+          </div>
+          <div class="ev-st-grid">
+            <div class="ev-st-item"><span class="ev-st-dot" aria-hidden="true"></span>Colleagues &amp; Teams</div>
+            <div class="ev-st-item"><span class="ev-st-dot" aria-hidden="true"></span>Customers &amp; OEMs</div>
+            <div class="ev-st-item"><span class="ev-st-dot" aria-hidden="true"></span>Vendors &amp; Suppliers</div>
+            <div class="ev-st-item"><span class="ev-st-dot" aria-hidden="true"></span>Financial Institutions</div>
+            <div class="ev-st-item"><span class="ev-st-dot" aria-hidden="true"></span>Government Agencies</div>
+            <div class="ev-st-item"><span class="ev-st-dot" aria-hidden="true"></span>Communities &amp; Society</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Four Pillars of Ethical Conduct -->
+  <section class="ev-band ev-band-soft">
+    <div class="container">
+      <div class="ev-section-head fade-up">
+        <div class="eyebrow">Code of Conduct</div>
+        <h2>How We Uphold Ethics Every Day</h2>
+        <p>Clear governance standards that shape our workplace culture, business operations, and community impact.</p>
+      </div>
+
+      <div class="ev-pillar-grid fade-up">
+        <div class="ev-pillar-card">
+          <div class="ev-pillar-top">
+            <div class="ev-pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <span class="ev-pillar-num">01</span>
+          </div>
+          <h3>Fairness, Transparency &amp; Accountability</h3>
+          <p>Every interaction with internal and external stakeholders is grounded in honesty, fairness, and transparent accountability—forming the basis of long-standing global partnerships.</p>
+        </div>
+
+        <div class="ev-pillar-card">
+          <div class="ev-pillar-top">
+            <div class="ev-pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+            </div>
+            <span class="ev-pillar-num">02</span>
+          </div>
+          <h3>Legal Compliance &amp; Zero Misconduct</h3>
+          <p>The company promotes honesty and full compliance with applicable laws, regulations, and internal policies, discouraging unethical practices, misconduct, and conflicts of interest—and addressing any issues promptly and appropriately.</p>
+        </div>
+
+        <div class="ev-pillar-card">
+          <div class="ev-pillar-top">
+            <div class="ev-pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span class="ev-pillar-num">03</span>
+          </div>
+          <h3>Inclusive &amp; Respectful Workplace</h3>
+          <p>Siechem fosters an inclusive and respectful workplace that values diversity and equal opportunity, encouraging dignity, collaboration, and mutual respect across all teams.</p>
+        </div>
+
+        <div class="ev-pillar-card">
+          <div class="ev-pillar-top">
+            <div class="ev-pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <span class="ev-pillar-num">04</span>
+          </div>
+          <h3>Social &amp; Environmental Responsibility</h3>
+          <p>We emphasize social well-being and environmental stewardship in our decision-making processes, aligning industrial growth with responsible corporate citizenship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Related Governance & Purpose Links -->
+  <section class="ev-band">
+    <div class="container">
+      <div class="ev-section-head fade-up">
+        <div class="eyebrow">Corporate Governance</div>
+        <h2>Related Principles &amp; Commitments</h2>
+        <p>Explore how our ethical values connect with our corporate purpose, formal policies, and social initiatives.</p>
+      </div>
+
+      <div class="ev-rel-grid fade-up">
+        <a href="/company/mission-vision.html" class="ev-rel-card">
+          <span class="ev-rel-tag">Purpose</span>
+          <h3>Mission &amp; Vision</h3>
+          <p>Discover the long-term goals and core purpose guiding Siechem&rsquo;s innovation and global leadership.</p>
+          <span class="ev-rel-link">Explore Mission &amp; Vision
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+
+        <a href="/company/policies.html" class="ev-rel-card">
+          <span class="ev-rel-tag">Governance</span>
+          <h3>Company Policies</h3>
+          <p>Review Siechem&rsquo;s formal quality, environmental, health, safety, and compliance policy frameworks.</p>
+          <span class="ev-rel-link">View Policies
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+
+        <a href="/company/csr.html" class="ev-rel-card">
+          <span class="ev-rel-tag">Community</span>
+          <h3>Corporate Social Responsibility</h3>
+          <p>See how Siechem translates social and environmental responsibility into lasting community impact.</p>
+          <span class="ev-rel-link">View CSR Initiatives
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Dark Bottom CTA -->
+  <section class="ev-cta-band">
+    <div class="container">
+      <div class="ev-cta-inner">
+        <div class="ev-cta-text">
+          <h2>Partner With a Responsible Global Manufacturer</h2>
+          <p>Connect with our team to discuss your cable specifications, supplier qualification, or compliance needs.</p>
+        </div>
+        <div class="ev-cta-actions">
+          <a href="/company/contact.html" class="ev-btn-primary">Contact Us
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="/resources/res-un-global-compact.html" class="ev-btn-ghost">UN Global Compact</a>
+        </div>
       </div>
     </div>
   </section>

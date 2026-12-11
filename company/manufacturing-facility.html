@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,38 +7,509 @@
   <meta name="description" content="A 1 million sq.ft state-of-the-art facility in Pondicherry with a potential output of up to 15,000 km of precision cables daily.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      padding: 80px 0 60px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
     }
-    .stub-coming {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 80px 24px;
+
+    .mf-band {
+      padding: 48px 0;
+    }
+
+    .mf-band-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mf-section-head {
+      margin-bottom: 28px;
+    }
+
+    .mf-section-head h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .mf-section-head p {
+      font-size: var(--fs-base);
+      color: var(--text-muted);
+      max-width: none;
+      line-height: 1.65;
+    }
+
+    /* ── KPI Strip ── */
+    .mf-kpi-band {
+      padding: 32px 0 0;
+    }
+
+    .mf-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
+
+    .mf-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .mf-kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .mf-kpi-val {
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .mf-kpi-lbl {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    /* ── Overview Split ── */
+    .mf-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .mf-prose p {
+      font-size: var(--fs-base);
+      line-height: 1.68;
+      color: #2B303A;
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .mf-prose p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .mf-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .mf-spec-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .mf-spec-label {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .mf-spec-val {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .mf-media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mf-media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .mf-media-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .mf-media-plant {
+      height: 230px;
+      object-fit: contain;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .mf-media-map {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .mf-media-cap {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mf-media-cap span:last-child {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    /* ── Smart Manufacturing 3-Col Cards ── */
+    .mf-smart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .mf-smart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mf-smart-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .mf-smart-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
       background: var(--accent-soft);
-      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .mf-smart-card h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
       margin-bottom: 8px;
     }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
+
+    .mf-smart-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: none;
+    }
+
+    /* ── Integrated Capabilities 3x3 Grid ── */
+    .mf-cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mf-cap-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .mf-cap-item:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mf-cap-num {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .mf-cap-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      padding-top: 2px;
+    }
+
+    .mf-callout {
+      margin-top: 24px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 22px;
+    }
+
+    .mf-callout p {
+      font-size: var(--fs-base);
+      color: #2B303A;
+      line-height: 1.65;
+      max-width: none;
+      margin: 0;
+    }
+
+    /* ── Expansion Footprint 3-Col Cards ── */
+    .mf-loc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .mf-loc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+
+    .mf-loc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .mf-loc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mf-loc-badge {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      border: 1px solid var(--accent-border);
+    }
+
+    .mf-loc-badge.status-live {
+      background: rgba(22, 163, 74, 0.08);
+      color: #15803D;
+      border-color: rgba(22, 163, 74, 0.28);
+    }
+
+    .mf-loc-scale {
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mf-loc-card h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .mf-loc-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .mf-loc-meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mf-loc-meta span {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .mf-campus-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .mf-campus-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .mf-campus-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Dark Bottom CTA ── */
+    .mf-cta-band {
+      background: var(--surface-dark);
+      color: #fff;
+      padding: 44px 0;
+    }
+
+    .mf-cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .mf-cta-text h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .mf-cta-text p {
+      font-size: var(--fs-base);
+      color: #9CA3AF;
+      max-width: none;
+      margin: 0;
+    }
+
+    .mf-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mf-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      border-radius: var(--radius);
+      transition: background 0.15s;
+    }
+
+    .mf-btn-primary:hover {
+      background: var(--accent-2);
+    }
+
+    .mf-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: transparent;
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .mf-btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .mf-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mf-overview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mf-media-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mf-smart-grid,
+      .mf-cap-grid,
+      .mf-loc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mf-band {
+        padding: 36px 0;
+      }
+
+      .mf-kpi-grid,
+      .mf-spec-grid,
+      .mf-media-stack,
+      .mf-smart-grid,
+      .mf-cap-grid,
+      .mf-loc-grid,
+      .mf-campus-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .mf-cta-band {
+        padding: 36px 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -49,32 +520,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -94,92 +617,347 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <!-- 1. Page Hero -->
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Manufacturing Facility</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">Operations</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">Manufacturing Facility</h1>
-        <p class="page-lede">A 1 million sq.ft state-of-the-art facility in Pondicherry with a potential output of up to 15,000 km of precision cables daily.</p>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Operations</div>
+          <h1 class="page-title">Manufacturing Facility</h1>
+          <p class="page-lede">A 1 million sq.ft state-of-the-art facility in Pondicherry with a potential output of up to 15,000 km of precision cables daily.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <!-- 2. Top KPI Strip -->
+  <section class="mf-kpi-band">
     <div class="container">
-      <div style="max-width: 800px;">
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;">
-          <img src="/assets/company/pondi-factory.jpg" alt="Siechem Pondicherry factory" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:0;border:1px solid var(--border);" />
-          <img src="/assets/company/factory-2.png" alt="Siechem manufacturing plant" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:0;border:1px solid var(--border);" />
+      <div class="mf-kpi-grid fade-up">
+        <div class="mf-kpi-card">
+          <div class="mf-kpi-val">1M sq.ft</div>
+          <div class="mf-kpi-lbl">Pondicherry facility built-up area</div>
         </div>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem operates a fully integrated, in-house manufacturing facility for wires, cables, and accessories, equipped with advanced machinery sourced from leading global manufacturers as well as reputed domestic suppliers.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">The Siechem manufacturing facility is highly automated, featuring SCADA and IoT-enabled systems designed for real-time monitoring, process control, and data-driven operations. The facility is future-ready, with capabilities to integrate advanced robotics and digital manufacturing technologies. Customers are provided with 24x7 access through an online portal, enabling transparent engagement with shop-floor operations, quality control processes, and remote product testing.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Located in Pondicherry, approximately 140&nbsp;km from Chennai Airport, the facility spans around 1 million sq. ft. and supports the complete manufacturing value chain, from copper and aluminium rod drawing to finished wire and cable production. Siechem currently has an annual production capacity of approximately 35,000 metric tonnes of copper and aluminium wires and cables, with a potential output of up to 15,000&nbsp;km per day for smaller-size wires alone.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">The product portfolio ranges from 0.15 sq.&nbsp;mm to 1,750 sq.&nbsp;mm, covering Class 2, Class 5, and Class 6 flexible cables, as well as multi-core power, data, and instrumentation cables in both armoured and unarmoured variants. These are supported by six electron-beam accelerators at the Pondicherry facility.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem is also expanding its manufacturing footprint with a new 10-acre facility in Bhiwadi, Rajasthan, near Delhi.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">In Tamil Nadu, the company is developing another large-scale manufacturing facility spanning approximately 125 acres, dedicated to power cables up to 132&nbsp;kV. This is planned to be one of the largest cable manufacturing facilities in India and the largest of its kind in South India.</p>
+        <div class="mf-kpi-card">
+          <div class="mf-kpi-val">35,000 MT/yr</div>
+          <div class="mf-kpi-lbl">Annual copper &amp; aluminium wire/cable capacity</div>
+        </div>
+        <div class="mf-kpi-card">
+          <div class="mf-kpi-val">15,000 km/day</div>
+          <div class="mf-kpi-lbl">Potential daily output for smaller-size wires</div>
+        </div>
+        <div class="mf-kpi-card">
+          <div class="mf-kpi-val">6 E-Beam Units</div>
+          <div class="mf-kpi-lbl">In-house electron-beam accelerators</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 12px;">Integrated Manufacturing Capabilities</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:10px;">A key strength of Siechem lies in its highly integrated, end-to-end manufacturing capabilities. The company operates its own Cable Studio for the development of customised cable designs in both 2D and 3D, supported by in-house R&amp;D and specialised manufacturing processes, including:</p>
-        <ul style="margin:0 0 18px 20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.6;color:var(--text-muted);">
-          <li>Wire drawing, bunching, and stranding</li>
-          <li>Insulation and laying-up</li>
-          <li>Taping, braiding, and armouring</li>
-          <li>Sheathing, jacketing, and printing</li>
-          <li>Electron-beam processing</li>
-          <li>Electro-tinning</li>
-          <li>Silver and nickel plating</li>
-          <li>In-house compound manufacturing</li>
-          <li>End-to-end development and production of customised wires and cables</li>
-        </ul>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">This extensive vertical integration enables Siechem to maintain complete control over the manufacturing value chain with minimal reliance on external sources, ensuring consistent quality, stringent process control, faster product development, and reliable delivery to customers.</p>
+  <!-- 3. Facility Overview & Visual Gallery -->
+  <section class="mf-band">
+    <div class="container">
+      <div class="mf-overview-grid fade-up">
+        <div class="mf-prose">
+          <div class="mf-section-head">
+            <div class="eyebrow">Integrated Operations</div>
+            <h2>Built for Precision, Scale &amp; Full Value-Chain Control</h2>
+          </div>
+          <p>Siechem operates a fully integrated, in-house manufacturing facility for wires, cables, and accessories, equipped with advanced machinery sourced from leading global manufacturers as well as reputed domestic suppliers.</p>
+          <p>Located in Pondicherry, approximately 140&nbsp;km from Chennai Airport, the facility spans around 1 million sq.&nbsp;ft. and supports the complete manufacturing value chain—from copper and aluminium rod drawing to finished wire and cable production. Siechem currently has an annual production capacity of approximately 35,000 metric tonnes of copper and aluminium wires and cables, with a potential output of up to 15,000&nbsp;km per day for smaller-size wires alone.</p>
+          <p>The product portfolio spans 0.15 sq.&nbsp;mm to 1,750 sq.&nbsp;mm, covering Class 2, Class 5, and Class 6 flexible cables, as well as multi-core power, data, and instrumentation cables in both armoured and unarmoured variants—all supported by six electron-beam accelerators at the Pondicherry facility.</p>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:32px;">
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">1M sq.ft</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">Pondicherry plant built-up area</div>
+          <div class="mf-spec-grid">
+            <div class="mf-spec-box">
+              <div class="mf-spec-label">Cross-Section Range</div>
+              <div class="mf-spec-val">0.15 sq. mm to 1,750 sq. mm</div>
+            </div>
+            <div class="mf-spec-box">
+              <div class="mf-spec-label">Conductor Classes</div>
+              <div class="mf-spec-val">Class 2, Class 5 &amp; Class 6 Flexible</div>
+            </div>
+            <div class="mf-spec-box">
+              <div class="mf-spec-label">Cable Construction</div>
+              <div class="mf-spec-val">Multi-Core Power, Data &amp; Instrumentation (Armoured / Unarmoured)</div>
+            </div>
+            <div class="mf-spec-box">
+              <div class="mf-spec-label">E-Beam Infrastructure</div>
+              <div class="mf-spec-val">6 In-House Electron-Beam Accelerators</div>
+            </div>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">35,000 MT/yr</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">Annual copper &amp; aluminium wire/cable capacity</div>
+        </div>
+
+        <div class="mf-media-stack">
+          <div class="mf-media-card">
+            <img src="/assets/company/factory-2.png" alt="Siechem Pondicherry manufacturing plant layout" loading="lazy" class="mf-media-plant" />
+            <div class="mf-media-cap">
+              <span>Pondicherry Manufacturing Complex</span>
+              <span>1M sq.ft</span>
+            </div>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">15,000 km/day</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">Potential output for smaller-size wires</div>
+          <div class="mf-media-card">
+            <img src="/assets/company/pondi-factory.jpg" alt="Siechem Pondicherry plant location map" loading="lazy" class="mf-media-map" />
+            <div class="mf-media-cap">
+              <span>Pondicherry, South India</span>
+              <span>~140 km from Chennai Airport</span>
+            </div>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">125 acres</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">New Tamil Nadu facility — power cables up to 132kV</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Smart & Digital Manufacturing -->
+  <section class="mf-band mf-band-soft">
+    <div class="container">
+      <div class="mf-section-head fade-up">
+        <div class="eyebrow">Industry 4.0</div>
+        <h2>Automated, Connected &amp; Transparent Shop Floor</h2>
+        <p>Engineered for real-time visibility, precision process control, and direct digital engagement with global customers.</p>
+      </div>
+
+      <div class="mf-smart-grid fade-up">
+        <div class="mf-smart-card">
+          <div class="mf-smart-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 11l3-3 3 2 5-5"/></svg>
           </div>
+          <h3>SCADA &amp; IoT Automation</h3>
+          <p>Highly automated production lines equipped with SCADA and IoT-enabled systems for real-time monitoring, tight process control, and data-driven operations.</p>
+        </div>
+
+        <div class="mf-smart-card">
+          <div class="mf-smart-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>Robotics &amp; Future-Ready Floor</h3>
+          <p>Modern facility architecture built with capabilities to seamlessly integrate advanced robotics and next-generation digital manufacturing technologies.</p>
+        </div>
+
+        <div class="mf-smart-card">
+          <div class="mf-smart-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>24&times;7 Customer Online Portal</h3>
+          <p>Round-the-clock digital access enabling transparent engagement with live shop-floor operations, quality control processes, and remote product testing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Integrated Manufacturing Capabilities -->
+  <section class="mf-band">
+    <div class="container">
+      <div class="mf-section-head fade-up">
+        <div class="eyebrow">End-to-End Capabilities</div>
+        <h2>Integrated Manufacturing Capabilities</h2>
+        <p>A key strength of Siechem lies in its highly integrated, end-to-end manufacturing capabilities. The company operates its own <strong>Cable Studio</strong> for the development of customised cable designs in both 2D and 3D, supported by in-house R&amp;D and specialised manufacturing processes:</p>
+      </div>
+
+      <div class="mf-cap-grid fade-up">
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">01</span>
+          <div class="mf-cap-title">Wire drawing, bunching, and stranding</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">02</span>
+          <div class="mf-cap-title">Insulation and laying-up</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">03</span>
+          <div class="mf-cap-title">Taping, braiding, and armouring</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">04</span>
+          <div class="mf-cap-title">Sheathing, jacketing, and printing</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">05</span>
+          <div class="mf-cap-title">Electron-beam processing</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">06</span>
+          <div class="mf-cap-title">Electro-tinning</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">07</span>
+          <div class="mf-cap-title">Silver and nickel plating</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">08</span>
+          <div class="mf-cap-title">In-house compound manufacturing</div>
+        </div>
+        <div class="mf-cap-item">
+          <span class="mf-cap-num">09</span>
+          <div class="mf-cap-title">End-to-end development &amp; production of customised wires and cables</div>
+        </div>
+      </div>
+
+      <div class="mf-callout fade-up">
+        <p>This extensive vertical integration enables Siechem to maintain complete control over the manufacturing value chain with minimal reliance on external sources—ensuring consistent quality, stringent process control, faster product development, and reliable delivery to customers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Manufacturing Footprint & Expansion Roadmap -->
+  <section class="mf-band mf-band-soft">
+    <div class="container">
+      <div class="mf-section-head fade-up">
+        <div class="eyebrow">Expanding Footprint</div>
+        <h2>Manufacturing Locations &amp; Expansion Roadmap</h2>
+        <p>Scaling nationwide production capacity to serve domestic infrastructure, automotive/EV, and global export demand.</p>
+      </div>
+
+      <div class="mf-loc-grid fade-up">
+        <div class="mf-loc-card">
+          <div class="mf-loc-top">
+            <span class="mf-loc-badge status-live">Operational</span>
+            <span class="mf-loc-scale">~1M sq.ft</span>
+          </div>
+          <h3>Pondicherry — Flagship Plant</h3>
+          <p>Fully integrated plant supporting the complete value chain from copper and aluminium rod drawing through electron-beam crosslinking to finished specialty wires and cables.</p>
+          <div class="mf-loc-meta">
+            Location: <span>~140 km from Chennai Airport</span>
+            Capacity: <span>35,000 MT/yr &middot; 6 E-Beam Accelerators</span>
+          </div>
+        </div>
+
+        <div class="mf-loc-card">
+          <div class="mf-loc-top">
+            <span class="mf-loc-badge">Expanding</span>
+            <span class="mf-loc-scale">10 Acres</span>
+          </div>
+          <h3>Bhiwadi, Rajasthan — North India Hub</h3>
+          <p>New 10-acre manufacturing facility near Delhi strategically positioned to strengthen supply-chain proximity, capacity, and faster delivery across North India.</p>
+          <div class="mf-loc-meta">
+            Region: <span>Bhiwadi, Rajasthan (Near Delhi NCR)</span>
+            Focus: <span>High-Volume Wire &amp; Cable Expansion</span>
+          </div>
+        </div>
+
+        <div class="mf-loc-card">
+          <div class="mf-loc-top">
+            <span class="mf-loc-badge">Upcoming &middot; 132 kV</span>
+            <span class="mf-loc-scale">~125 Acres</span>
+          </div>
+          <h3>Tamil Nadu — HV Power Cable Mega Plant</h3>
+          <p>Large-scale manufacturing facility dedicated to power cables up to 132&nbsp;kV—planned to be one of the largest cable manufacturing facilities in India and the largest of its kind in South India.</p>
+          <div class="mf-loc-meta">
+            Region: <span>Tamil Nadu, South India</span>
+            Focus: <span>High-Voltage Power Cables up to 132 kV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mf-campus-strip fade-up">
+        <div class="mf-campus-card">
+          <img src="/assets/company/siechem1.jpg" alt="Siechem upcoming manufacturing campus view" loading="lazy" />
+          <div class="mf-media-cap">
+            <span>Modern Expansion Campus — Exterior Elevation</span>
+            <span>Siechem Growth</span>
+          </div>
+        </div>
+        <div class="mf-campus-card">
+          <img src="/assets/company/siechem2.jpg" alt="Siechem upcoming manufacturing campus aerial view" loading="lazy" />
+          <div class="mf-media-cap">
+            <span>Integrated Industrial Campus — Aerial Layout</span>
+            <span>Future-Ready Scale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Dark Bottom CTA -->
+  <section class="mf-cta-band">
+    <div class="container">
+      <div class="mf-cta-inner">
+        <div class="mf-cta-text">
+          <h2>Explore Our Quality &amp; Engineering Infrastructure</h2>
+          <p>Discover how our in-house testing laboratories and R&amp;D center qualify every cable to global standards.</p>
+        </div>
+        <div class="mf-cta-actions">
+          <a href="/company/contact.html" class="mf-btn-primary">Request Quote
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="/company/testing-facilities.html" class="mf-btn-ghost">Testing Facilities</a>
+          <a href="/company/research-development.html" class="mf-btn-ghost">Research &amp; Development</a>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,66 +7,231 @@
   <meta name="description" content="A message from our Managing Director on Siechem's journey, values, and vision for the future.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      padding: 80px 0 60px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
     }
-    .stub-coming {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+
+    .mds-section {
+      padding: 40px 0 64px;
+    }
+
+    .mds-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .mds-profile {
+      position: sticky;
+      top: 96px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 26px 22px;
       text-align: center;
-      padding: 80px 24px;
-      gap: 16px;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-soft);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
-    /* MD photo + message -- photo enlarged to fill the free space the old
-       72px thumbnail left on the left, message column right-aligned to
-       balance it. */
-    /* Photo on top, name/title directly beneath it, then the quote in a
-       single column below -- the earlier side-by-side layout (photo left,
-       name+quote right) left the name column floating awkwardly far from
-       the photo it identifies. Quote paragraphs use the sitewide
-       justified body-text style (no text-align override), so the left
-       edge lines up line to line like every other page. */
-    .mds-photo-block {
-      display: flex; flex-direction: column; align-items: center;
-      text-align: center; margin-bottom: 32px;
-    }
+
     .mds-photo {
-      width: 220px; height: 220px;
-      object-fit: cover; object-position: top;
-      border: 3px solid var(--border); border-radius: 50%;
-      margin-bottom: 16px;
+      width: 156px;
+      height: 156px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px var(--border), 0 8px 20px rgba(15, 17, 21, 0.08);
+      margin: 0 auto 16px;
+      display: block;
     }
-    .mds-name { font-size: 19px; font-weight: 800; color: var(--text); }
+
+    .mds-name {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
     .mds-role {
-      font-family: var(--mono); font-size: 12px; color: var(--accent-2);
-      letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px;
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
     }
-    .mds-quote {
-      max-width: 760px; margin: 0 auto;
+
+    .mds-company {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .mds-facts {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .mds-fact {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .mds-fact-val {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+
+    .mds-fact-lbl {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .mds-letter {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+    }
+
+    .mds-highlight {
       border-left: 3px solid var(--accent);
-      padding-left: 24px;
+      background: var(--bg-soft);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 22px;
+      font-size: var(--fs-base);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .mds-salutation {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .mds-body p {
+      font-size: var(--fs-base);
+      line-height: 1.65;
+      color: #2B303A;
+      max-width: none;
+      width: 100%;
+      text-align: justify;
+      margin-bottom: 14px;
+    }
+
+    .mds-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mds-signature {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mds-sig-name {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .mds-sig-title {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .mds-section {
+        padding: 32px 0 48px;
+      }
+
+      .mds-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .mds-profile {
+        position: static;
+        text-align: left;
+        padding: 20px 22px;
+      }
+
+      .mds-profile-top {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .mds-photo {
+        width: 92px;
+        height: 92px;
+        margin: 0;
+        flex-shrink: 0;
+      }
+
+      .mds-facts {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .mds-fact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .mds-letter {
+        padding: 26px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mds-body p {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .mds-profile-top {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .mds-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .mds-fact {
+        flex-direction: row;
+        align-items: baseline;
+      }
+
+      .mds-letter {
+        padding: 20px 18px;
+      }
+
+      .mds-highlight {
+        padding: 12px 14px;
+      }
     }
   </style>
 </head>
@@ -78,32 +243,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -123,64 +340,145 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>MD's Message</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">Leadership</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">MD's Message</h1>
-        <p class="page-lede">A message from our Managing Director on Siechem's journey, values, and vision for the future.</p>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Leadership</div>
+          <h1 class="page-title">MD's Message</h1>
+          <p class="page-lede">A message from our Managing Director on Siechem's journey, values, and vision for the future.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <section class="mds-section">
     <div class="container">
-      <div class="mds-wrap">
-        <div class="mds-photo-block">
-          <img loading="lazy" class="mds-photo" src="/assets/company/damodaren.jpg" alt="P. Damodaren — Managing Director" />
-          <div class="mds-name">P. Damodaren</div>
-          <div class="mds-role">Managing Director</div>
-        </div>
+      <div class="mds-layout">
+        <aside class="mds-profile fade-up">
+          <div class="mds-profile-top">
+            <img loading="lazy" class="mds-photo" src="/assets/company/damodaren.jpg" alt="P. Damodaren — Managing Director" />
+            <div>
+              <div class="mds-name">P. Damodaren</div>
+              <div class="mds-role">Managing Director</div>
+              <div class="mds-company">Siechem Technologies Pvt. Ltd.</div>
+            </div>
+          </div>
 
-        <div class="mds-quote">
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Dear Partners,
-At Siechem, we are committed to sustainable growth, continuous innovation, and responsible business practices as the foundation for building a better future as India’s No. 1 specialty wire and cable manufacturer for around 28 segments, exporting to over 60 countries with 23 million part numbers with digitally controlled automated manufacturing plants.</p>
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Our focus remains on being closer to our customers through a global network of warehouses, strengthening our supply chain, and continuously enhancing the sustainability of our operations. We are dedicated to reducing our environmental footprint while developing products and technologies that address the evolving needs of the industry.</p>
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem has established itself as a technology-driven leader in specialty wires and cables, serving the rapidly expanding automotive and EV sectors, while also entering emerging applications and new markets. Our approach has always been to work closely with our customers, understand their challenges, and deliver innovative solutions that enhance safety, reliability, and performance.</p>
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Innovation has been at the core of Siechem since its inception. We will continue to invest in technology, research and development, advanced manufacturing, and skilled talent to create products that contribute to India&rsquo;s growth and strengthen our position in the global market.</p>
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">We also recognize our responsibility toward the communities in which we operate. We remain committed to conducting our business with integrity and contributing meaningfully to societal well-being.</p>
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">As we look ahead, Siechem will continue to pursue purposeful growth&mdash;combining innovation, sustainability, quality, and customer partnership to build a stronger and more sustainable future for generations to come.</p>
-          <p style="font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:0;font-weight:700;">P. Damodaren<br><span style="font-weight:500;color:var(--text-muted);">Managing Director<br>Siechem Technologies Pvt. Ltd.</span></p>
-        </div>
+          <div class="mds-facts">
+            <div class="mds-fact">
+              <span class="mds-fact-lbl">Export Reach</span>
+              <span class="mds-fact-val">60+ Countries</span>
+            </div>
+            <div class="mds-fact">
+              <span class="mds-fact-lbl">Product Portfolio</span>
+              <span class="mds-fact-val">23M+ Part Nos.</span>
+            </div>
+            <div class="mds-fact">
+              <span class="mds-fact-lbl">Established</span>
+              <span class="mds-fact-val">Since 2002</span>
+            </div>
+          </div>
+        </aside>
+
+        <article class="mds-letter fade-up">
+          <div class="mds-highlight">
+            &ldquo;Combining innovation, sustainability, quality, and customer partnership to build a stronger, more sustainable future.&rdquo;
+          </div>
+
+          <div class="mds-salutation">Dear Partners,</div>
+
+          <div class="mds-body">
+            <p>At Siechem, we are committed to sustainable growth, continuous innovation, and responsible business practices as the foundation for building a better future. As India&rsquo;s No. 1 specialty wire and cable manufacturer, we serve around 28 segments and export to over 60 countries, offering 23 million part numbers produced in our digitally controlled, automated manufacturing plants.</p>
+            <p>Our focus remains on staying closer to our customers through a global network of warehouses, strengthening our supply chain, and continuously enhancing the sustainability of our operations. We are dedicated to reducing our environmental footprint while developing products and technologies that address the evolving needs of the industry.</p>
+            <p>Siechem has established itself as a technology-driven leader in specialty wires and cables, serving the rapidly expanding automotive and EV sectors while also entering emerging applications and new markets. Our approach has always been to work closely with our customers, understand their challenges, and deliver innovative solutions that enhance safety, reliability, and performance.</p>
+            <p>Innovation has been at the core of Siechem since its inception. We will continue to invest in technology, research and development, advanced manufacturing, and skilled talent to create products that contribute to India&rsquo;s growth and strengthen our position in the global market.</p>
+            <p>We also recognize our responsibility toward the communities in which we operate. We remain committed to conducting our business with integrity and contributing meaningfully to societal well-being.</p>
+            <p>As we look ahead, Siechem will continue to pursue purposeful growth&mdash;combining innovation, sustainability, quality, and customer partnership to build a stronger, more sustainable future for generations to come.</p>
+          </div>
+
+          <div class="mds-signature">
+            <div class="mds-sig-name">P. Damodaren</div>
+            <div class="mds-sig-title">Managing Director<br>Siechem Technologies Pvt. Ltd.</div>
+          </div>
+        </article>
       </div>
     </div>
   </section>

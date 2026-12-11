@@ -1,4 +1,4 @@
-﻿<!--
+<!--
   FILE: /company/about.html
 
   PURPOSE:
@@ -28,14 +28,17 @@
 -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Siechem</title>
-  <meta name="description" content="Siechem Technologies — India's specialty wires & cables manufacturer since 2002. 100,000 sq.ft factory in Pondicherry. AS9100, TÜV, RDSO certified.">
+  <meta name="description"
+    content="Siechem Technologies — India's specialty wires & cables manufacturer since 2002. 100,000 sq.ft factory in Pondicherry. AS9100, TÜV, RDSO certified.">
   <meta name="keywords" content="siechem, specialty cables, wires, Chennai, India">
   <meta property="og:title" content="About Siechem – India's Specialty Cable Manufacturer">
-  <meta property="og:description" content="Siechem Technologies — India's specialty wires & cables manufacturer since 2002. 100,000 sq.ft factory in Pondicherry. AS9100, TÜV, RDSO certified.">
+  <meta property="og:description"
+    content="Siechem Technologies — India's specialty wires & cables manufacturer since 2002. 100,000 sq.ft factory in Pondicherry. AS9100, TÜV, RDSO certified.">
   <meta property="og:image" content="https://siechem.vercel.app/screenshots/og-home.jpg">
   <meta property="og:url" content="https://siechem.vercel.app/company/about.html">
   <meta property="og:type" content="website">
@@ -43,28 +46,11 @@
   <link rel="canonical" href="https://siechem.vercel.app/company/about.html">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    /* ── "Our Story" zigzag timeline ──────────────────────────────────
+    /* -- "Our Story" zigzag timeline ----------------------------------
        A horizontally-scrolling, alternating-card timeline (matching the
        layout used on Eland Cables' anniversary page), reskinned to
        Siechem's red theme. Each milestone sits on a shared centre line,
        with its card alternating above/below via .story-up / .story-down. */
-    .story-badge-row {
-      display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-    .story-badge { display: flex; align-items: center; gap: 18px; }
-    .story-badge-box {
-      background: var(--accent); color: #fff;
-      font-family: var(--mono); font-weight: 800; font-size: 13px;
-      letter-spacing: 0.04em; line-height: 1.35;
-      padding: 18px 20px; text-align: center;
-    }
-    .story-badge-years { display: flex; flex-direction: column; line-height: 1; }
-    .story-badge-num-row { display: flex; align-items: baseline; gap: 2px; }
-    .story-badge-num { font-size: 56px; font-weight: 800; color: var(--accent); letter-spacing: -2px; }
-    .story-badge-word { font-size: 26px; font-weight: 600; color: var(--text); font-style: italic; }
-    .story-badge-est { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 4px; }
-    .story-badge-tag { font-size: 16px; font-style: italic; color: var(--text-muted); }
 
     .story-timeline-wrap { position: relative; padding: 0 56px; }
     .story-arrow {
@@ -133,9 +119,9 @@
       border-radius: 14px; padding: 20px 24px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.09);
     }
-    .story-card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
-    .story-year { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
-    .story-card p { font-size: 13px; line-height: 1.55; color: var(--text-muted); margin: 0; }
+    .story-card h4 { font-size: var(--fs-base); font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .story-year { font-size: var(--fs-h3); font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .story-card p { font-size: var(--fs-sm); line-height: 1.55; color: var(--text-muted); margin: 0; }
     .story-up .story-stem { bottom: calc(50% + 58px); height: 20px; }
     .story-up .story-card { bottom: calc(50% + 58px + 20px); }
     .story-down .story-stem { top: calc(50% + 58px); height: 20px; }
@@ -163,14 +149,14 @@
     }
     .stat-bigcard:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
     .stat-bigcard .num {
-      font-size: 44px; font-weight: 800;
+      font-size: var(--fs-display); font-weight: 800;
       letter-spacing: -1.5px;
       color: var(--text);
       line-height: 1;
       margin-bottom: 6px;
     }
     .stat-bigcard .num .accent { color: var(--accent-2); }
-    .stat-bigcard .lbl { font-size:13.5px; color:var(--text-muted); font-weight: 500; }
+    .stat-bigcard .lbl { font-size:var(--fs-sm); color:var(--text-muted); font-weight: 500; }
 
     .cap-card {
       padding: 28px;
@@ -183,7 +169,7 @@
     }
     .cap-card:hover { transform: translateY(-2px); border-color: var(--accent-border);}
     .cap-card .num {
-      font-family: var(--mono); font-size: 11px;
+      font-family: var(--mono); font-size: var(--fs-xs);
       color: var(--text-dim); margin-bottom: 14px;
       letter-spacing: 0.08em;
     }
@@ -196,8 +182,8 @@
       color: var(--accent-2);
       margin-bottom: 16px;
     }
-    .cap-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .cap-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+    .cap-card h3 { font-size: var(--fs-lede); font-weight: 700; margin-bottom: 8px; }
+    .cap-card p { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6; }
 
     .leader {
       display: flex; gap: 18px;
@@ -211,7 +197,7 @@
       border-radius: 50%;
       background: #E00000;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 22px; color: #fff;
+      font-weight: 800; font-size: var(--fs-h3); color: #fff;
       flex-shrink: 0;
       overflow: hidden;
       border: 2px solid var(--border);
@@ -222,9 +208,9 @@
       object-position: top center;
       display: block;
     }
-    .leader h4 { font-size: 16px; font-weight: 700; }
-    .leader .role { font-size: 12.5px; color: var(--accent-2); font-family: var(--mono); margin-top: 2px; }
-    .leader p { font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+    .leader h4 { font-size: var(--fs-base); font-weight: 700; }
+    .leader .role { font-size: var(--fs-xs); color: var(--accent-2); font-family: var(--mono); margin-top: 2px; }
+    .leader p { font-size: var(--fs-sm); color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
 
     .quote-block {
       padding: 40px;
@@ -236,13 +222,13 @@
     .quote-block .quote-mark {
       position: absolute;
       top: 24px; left: 28px;
-      font-size: 80px;
+      font-size: var(--fs-display);
       font-family: serif;
       color: rgba(224,0,0,0.25);
       line-height: 1;
     }
     .quote-block blockquote {
-      font-size: 22px;
+      font-size: var(--fs-h3);
       font-weight: 500;
       line-height: 1.5;
       letter-spacing: -0.3px;
@@ -254,7 +240,7 @@
       display: block;
       margin-top: 20px;
       padding-left: 50px;
-      font-size: 15px;
+      font-size: var(--fs-base);
       font-style: normal;
       font-family: var(--mono);
       color: var(--text-faint);
@@ -267,7 +253,7 @@
     /* Leader card mobile tweak */
     @media (max-width: 640px) {
       .leader { padding: 18px; gap: 14px; }
-      .leader h4 { font-size: 15px; }
+      .leader h4 { font-size: var(--fs-base); }
     }
     @media (max-width: 480px) {
       .leader { flex-direction: column; gap: 12px; }
@@ -275,21 +261,21 @@
     }
     @media (max-width: 640px) {
       .timeline-row { grid-template-columns: 72px 1fr; gap: 14px; }
-      .timeline-year { font-size: 17px; }
+      .timeline-year { font-size: var(--fs-lede); }
       .stat-bigcard { padding: 22px 18px; }
-      .stat-bigcard .num { font-size: 32px; }
+      .stat-bigcard .num { font-size: var(--fs-display); }
       .quote-block { padding: 24px 18px; }
-      .quote-block blockquote { font-size: 16px; padding-left: 28px; padding-top: 14px; }
+      .quote-block blockquote { font-size: var(--fs-base); padding-left: 28px; padding-top: 14px; }
       .quote-block cite { padding-left: 28px; }
       .cap-card { padding: 20px 16px; }
     }
     @media (max-width: 480px) {
       .timeline-row { grid-template-columns: 52px 1fr; gap: 10px; padding: 16px 0; }
-      .timeline-year { font-size: 14px; }
-      .quote-block .quote-mark { font-size: 56px; top: 16px; left: 16px; }
+      .timeline-year { font-size: var(--fs-sm); }
+      .quote-block .quote-mark { font-size: var(--fs-display); top: 16px; left: 16px; }
     }
 
-    /* ─── Locations ───
+    /* --- Locations ---
        The three cards previously carried unequal content and only the middle
        one had an image, so the row read as lopsided with two hollow cards.
        These give every card the same anchor (pin badge + kind), a shared
@@ -333,20 +319,20 @@
     }
     .loc-kind {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
     }
     .loc-city {
-      font-size: 18px;
+      font-size: var(--fs-lede);
       font-weight: 700;
       letter-spacing: -0.3px;
       margin-bottom: 8px;
     }
     .loc-addr {
-      font-size: 13.5px;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
       line-height: 1.7;
       margin-bottom: 16px;
@@ -360,7 +346,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
     }
     .loc-meta a { color: inherit; }
@@ -371,7 +357,7 @@
       top: 12px; right: 12px;
       background: var(--accent);
       color: #fff;
-      font-size: 9.5px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
       padding: 3px 9px;
@@ -385,91 +371,113 @@
     }
   </style>
   <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
-    /* Hero lede paragraphs default to max-width:640px sitewide for
+/* Hero lede paragraphs default to max-width:640px sitewide for
        readability, but this page's hero now spans full width (no image
        column any more) -- let them fill it instead of leaving the right
        half of the page empty. */
-    .page-hero-content.single .page-lede { max-width: 100%; }
+    .page-hero-content.single .page-lede {
+      max-width: 100%;
+    }
   </style>
   <style>
     /* .page-hero's border-bottom is a global theme.css rule (used sitewide),
        so it's overridden per-page here rather than removed globally --
        this page's hero divider looked stray once the hero content and the
        page content below it no longer share the same left edge. */
-    .page-hero { border-bottom: none; }
+    .page-hero {
+      border-bottom: none;
+    }
   </style>
 </head>
+
 <body>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
+      <a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo.png" alt="Siechem Wires &amp; Cables"
+          class="logo-img" width="180" height="58" /></a>
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg
+              class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
         <div class="nav-company-dropdown">
-          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg
+              class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></a>
           <div class="nav-company-menu nav-company-menu-wide">
             <div class="nav-company-grid-3">
               <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
               <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
               <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
-              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation
+                Procedure</a>
               <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
-              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
-              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for
+                Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar
+                PV Plants</a>
               <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
               <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
-              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
-              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
-              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP,
+                PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance
+                Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity
+                Calculation</a>
               <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
-              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses
+                Calculation</a>
               <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
               <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
-              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance
+                Calculation</a>
               <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
               <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
               <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
               <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
-              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature
+                Rating Calculation</a>
               <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
               <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
-              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
-              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam
+                Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp;
+                Cable Life</a>
             </div>
           </div>
         </div>
         <div class="nav-company-dropdown">
-          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg
+              class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></a>
           <div class="nav-company-menu">
             <div class="nav-company-grid">
               <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
@@ -493,7 +501,9 @@
       </div>
       <div class="nav-actions">
         <a href="/company/contact.html" class="nav-cta">Request Quote
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
         </a>
         <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Menu">
           <span></span>
@@ -508,38 +518,87 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle"
+          onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';"
+          aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8"
+            viewBox="0 0 14 8" fill="none">
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
       <div>
-        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="mobile-company-toggle"
+          onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';"
+          aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8"
+            viewBox="0 0 14 8" fill="none">
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></button>
         <div class="mobile-techsup-links" id="mob-ts-links">
-          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a><a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a><a href="/tech-support/ts-cable-handling.html">Cable Handling System</a><a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a><a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a><a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a><a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a><a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a><a href="/tech-support/ts-color-code.html">Color Code Chart</a><a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a><a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a><a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a><a href="/tech-support/ts-derating-factors.html">Derating Factors</a><a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a><a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a><a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a><a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a><a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a><a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a><a href="/tech-support/ts-publication.html">Publication</a><a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a><a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a><a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a><a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a><a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a><a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a><a
+            href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a><a
+            href="/tech-support/ts-cable-handling.html">Cable Handling System</a><a
+            href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a><a
+            href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a><a
+            href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a><a
+            href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a><a
+            href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a><a
+            href="/tech-support/ts-color-code.html">Color Code Chart</a><a
+            href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a><a
+            href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a><a
+            href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a><a
+            href="/tech-support/ts-derating-factors.html">Derating Factors</a><a
+            href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a><a
+            href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a><a
+            href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a><a
+            href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a><a
+            href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a><a
+            href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a><a
+            href="/tech-support/ts-publication.html">Publication</a><a
+            href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a><a
+            href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a><a
+            href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a><a
+            href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a><a
+            href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a><a
+            href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
         </div>
       </div>
       <div>
-        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="mobile-company-toggle"
+          onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';"
+          aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8"
+            viewBox="0 0 14 8" fill="none">
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg></button>
         <div class="mobile-resources-links" id="mob-res-links">
-          <a href="/resources/res-5s.html">5S</a><a href="/resources/res-awards.html">Awards / Recognition</a><a href="/resources/res-capabilities.html">Capabilities</a><a href="/resources/res-covid19.html">COVID-19</a><a href="/resources/res-cricket-teams.html">Cricket Teams</a><a href="/resources/res-customer-care.html">Customer Care</a><a href="/resources/res-customer-comments.html">Customer Comments</a><a href="/resources/res-green-technology.html">Green Technology</a><a href="/resources/res-metal-trend.html">Metal Trend</a><a href="/resources/res-part-number-index.html">Part Number Index</a><a href="/resources/res-reach.html">REACH</a><a href="/resources/res-rohs.html">RoHS</a><a href="/resources/res-siechem-erp.html">Siechem ERP</a><a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+          <a href="/resources/res-5s.html">5S</a><a href="/resources/res-awards.html">Awards / Recognition</a><a
+            href="/resources/res-capabilities.html">Capabilities</a><a href="/resources/res-covid19.html">COVID-19</a><a
+            href="/resources/res-cricket-teams.html">Cricket Teams</a><a
+            href="/resources/res-customer-care.html">Customer Care</a><a
+            href="/resources/res-customer-comments.html">Customer Comments</a><a
+            href="/resources/res-green-technology.html">Green Technology</a><a
+            href="/resources/res-metal-trend.html">Metal Trend</a><a href="/resources/res-part-number-index.html">Part
+            Number Index</a><a href="/resources/res-reach.html">REACH</a><a href="/resources/res-rohs.html">RoHS</a><a
+            href="/resources/res-siechem-erp.html">Siechem ERP</a><a href="/resources/res-un-global-compact.html">UN
+            Global Compact</a>
         </div>
       </div>
       <a href="/company/contact.html">Contact Us</a>
@@ -548,17 +607,28 @@
 
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><span>Company</span></div>
+      <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span
+          class="breadcrumb-sep"></span><span>Company</span></div>
       <div class="page-hero-content single">
         <div class="fade-up">
           <div class="eyebrow">About Siechem</div>
-          <h1 class="page-title">India's market leader<br/>in <em>specialty</em><br/>wires &amp; cables.</h1>
-          <p class="page-lede">Siechem – a market leader in India for speciality wires and cables, established in 2002, having its head office at Chennai and factory at Pondicherry, India, equipped with state of the art automated manufacturing plant spread over 100,000 sq feet built-up area in an environment friendly surrounding. The Company employs are professionally qualified PhD’s, Engineers, Accountants, MBA’s & Technicians. We have in-house R&D, Design, Manufacturing, Electron Beaming, Compounding facilities and hence cost effective and reliable in terms of its performance. The Company is financially strong, zero debt and growing rapidly year on year with its innovative products.</p>
-          <p class="page-lede">Siechem’s In-house cable design studio can design and develop any type of cable with its expertise supported by R&D team to make insulating, sheathing and jacketing compounds that any competitor can offer. The company’s current production capacity is about 10,000 kms of wires and cables a day of assorted sizes of wires & cables. Siechem has more than 23 million part numbers for 34 different segments/markets.</p>
-          <p class="page-lede">Siechem is constructing 300,000 sq feet factory campus in Bhiwadi about 65 kms away from Delhi Airport. The proposed wire and cable manufacturing capacity will be 5 million meters a day which works out to approximately 15,00,000 conductor KMs/annum. This new facility also will be operational from December 2026.</p>
+          <h1 class="page-title">India's market leader in <em>specialty</em> wires &amp; cables.</h1>
+          <p class="page-lede">Established in 2002, Siechem is a market leader in India for specialty wires and cables.
+            Headquartered in Chennai with an eco-friendly, 100,000 sq. ft. automated plant in Pondicherry, we are a
+            financially strong, zero-debt company growing steadily through innovation. Our skilled team of PhDs,
+            engineers, MBAs, accountants, and technicians manages in-house R&amp;D, design, compounding, electron-beam
+            (E-beam) processing, and manufacturing-ensuring reliable, cost-effective performance.</p>
+          <p class="page-lede">Our in-house cable design studio and R&amp;D team can develop any cable type, along with
+            custom insulating, sheathing, and jacketing compounds to match any global competitor. We currently produce
+            about 10,000 km of wires and cables per day and offer over 23 million part numbers across 34 industries.</p>
+          <p class="page-lede">To support future growth, Siechem is building a 300,000 sq. ft. factory campus in
+            Bhiwadi, about 65 km from Delhi Airport. Opening in December 2026, this new plant will have a capacity of 5
+            million meters per day (approximately 1.5 million conductor km per year).</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;">
-            <img src="/assets/company/siechem1.jpg" alt="Siechem manufacturing facility" loading="lazy" style="width:100%;height:200px;object-fit:cover;border-radius:0;border:1px solid var(--border);" />
-            <img src="/assets/company/siechem2.jpg" alt="Siechem manufacturing facility, aerial view" loading="lazy" style="width:100%;height:200px;object-fit:cover;border-radius:0;border:1px solid var(--border);" />
+            <img src="/assets/company/siechem1.jpg" alt="Siechem manufacturing facility" loading="lazy"
+              style="width:100%;height:200px;object-fit:cover;border-radius:0;border:1px solid var(--border);" />
+            <img src="/assets/company/siechem2.jpg" alt="Siechem manufacturing facility, aerial view" loading="lazy"
+              style="width:100%;height:200px;object-fit:cover;border-radius:0;border:1px solid var(--border);" />
           </div>
         </div>
       </div>
@@ -569,10 +639,22 @@
   <section class="section">
     <div class="container">
       <div class="grid grid-4">
-        <div class="stat-bigcard reveal reveal-d1"><div class="num"><span class="accent" data-count="23" data-suffix="">0</span>M+</div><div class="lbl">Part Number Configurations</div></div>
-        <div class="stat-bigcard reveal reveal-d2"><div class="num"><span class="accent" data-count="100" data-suffix="K">0</span></div><div class="lbl">sq.ft Manufacturing Floor, Pondicherry</div></div>
-        <div class="stat-bigcard reveal reveal-d3"><div class="num"><span class="accent" data-count="10" data-suffix="K">0</span></div><div class="lbl">km of Wire &amp; Cable Produced Daily</div></div>
-        <div class="stat-bigcard reveal reveal-d4"><div class="num"><span class="accent" data-count="34" data-suffix="">0</span></div><div class="lbl">Market Segments Served Globally</div></div>
+        <div class="stat-bigcard reveal reveal-d1">
+          <div class="num"><span class="accent" data-count="23" data-suffix="M+">0</span></div>
+          <div class="lbl">Part Number Configurations</div>
+        </div>
+        <div class="stat-bigcard reveal reveal-d2">
+          <div class="num"><span class="accent" data-count="100" data-suffix="K">0</span></div>
+          <div class="lbl">sq.ft Manufacturing Floor, Pondicherry</div>
+        </div>
+        <div class="stat-bigcard reveal reveal-d3">
+          <div class="num"><span class="accent" data-count="10" data-suffix="K">0</span></div>
+          <div class="lbl">km of Wire &amp; Cable Produced Daily</div>
+        </div>
+        <div class="stat-bigcard reveal reveal-d4">
+          <div class="num"><span class="accent" data-count="34" data-suffix="">0</span></div>
+          <div class="lbl">Market Segments Served Globally</div>
+        </div>
       </div>
     </div>
   </section>
@@ -585,12 +667,56 @@
         <h2 class="section-title">Key Persons</h2>
       </div>
       <div class="grid grid-3">
-        <div class="leader reveal reveal-d1"><div class="avatar"><img loading="lazy" src="/assets/company/damodaren.jpg" alt="P. Damodaren"/></div><div><h4>P. Damodaren</h4><div class="role">Managing Director</div><p>Leads overall strategy, R&amp;D direction and global business development for Siechem Technologies.</p></div></div>
-        <div class="leader reveal reveal-d2"><div class="avatar"><img loading="lazy" src="/assets/company/padma.jpg" alt="D. Padma"/></div><div><h4>D. Padma</h4><div class="role">Director</div><p>Oversees corporate governance, finance and organisational development across all business verticals.</p></div></div>
-        <div class="leader reveal reveal-d3"><div class="avatar"><img loading="lazy" src="/assets/company/arunkumar.jpg" alt="G.M. Arunkumar"/></div><div><h4>G.M. Arunkumar</h4><div class="role">Executive Director</div><p>Drives operations, manufacturing excellence and customer delivery across Siechem's production units.</p></div></div>
-        <div class="leader reveal reveal-d4"><div class="avatar"><img loading="lazy" src="/assets/company/rohit.jpg" alt="D. Rohit"/></div><div><h4>D. Rohit</h4><div class="role">Vice President (Projects)</div><p>Leads end-to-end project execution — client scoping, production scheduling and on-time, on-spec delivery across custom cable programs.</p></div></div>
-        <div class="leader reveal reveal-d5"><div class="avatar"><img src="/assets/company/pooja.jpg" alt="D. Pooja" loading="lazy"/></div><div><h4>D. Pooja</h4><div class="role">Vice President (Business Development)</div><p>Drives new account acquisition and key-client relationships, aligning customer requirements with Siechem's manufacturing and engineering capabilities.</p></div></div>
-        <div class="leader reveal reveal-d4"><div class="avatar"><img loading="lazy" src="/assets/company/patanjali.jpg" alt="P. Patanjali"/></div><div><h4>P. Patanjali</h4><div class="role">Adviser — Engineering</div><p>Senior engineering counsel for product development, materials selection and technical certifications.</p></div></div>
+        <div class="leader reveal reveal-d1">
+          <div class="avatar"><img loading="lazy" src="/assets/company/damodaren.jpg" alt="P. Damodaren" /></div>
+          <div>
+            <h4>P. Damodaren</h4>
+            <div class="role">Managing Director</div>
+            <p>Leads overall strategy, R&amp;D direction and global business development for Siechem Technologies.</p>
+          </div>
+        </div>
+        <div class="leader reveal reveal-d2">
+          <div class="avatar"><img loading="lazy" src="/assets/company/padma.jpg" alt="D. Padma" /></div>
+          <div>
+            <h4>D. Padma</h4>
+            <div class="role">Director</div>
+            <p>Oversees corporate governance, finance and organisational development across all business verticals.</p>
+          </div>
+        </div>
+        <div class="leader reveal reveal-d3">
+          <div class="avatar"><img loading="lazy" src="/assets/company/arunkumar.jpg" alt="G.M. Arunkumar" /></div>
+          <div>
+            <h4>G.M. Arunkumar</h4>
+            <div class="role">Executive Director</div>
+            <p>Drives operations, manufacturing excellence and customer delivery across Siechem's production units.</p>
+          </div>
+        </div>
+        <div class="leader reveal reveal-d4">
+          <div class="avatar"><img loading="lazy" src="/assets/company/rohit.jpg" alt="D. Rohit" /></div>
+          <div>
+            <h4>D. Rohit</h4>
+            <div class="role">Vice President (Projects)</div>
+            <p>Leads end-to-end project execution — client scoping, production scheduling and on-time, on-spec delivery
+              across custom cable programs.</p>
+          </div>
+        </div>
+        <div class="leader reveal reveal-d5">
+          <div class="avatar"><img src="/assets/company/pooja.jpg" alt="D. Pooja" loading="lazy" /></div>
+          <div>
+            <h4>D. Pooja</h4>
+            <div class="role">Vice President (Business Development)</div>
+            <p>Drives new account acquisition and key-client relationships, aligning customer requirements with
+              Siechem's manufacturing and engineering capabilities.</p>
+          </div>
+        </div>
+        <div class="leader reveal reveal-d4">
+          <div class="avatar"><img loading="lazy" src="/assets/company/patanjali.jpg" alt="P. Patanjali" /></div>
+          <div>
+            <h4>P. Patanjali</h4>
+            <div class="role">Adviser — Engineering</div>
+            <p>Senior engineering counsel for product development, materials selection and technical certifications.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -599,73 +725,162 @@
   <!-- Our Story timeline -->
   <section class="section section-soft">
     <div class="container">
-      <div class="story-badge-row reveal">
-        <div class="story-badge">
-          <div class="story-badge-box">SIECHEM<br>WIRES &amp; CABLES</div>
-          <div class="story-badge-years">
-            <div class="story-badge-num-row"><span class="story-badge-num">25</span><span class="story-badge-word">Years</span></div>
-            <div class="story-badge-est">Est. 2002</div>
-          </div>
-        </div>
-        <div class="story-badge-tag">Engineered for Excellence</div>
-      </div>
       <div class="section-head reveal">
-        <p class="section-eyebrow">Journey</p>
+        <p class="section-eyebrow">Journey · Est. 2002</p>
         <h2 class="section-title">Our Story</h2>
       </div>
 
       <div class="story-timeline-wrap reveal">
-        <button type="button" class="story-arrow story-arrow-prev" id="storyPrev" aria-label="Earlier milestones"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="story-arrow story-arrow-prev" id="storyPrev" aria-label="Earlier milestones"><svg
+            viewBox="0 0 24 24" fill="none">
+            <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></button>
         <div class="story-track" id="storyTrack">
           <!-- Photos to come later -- each .story-node is a placeholder circle;
                swap its <svg> for an <img src="..." alt="..."> when images are ready. -->
           <div class="story-item story-up">
-            <div class="story-card"><div class="story-year">2002</div><h4>Founded in Chennai</h4><p>Siechem Technologies Pvt. Ltd. established with a focus on specialty wires and cables for defence, aerospace and industrial applications — a segment largely dominated by imports at the time.</p></div>
+            <div class="story-card">
+              <div class="story-year">2002</div>
+              <h4>Founded in Chennai</h4>
+              <p>Siechem Technologies Pvt. Ltd. established with a focus on specialty wires and cables for defence,
+                aerospace and industrial applications — a segment largely dominated by imports at the time.</p>
+            </div>
             <div class="story-stem"></div>
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
           </div>
           <div class="story-item story-down">
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
             <div class="story-stem"></div>
-            <div class="story-card"><div class="story-year">2005</div><h4>Pondicherry Manufacturing Facility</h4><p>State-of-the-art automated production facility commissioned at 104/8 &amp; 105/7, Sedarapet Main Road, Pondicherry — spanning the complete production chain from wire drawing to jacketing.</p></div>
+            <div class="story-card">
+              <div class="story-year">2005</div>
+              <h4>Pondicherry Manufacturing Facility</h4>
+              <p>State-of-the-art automated production facility commissioned at 104/8 &amp; 105/7, Sedarapet Main Road,
+                Pondicherry — spanning the complete production chain from wire drawing to jacketing.</p>
+            </div>
           </div>
           <div class="story-item story-up">
-            <div class="story-card"><div class="story-year">2008</div><h4>Defence &amp; MIL-Spec Approvals</h4><p>Cables certified for Indian armed forces applications. Siechem begins supplying to defence, aerospace and railway sectors under DGAQA and RDSO approvals.</p></div>
+            <div class="story-card">
+              <div class="story-year">2008</div>
+              <h4>Defence &amp; MIL-Spec Approvals</h4>
+              <p>Cables certified for Indian armed forces applications. Siechem begins supplying to defence, aerospace
+                and railway sectors under DGAQA and RDSO approvals.</p>
+            </div>
             <div class="story-stem"></div>
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
           </div>
           <div class="story-item story-down">
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
             <div class="story-stem"></div>
-            <div class="story-card"><div class="story-year">2011</div><h4>Electron-Beam Crosslinking Facility</h4><p>In-house E-beam irradiation plant commissioned — enabling proprietary high-temperature product lines including PW 125 and Sietherm 155. One of very few such facilities in India.</p></div>
+            <div class="story-card">
+              <div class="story-year">2011</div>
+              <h4>Electron-Beam Crosslinking Facility</h4>
+              <p>In-house E-beam irradiation plant commissioned — enabling proprietary high-temperature product lines
+                including PW 125 and Sietherm 155. One of very few such facilities in India.</p>
+            </div>
           </div>
           <div class="story-item story-up">
-            <div class="story-card"><div class="story-year">2014</div><h4>In-House Compound Manufacturing</h4><p>Proprietary compound formulation facility operational — providing full control over PVC, XLPE, LSZH and specialty polymer compounds across the product range.</p></div>
+            <div class="story-card">
+              <div class="story-year">2014</div>
+              <h4>In-House Compound Manufacturing</h4>
+              <p>Proprietary compound formulation facility operational — providing full control over PVC, XLPE, LSZH and
+                specialty polymer compounds across the product range.</p>
+            </div>
             <div class="story-stem"></div>
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
           </div>
           <div class="story-item story-down">
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
             <div class="story-stem"></div>
-            <div class="story-card"><div class="story-year">2017</div><h4>Facility Expansion to 100,000 sq.ft</h4><p>Pondicherry plant doubles to 100,000 sq.ft of automated production floor. Addition of fluoropolymer (PTFE/FEP/PFA/ETFE) extrusion lines and electro-tinning capacity.</p></div>
+            <div class="story-card">
+              <div class="story-year">2017</div>
+              <h4>Facility Expansion to 100,000 sq.ft</h4>
+              <p>Pondicherry plant doubles to 100,000 sq.ft of automated production floor. Addition of fluoropolymer
+                (PTFE/FEP/PFA/ETFE) extrusion lines and electro-tinning capacity.</p>
+            </div>
           </div>
           <div class="story-item story-up">
-            <div class="story-card"><div class="story-year">2020</div><h4>R&amp;D Recognition by Govt. of India</h4><p>Siechem's in-house R&amp;D department recognised by the Ministry of Science &amp; Technology, Govt. of India. Team expands with PhDs, engineers and technocrats focused on next-generation compounds.</p></div>
+            <div class="story-card">
+              <div class="story-year">2020</div>
+              <h4>R&amp;D Recognition by Govt. of India</h4>
+              <p>Siechem's in-house R&amp;D department recognised by the Ministry of Science &amp; Technology, Govt. of
+                India. Team expands with PhDs, engineers and technocrats focused on next-generation compounds.</p>
+            </div>
             <div class="story-stem"></div>
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
           </div>
           <div class="story-item story-down">
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
             <div class="story-stem"></div>
-            <div class="story-card"><div class="story-year">2024</div><h4>23 Million Part Numbers Across 34 Segments</h4><p>Product catalogue surpasses 23 million part-number configurations across 34 market segments. Production reaches ~10,000 km of wires and cables per day. Zero-debt financial position maintained.</p></div>
+            <div class="story-card">
+              <div class="story-year">2024</div>
+              <h4>23 Million Part Numbers Across 34 Segments</h4>
+              <p>Product catalogue surpasses 23 million part-number configurations across 34 market segments. Production
+                reaches ~10,000 km of wires and cables per day. Zero-debt financial position maintained.</p>
+            </div>
           </div>
           <div class="story-item story-up">
-            <div class="story-card"><div class="story-year">2026</div><h4>New 300,000 sq.ft Facility — Bhiwadi</h4><p>Under construction — 300,000 sq.ft facility in Bhiwadi, Rajasthan (65 km from Delhi Airport), with projected capacity of 5 million metres per day (~1.5 million conductor km/year). Operations scheduled to commence December 2026.</p></div>
+            <div class="story-card">
+              <div class="story-year">2026</div>
+              <h4>New 300,000 sq.ft Facility — Bhiwadi</h4>
+              <p>Under construction — 300,000 sq.ft facility in Bhiwadi, Rajasthan (65 km from Delhi Airport), with
+                projected capacity of 5 million metres per day (~1.5 million conductor km/year). Operations scheduled to
+                commence December 2026.</p>
+            </div>
             <div class="story-stem"></div>
-            <div class="story-node"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <div class="story-node"><svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" stroke="currentColor"
+                  stroke-width="1.6" />
+                <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 17l5-5 3 3 3-4 3 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg></div>
           </div>
         </div>
-        <button type="button" class="story-arrow story-arrow-next" id="storyNext" aria-label="Later milestones"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="story-arrow story-arrow-next" id="storyNext" aria-label="Later milestones"><svg
+            viewBox="0 0 24 24" fill="none">
+            <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></button>
       </div>
     </div>
   </section>
@@ -724,7 +939,11 @@
       <div class="loc-grid">
         <article class="loc-card reveal reveal-d1">
           <div class="loc-card-top">
-            <span class="loc-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z"/><circle cx="8" cy="6" r="1.8"/></svg></span>
+            <span class="loc-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                stroke="currentColor" stroke-width="1.6">
+                <path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z" />
+                <circle cx="8" cy="6" r="1.8" />
+              </svg></span>
             <span class="loc-kind">Head Office</span>
           </div>
           <h3 class="loc-city">Chennai, Tamil Nadu</h3>
@@ -738,7 +957,11 @@
 
         <article class="loc-card reveal reveal-d2">
           <div class="loc-card-top">
-            <span class="loc-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z"/><circle cx="8" cy="6" r="1.8"/></svg></span>
+            <span class="loc-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                stroke="currentColor" stroke-width="1.6">
+                <path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z" />
+                <circle cx="8" cy="6" r="1.8" />
+              </svg></span>
             <span class="loc-kind">Manufacturing Plant</span>
           </div>
           <h3 class="loc-city">Pondicherry</h3>
@@ -753,7 +976,11 @@
         <article class="loc-card reveal reveal-d3">
           <div class="loc-flag">UNDER CONSTRUCTION</div>
           <div class="loc-card-top">
-            <span class="loc-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z"/><circle cx="8" cy="6" r="1.8"/></svg></span>
+            <span class="loc-pin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                stroke="currentColor" stroke-width="1.6">
+                <path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z" />
+                <circle cx="8" cy="6" r="1.8" />
+              </svg></span>
             <span class="loc-kind">New Facility</span>
           </div>
           <h3 class="loc-city">Bhiwadi, Rajasthan</h3>
@@ -771,19 +998,58 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a><p>India's leading specialty wires &amp; cables manufacturer since 2002.</p></div>
-        <div class="footer-col"><h4>Products</h4><ul><li><a href="/products/products.html">By Segment</a></li><li><a href="/products/products.html">By Standard</a></li><li><a href="/products/product-family.html#f=solar">Solar Cables</a></li></ul></div>
-        <div class="footer-col"><h4>Engineering</h4><ul><li><a href="/tech-support/tech-support.html">AWG Converter</a></li><li><a href="/tech-support/tech-support.html">Voltage Drop</a></li><li><a href="/tech-support/tech-support.html">All Tools</a></li></ul></div>
-        <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about.html">About</a></li><li><a href="/company/certifications.html">Certifications</a></li><li><a href="/company/customers.html">Customers</a></li><li><a href="/company/contact.html">Contact</a></li></ul></div>
-        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
+        <div class="footer-brand"><a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo-light.png"
+              alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
+          <p>India's leading specialty wires &amp; cables manufacturer since 2002.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="/products/products.html">By Segment</a></li>
+            <li><a href="/products/products.html">By Standard</a></li>
+            <li><a href="/products/product-family.html#f=solar">Solar Cables</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Engineering</h4>
+          <ul>
+            <li><a href="/tech-support/tech-support.html">AWG Converter</a></li>
+            <li><a href="/tech-support/tech-support.html">Voltage Drop</a></li>
+            <li><a href="/tech-support/tech-support.html">All Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/company/about.html">About</a></li>
+            <li><a href="/company/certifications.html">Certifications</a></li>
+            <li><a href="/company/customers.html">Customers</a></li>
+            <li><a href="/company/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li>
+            <li><a href="tel:+914425220859">+91 44 2522 0859</a></li>
+            <li>Chennai · Pondicherry</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000 sq.ft</span></div>
+      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000
+          sq.ft</span></div>
     </div>
   </footer>
 
   <script src="/nav-mobile.js" defer></script>
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js" defer></script>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l5-5 5 5"/></svg></button>
-  <script>(function(){var b=document.getElementById('backToTop');if(!b)return;window.addEventListener('scroll',function(){b.classList.toggle('btt-visible',window.scrollY>400);},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})()</script>
+  <script src="/assets/lenis.min.js" defer></script>
+  <script src="/assets/smooth-scroll.js" defer></script>
+  <script src="/animations.js" defer></script>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M4 11l5-5 5 5" />
+    </svg></button>
+  <script>(function () { var b = document.getElementById('backToTop'); if (!b) return; window.addEventListener('scroll', function () { b.classList.toggle('btt-visible', window.scrollY > 400); }, { passive: true }); b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }); })()</script>
 </body>
+
 </html>
