@@ -32148,6 +32148,81 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/b5570d8eba-3d.png?v=1794892076393"
     },
     {
+      "id": "new-mxjxxhf1",
+      "family": "automotive",
+      "name": "B2M",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30002XX",
+          "0.22",
+          "7",
+          "0.21",
+          "0.7",
+          "0.22",
+          "1.10 / 1.20",
+          "3",
+          "84.8",
+          "8",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +100°C / 3000hrs",
+          "Voltage : 60V",
+          "B2 : Temperature B",
+          "M : Copper",
+          "Standard : PSA B25 1110"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded hard copper alloy CuSn 0.3",
+          "Insulation : Plasticized PVC (Thin wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjxxhf1.png?v=1797051594265",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjxxhf1-3d.png?v=1797051597204"
+    },
+    {
       "id": "8381c332e1",
       "family": "automotive",
       "name": "SXL RoHS",
@@ -32650,6 +32725,79 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/be3c31d449-3d.png?v=1795170977922"
     },
     {
+      "id": "new-mxjyd8yd",
+      "family": "automotive",
+      "name": "B2H",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30202XX",
+          "0.22",
+          "7",
+          "0.21",
+          "0.7",
+          "0.22",
+          "1.15 / 1.25",
+          "3",
+          "84.8",
+          "8",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +100°C / 3000hrs",
+          "Voltage : 60V",
+          "Standard : PSA B25 1110"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Half-hard copper (Cu-ETP1)",
+          "Insulation : Plasticized PVC (Reduced wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjyd8yd.png?v=1797052021241",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjyd8yd-3d.png?v=1797052024928"
+    },
+    {
       "id": "ddee468942",
       "family": "automotive",
       "name": "EEX-f",
@@ -33106,6 +33254,79 @@
       ]
     },
     {
+      "id": "new-mxjyha51",
+      "family": "automotive",
+      "name": "R3H",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30302XX",
+          "0.22",
+          "7",
+          "0.21",
+          "0.7",
+          "0.20",
+          "1.15 / 1.25",
+          "3",
+          "84.8",
+          "9",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Standard : CDC-36-05-009"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Half-hard copper (Cu-ETP1)",
+          "Insulation : Plasticized PVC (Reduced wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjyha51.png?v=1797052282022",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjyha51-3d.png?v=1797052286596"
+    },
+    {
       "id": "ffa46aa15c",
       "family": "automotive",
       "name": "Low Voltage Auto Cables",
@@ -33364,6 +33585,156 @@
         "",
         ""
       ]
+    },
+    {
+      "id": "new-mxjysxf1",
+      "family": "automotive",
+      "name": "A3H",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30402XX",
+          "0.22",
+          "7",
+          "0.21",
+          "0.7",
+          "0.20",
+          "1.15 / 1.25",
+          "3",
+          "84.8",
+          "9",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Standard : CDC-36-05-009"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Half-hard copper (Cu-ETP1)",
+          "Insulation : Polypropylene halogen free (Thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjysxf1.png?v=1797052762120",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjysxf1-3d.png?v=1797052765070"
+    },
+    {
+      "id": "new-mxjyv9z0",
+      "family": "automotive",
+      "name": "NF3HR",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30502XX",
+          "0.22",
+          "7",
+          "0.21",
+          "0.70",
+          "0.20",
+          "1.15 / 1.25",
+          "3",
+          "84.8",
+          "9",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "NF : Polypropylene halogenated",
+          "3 : Class C",
+          "H : Half hard copper",
+          "R : Thin wall insulation",
+          "Standard : CDC-36-05-009"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
+        ],
+        "construction": [
+          "Conductor : Stranded Half-hard copper (Cu-ETP1)",
+          "Insulation : Polypropylene halogen free (Thin wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjyv9z0.png?v=1797052983354",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjyv9z0-3d.png?v=1797052987318"
     },
     {
       "id": "new-mx5o1ooi",
@@ -35584,6 +35955,151 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/ab5465da08.png?v=1784743991881",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/ab5465da08-3d.png?v=1795176889207"
+    },
+    {
+      "id": "new-mxjz1qes",
+      "family": "automotive",
+      "name": "FLALRY-A",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D20008XX",
+          "0.75",
+          "7",
+          "0.38",
+          "1.3",
+          "0.24",
+          "1.7 / 1.9",
+          "4",
+          "43.6",
+          "14",
+          "500"
+        ],
+        [
+          "D20010XX",
+          "1.00",
+          "7",
+          "0.43",
+          "1.5",
+          "0.24",
+          "1.9 / 2.1",
+          "5",
+          "32.7",
+          "16",
+          "500"
+        ],
+        [
+          "D20012XX",
+          "1.25",
+          "19",
+          "0.30",
+          "1.7",
+          "0.24",
+          "2.1 / 2.3",
+          "6",
+          "26.3",
+          "19",
+          "500"
+        ],
+        [
+          "D20013XX",
+          "1.50",
+          "19",
+          "0.32",
+          "1.8",
+          "0.24",
+          "2.2 / 2.4",
+          "7",
+          "22.4",
+          "21",
+          "500"
+        ],
+        [
+          "D20014XX",
+          "2.00",
+          "19",
+          "0.37",
+          "2.0",
+          "0.28",
+          "2.5 / 2.8",
+          "10",
+          "16.6",
+          "26",
+          "500"
+        ],
+        [
+          "D20016XX",
+          "2.50",
+          "19",
+          "0.43",
+          "2.2",
+          "0.28",
+          "2.7 / 3.0",
+          "11",
+          "13.4",
+          "29",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "Al : Aluminium",
+          "R : Reduced wall thickness",
+          "Y : PVC (Polyvinyl chloride plasticized)",
+          "A : Structure A",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & Electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium alloy conductor (Symmetrical structure A)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjz1qes.png?v=1797053241361",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjz1qes-3d.png?v=1797053245716"
     },
     {
       "id": "2a86bdeee2",
@@ -38977,6 +39493,307 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/bb5e0dfa28-3d.png?v=1794382277639"
     },
     {
+      "id": "new-mxjzdoh8",
+      "family": "automotive",
+      "name": "FLALRY-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D20317XX",
+          "3",
+          "24",
+          "0.42",
+          "2.4",
+          "0.32",
+          "3.1 / 3.4",
+          "14",
+          "10.2",
+          "34",
+          "500"
+        ],
+        [
+          "D20319XX",
+          "4",
+          "30",
+          "0.42",
+          "2.8",
+          "0.32",
+          "3.4 / 3.7",
+          "17",
+          "7.85",
+          "40",
+          "500"
+        ],
+        [
+          "D20321XX",
+          "5",
+          "36",
+          "0.42",
+          "3.1",
+          "0.32",
+          "3.9 / 4.2",
+          "22",
+          "6.57",
+          "45",
+          "500"
+        ],
+        [
+          "D20323XX",
+          "6",
+          "45",
+          "0.42",
+          "3.4",
+          "0.32",
+          "4.0 / 4.3",
+          "24",
+          "5.23",
+          "52",
+          "500"
+        ],
+        [
+          "D20325XX",
+          "8",
+          "60",
+          "0.42",
+          "4.3",
+          "0.32",
+          "4.6 / 5.0",
+          "32",
+          "3.97",
+          "63",
+          "500"
+        ],
+        [
+          "D20327XX",
+          "10",
+          "50",
+          "0.52",
+          "4.5",
+          "0.48",
+          "5.3 / 6.0",
+          "42",
+          "3.03",
+          "75",
+          "500"
+        ],
+        [
+          "D203A11XX",
+          "12",
+          "60",
+          "0.52",
+          "5.4",
+          "0.48",
+          "5.8 / 6.5",
+          "50",
+          "2.53",
+          "85",
+          "500"
+        ],
+        [
+          "D20328XX",
+          "16",
+          "78",
+          "0.52",
+          "6.3",
+          "0.52",
+          "6.4 / 7.2",
+          "62",
+          "1.93",
+          "101",
+          "500"
+        ],
+        [
+          "D20356XX",
+          "20",
+          "96",
+          "0.52",
+          "6.9",
+          "0.52",
+          "7.0 / 7.8",
+          "80",
+          "1.59",
+          "114",
+          "500"
+        ],
+        [
+          "D20330XX",
+          "25",
+          "128",
+          "0.52",
+          "7.8",
+          "0.52",
+          "7.9 / 8.7",
+          "95",
+          "1.24",
+          "133",
+          "500"
+        ],
+        [
+          "D20357XX",
+          "30",
+          "147",
+          "0.52",
+          "8.3",
+          "0.64",
+          "8.7 / 9.6",
+          "115",
+          "1.08",
+          "145",
+          "500"
+        ],
+        [
+          "D20332XX",
+          "35",
+          "168",
+          "0.52",
+          "9.0",
+          "0.64",
+          "9.4 / 10.4",
+          "145",
+          "0.878",
+          "164",
+          "500"
+        ],
+        [
+          "D20358XX",
+          "40",
+          "192",
+          "0.52",
+          "9.6",
+          "0.71",
+          "10.0 / 11.1",
+          "150",
+          "0.788",
+          "175",
+          "500"
+        ],
+        [
+          "D20334XX",
+          "50",
+          "247",
+          "0.52",
+          "10.5",
+          "0.71",
+          "11.0 / 12.2",
+          "185",
+          "0.613",
+          "202",
+          "500"
+        ],
+        [
+          "D20335XX",
+          "60",
+          "285",
+          "0.52",
+          "11.6",
+          "0.80",
+          "12.0 / 13.3",
+          "220",
+          "0.525",
+          "223",
+          "500"
+        ],
+        [
+          "D20337XX",
+          "70",
+          "342",
+          "0.52",
+          "12.5",
+          "0.80",
+          "13.0 / 14.4",
+          "252",
+          "0.432",
+          "241",
+          "500"
+        ],
+        [
+          "D20359XX",
+          "85",
+          "418",
+          "0.52",
+          "13.6",
+          "0.90",
+          "14.4 / 15.8",
+          "310",
+          "0.365",
+          "275",
+          "500"
+        ],
+        [
+          "D20338XX",
+          "95",
+          "456",
+          "0.52",
+          "14.8",
+          "0.90",
+          "15.3 / 16.7",
+          "340",
+          "0.327",
+          "295",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall",
+          "Y : PVC (Polyvinyl chloride plasticized)",
+          "B : Structure B",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & Electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjzdoh8.png?v=1797053721098",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxjzdoh8-3d.png?v=1797053724716"
+    },
+    {
       "id": "b7ad135b7a",
       "family": "automotive",
       "name": "SGX RoHS",
@@ -40581,6 +41398,229 @@
         "",
         ""
       ]
+    },
+    {
+      "id": "new-mxk0bw1v",
+      "family": "automotive",
+      "name": "FLALY-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D28227XX",
+          "10.00",
+          "50",
+          "0.52",
+          "4.5",
+          "0.80",
+          "5.9 / 6.5",
+          "50",
+          "3.03",
+          "75",
+          "500"
+        ],
+        [
+          "D282A11XX",
+          "12.00",
+          "60",
+          "0.52",
+          "5.4",
+          "0.80",
+          "6.6 / 7.4",
+          "65",
+          "2.53",
+          "86",
+          "500"
+        ],
+        [
+          "D28228XX",
+          "16.00",
+          "78",
+          "0.52",
+          "6.3",
+          "0.80",
+          "7.7 / 8.3",
+          "78",
+          "1.93",
+          "102",
+          "500"
+        ],
+        [
+          "D28256XX",
+          "20.00",
+          "96",
+          "0.52",
+          "6.9",
+          "0.88",
+          "8.1 / 9.1",
+          "95",
+          "1.59",
+          "114",
+          "500"
+        ],
+        [
+          "D28230XX",
+          "25.00",
+          "128",
+          "0.52",
+          "7.8",
+          "1.04",
+          "9.4 / 10.4",
+          "120",
+          "1.24",
+          "133",
+          "500"
+        ],
+        [
+          "D28257XX",
+          "30.00",
+          "147",
+          "0.52",
+          "8.3",
+          "1.04",
+          "9.7 / 10.9",
+          "135",
+          "1.08",
+          "144",
+          "500"
+        ],
+        [
+          "D28232XX",
+          "35.00",
+          "168",
+          "0.52",
+          "9.0",
+          "1.04",
+          "9.6 / 11.6",
+          "170",
+          "0.878",
+          "163",
+          "500"
+        ],
+        [
+          "D28258XX",
+          "40.00",
+          "192",
+          "0.52",
+          "9.6",
+          "1.12",
+          "11.2 / 12.4",
+          "180",
+          "0.788",
+          "174",
+          "500"
+        ],
+        [
+          "D28234XX",
+          "50.00",
+          "247",
+          "0.52",
+          "10.5",
+          "1.20",
+          "11.5 / 13.5",
+          "215",
+          "0.613",
+          "204",
+          "500"
+        ],
+        [
+          "D28235XX",
+          "60.00",
+          "285",
+          "0.52",
+          "11.6",
+          "1.20",
+          "13.4 / 14.6",
+          "250",
+          "0.525",
+          "230",
+          "500"
+        ],
+        [
+          "D28237XX",
+          "70.00",
+          "342",
+          "0.52",
+          "12.5",
+          "1.20",
+          "13.5 / 15.5",
+          "280",
+          "0.432",
+          "261",
+          "500"
+        ],
+        [
+          "D28238XX",
+          "95.00",
+          "456",
+          "0.52",
+          "14.8",
+          "1.28",
+          "16.0 / 18.0",
+          "370",
+          "0.327",
+          "322",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall",
+          "Y : PVC (Polyvinyl chloride plasticized)",
+          "B : Structure B",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & Electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk0bw1v.png?v=1797055444650",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk0bw1v-3d.png?v=1797055457660"
     },
     {
       "id": "74e7ada7e7",
@@ -42193,6 +43233,151 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/cfb4dc59b1.png?v=1794571492064",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/cfb4dc59b1-3d.png?v=1794571494370"
+    },
+    {
+      "id": "new-mxk1ptoq",
+      "family": "automotive",
+      "name": "FLALRYW-A",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D28308XX",
+          "0.75",
+          "7",
+          "0.38",
+          "1.3",
+          "0.24",
+          "1.7 / 1.9",
+          "5",
+          "43.6",
+          "15",
+          "500"
+        ],
+        [
+          "D28310XX",
+          "1.00",
+          "7",
+          "0.43",
+          "1.5",
+          "0.24",
+          "1.9 / 2.1",
+          "6",
+          "32.7",
+          "18",
+          "500"
+        ],
+        [
+          "D28312XX",
+          "1.25",
+          "19",
+          "0.30",
+          "1.7",
+          "0.24",
+          "2.1 / 2.3",
+          "7",
+          "26.3",
+          "21",
+          "500"
+        ],
+        [
+          "D28313XX",
+          "1.50",
+          "19",
+          "0.32",
+          "1.8",
+          "0.24",
+          "2.2 / 2.4",
+          "8",
+          "22.4",
+          "23",
+          "500"
+        ],
+        [
+          "D28314XX",
+          "2.00",
+          "19",
+          "0.37",
+          "2.0",
+          "0.28",
+          "2.5 / 2.8",
+          "10",
+          "16.6",
+          "28",
+          "500"
+        ],
+        [
+          "D28316XX",
+          "2.50",
+          "19",
+          "0.43",
+          "2.2",
+          "0.28",
+          "2.7 / 3.0",
+          "12",
+          "13.4",
+          "32",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "YW : PVC (Polyvinyl chloride, heat-resistant)",
+          "A : Structure A",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & Electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk1ptoq.png?v=1797057649805",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk1ptoq-3d.png?v=1797057656688"
     },
     {
       "id": "687a5d5d9b",
@@ -44995,6 +46180,307 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx63cdav-3d.png?v=1796214143204"
     },
     {
+      "id": "new-mxk2828y",
+      "family": "automotive",
+      "name": "FLALRYW-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D24217XX",
+          "3.00",
+          "23",
+          "0.42",
+          "2.40",
+          "0.32",
+          "3.1 / 3.4",
+          "15",
+          "10.9",
+          "38",
+          "500"
+        ],
+        [
+          "D24219XX",
+          "4.00",
+          "30",
+          "0.42",
+          "2.80",
+          "0.32",
+          "3.4 / 3.7",
+          "18",
+          "8.32",
+          "45",
+          "500"
+        ],
+        [
+          "D24221XX",
+          "5.00",
+          "36",
+          "0.42",
+          "3.10",
+          "0.32",
+          "3.9 / 4.2",
+          "21",
+          "6.96",
+          "51",
+          "500"
+        ],
+        [
+          "D24223XX",
+          "6.00",
+          "45",
+          "0.42",
+          "3.40",
+          "0.32",
+          "4.0 / 4.3",
+          "24",
+          "5.55",
+          "58",
+          "500"
+        ],
+        [
+          "D24225XX",
+          "8.00",
+          "59",
+          "0.42",
+          "4.30",
+          "0.32",
+          "4.6 / 5.0",
+          "32",
+          "4.20",
+          "70",
+          "500"
+        ],
+        [
+          "D24227XX",
+          "10.00",
+          "50",
+          "0.52",
+          "4.50",
+          "0.48",
+          "5.3 / 6.0",
+          "42",
+          "3.21",
+          "83",
+          "500"
+        ],
+        [
+          "D242A11XX",
+          "12.00",
+          "60",
+          "0.52",
+          "5.40",
+          "0.48",
+          "5.8 / 6.5",
+          "52",
+          "2.68",
+          "94",
+          "500"
+        ],
+        [
+          "D24228XX",
+          "16.00",
+          "78",
+          "0.52",
+          "6.30",
+          "0.52",
+          "6.4 / 7.2",
+          "65",
+          "2.05",
+          "112",
+          "500"
+        ],
+        [
+          "D24256XX",
+          "20.00",
+          "95",
+          "0.52",
+          "6.90",
+          "0.52",
+          "7.0 / 7.8",
+          "80",
+          "1.69",
+          "127",
+          "500"
+        ],
+        [
+          "D24230XX",
+          "25.00",
+          "122",
+          "0.52",
+          "7.80",
+          "0.52",
+          "7.9 / 8.7",
+          "95",
+          "1.31",
+          "148",
+          "500"
+        ],
+        [
+          "D24257XX",
+          "30.00",
+          "141",
+          "0.52",
+          "8.30",
+          "0.64",
+          "8.7 / 9.6",
+          "115",
+          "1.14",
+          "161",
+          "500"
+        ],
+        [
+          "D24232XX",
+          "35.00",
+          "172",
+          "0.52",
+          "9.00",
+          "0.64",
+          "9.4 / 10.4",
+          "135",
+          "0.931",
+          "182",
+          "500"
+        ],
+        [
+          "D24258XX",
+          "40.00",
+          "193",
+          "0.52",
+          "9.60",
+          "0.71",
+          "10.0 / 11.1",
+          "155",
+          "0.835",
+          "194",
+          "500"
+        ],
+        [
+          "D24234XX",
+          "50.00",
+          "247",
+          "0.52",
+          "10.50",
+          "0.71",
+          "11.0 / 12.2",
+          "185",
+          "0.650",
+          "225",
+          "500"
+        ],
+        [
+          "D24235XX",
+          "60.00",
+          "289",
+          "0.52",
+          "11.60",
+          "0.80",
+          "12.0 / 13.3",
+          "225",
+          "0.556",
+          "248",
+          "500"
+        ],
+        [
+          "D24237XX",
+          "70.00",
+          "351",
+          "0.52",
+          "12.50",
+          "0.80",
+          "13.0 / 14.4",
+          "255",
+          "0.457",
+          "277",
+          "500"
+        ],
+        [
+          "D24259XX",
+          "85.00",
+          "420",
+          "0.52",
+          "13.60",
+          "0.90",
+          "14.4 / 15.8",
+          "305",
+          "0.387",
+          "305",
+          "500"
+        ],
+        [
+          "D24238XX",
+          "95.00",
+          "463",
+          "0.52",
+          "14.80",
+          "0.90",
+          "15.3 / 16.7",
+          "345",
+          "0.346",
+          "328",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "YW : PVC (Polyvinyl chloride, heat-resistant)",
+          "B : Structure B",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk2828y.png?v=1797058690113",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk2828y-3d.png?v=1797058693629"
+    },
+    {
       "id": "new-mx34beq0",
       "family": "automotive",
       "name": "FLR6YB2G",
@@ -45207,6 +46693,216 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx35ae8f.png?v=1796035878442",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx35ae8f-3d.png?v=1796036013322"
+    },
+    {
+      "id": "new-mxk34r8h",
+      "family": "automotive",
+      "name": "FLALYW-A",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D66408XX",
+          "0.75",
+          "7",
+          "0.38",
+          "1.30",
+          "0.48",
+          "2.20 / 2.50",
+          "7",
+          "41.2",
+          "21",
+          "500"
+        ],
+        [
+          "D66410XX",
+          "1.00",
+          "7",
+          "0.43",
+          "1.50",
+          "0.48",
+          "2.40 / 2.70",
+          "9",
+          "30.8",
+          "25",
+          "500"
+        ],
+        [
+          "D66412XX",
+          "1.25",
+          "19",
+          "0.30",
+          "1.70",
+          "0.48",
+          "2.70 / 2.95",
+          "10",
+          "24.8",
+          "29",
+          "500"
+        ],
+        [
+          "D66413XX",
+          "1.50",
+          "19",
+          "0.32",
+          "1.80",
+          "0.48",
+          "3.00 / 3.10",
+          "11",
+          "21.2",
+          "32",
+          "500"
+        ],
+        [
+          "D66414XX",
+          "2.00",
+          "19",
+          "0.37",
+          "2.00",
+          "0.48",
+          "3.10 / 3.60",
+          "13",
+          "15.7",
+          "38",
+          "500"
+        ],
+        [
+          "D64416XX",
+          "2.50",
+          "19",
+          "0.43",
+          "2.20",
+          "0.56",
+          "3.60 / 3.80",
+          "16",
+          "12.7",
+          "44",
+          "500"
+        ],
+        [
+          "D64417XX",
+          "3.00",
+          "19",
+          "0.46",
+          "2.40",
+          "0.56",
+          "4.00 / 4.10",
+          "18",
+          "10.2",
+          "50",
+          "500"
+        ],
+        [
+          "D64419XX",
+          "4.00",
+          "37",
+          "0.38",
+          "2.80",
+          "0.64",
+          "4.50 / 4.40",
+          "24",
+          "7.85",
+          "60",
+          "500"
+        ],
+        [
+          "D64421XX",
+          "5.00",
+          "37",
+          "0.41",
+          "3.10",
+          "0.64",
+          "4.60 / 4.90",
+          "27",
+          "6.57",
+          "67",
+          "500"
+        ],
+        [
+          "D64423XX",
+          "6.00",
+          "37",
+          "0.46",
+          "3.40",
+          "0.64",
+          "5.00 / 5.00",
+          "31",
+          "5.23",
+          "77",
+          "500"
+        ],
+        [
+          "D64425XX",
+          "8.00",
+          "59",
+          "0.42",
+          "4.30",
+          "0.64",
+          "5.90 / 5.90",
+          "37",
+          "3.97",
+          "88",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "YW : PVC (Polyvinyl chloride, heat-resistant)",
+          "B : Structure B",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk34r8h.png?v=1797060056051",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk34r8h-3d.png?v=1797060082782"
     },
     {
       "id": "new-mx64b3ty",
@@ -46076,6 +47772,296 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx735vmu-3d.png?v=1796360048677"
     },
     {
+      "id": "new-mxk85e8d",
+      "family": "automotive",
+      "name": "FLALYW-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D66534XX",
+          "50",
+          "646",
+          "0.33",
+          "10.50",
+          "1.20",
+          "11.50 / 13.50",
+          "212",
+          "0.613",
+          "291",
+          "500"
+        ],
+        [
+          "D66535XX",
+          "60",
+          "741",
+          "0.33",
+          "11.60",
+          "1.20",
+          "13.40 / 14.60",
+          "246",
+          "0.525",
+          "327",
+          "500"
+        ],
+        [
+          "D66537XX",
+          "70",
+          "855",
+          "0.33",
+          "12.50",
+          "1.20",
+          "13.50 / 15.50",
+          "279",
+          "0.432",
+          "359",
+          "500"
+        ],
+        [
+          "D66559XX",
+          "85",
+          "1064",
+          "0.33",
+          "13.60",
+          "1.28",
+          "14.80 / 16.80",
+          "334",
+          "0.365",
+          "420",
+          "500"
+        ],
+        [
+          "D66538XX",
+          "95",
+          "1178",
+          "0.33",
+          "14.80",
+          "1.28",
+          "16.00 / 18.00",
+          "369",
+          "0.327",
+          "428",
+          "500"
+        ],
+        [
+          "D66541XX",
+          "120",
+          "608",
+          "0.52",
+          "16.50",
+          "1.28",
+          "17.70 / 19.70",
+          "449",
+          "0.255",
+          "509",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "YW : PVC (Polyvinyl chloride, heat-resistant)",
+          "B : Structure B",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk85e8d.png?v=1797069557495",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk85e8d-3d.png?v=1797069561840"
+    },
+    {
+      "id": "new-mxk99r51",
+      "family": "automotive",
+      "name": "FLALR2X-A",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30708XX",
+          "0.75",
+          "7",
+          "0.38",
+          "1.3",
+          "0.24",
+          "1.7 / 1.9",
+          "4",
+          "43.6",
+          "19",
+          "500"
+        ],
+        [
+          "D30710XX",
+          "1.00",
+          "7",
+          "0.43",
+          "1.5",
+          "0.24",
+          "1.9 / 2.1",
+          "5",
+          "32.7",
+          "24",
+          "500"
+        ],
+        [
+          "D30712XX",
+          "1.25",
+          "19",
+          "0.30",
+          "1.7",
+          "0.24",
+          "2.1 / 2.3",
+          "5.5",
+          "26.3",
+          "27",
+          "500"
+        ],
+        [
+          "D30713XX",
+          "1.50",
+          "19",
+          "0.32",
+          "1.8",
+          "0.24",
+          "2.2 / 2.4",
+          "6.5",
+          "22.4",
+          "30",
+          "500"
+        ],
+        [
+          "D30714XX",
+          "2.00",
+          "19",
+          "0.37",
+          "2.0",
+          "0.28",
+          "2.5 / 2.8",
+          "9",
+          "16.6",
+          "37",
+          "500"
+        ],
+        [
+          "D30716XX",
+          "2.50",
+          "19",
+          "0.43",
+          "2.2",
+          "0.28",
+          "2.7 / 3.0",
+          "11",
+          "13.4",
+          "42",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "2X : Polyethylene cross-linked",
+          "A : Structure A",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk99r51.png?v=1797071465690",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk99r51-3d.png?v=1797071472010"
+    },
+    {
       "id": "new-mx8my0sb",
       "family": "automotive",
       "name": "FLR6Y Sn-A6-TAE",
@@ -46617,6 +48603,294 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx8zo9kx-3d.png?v=1796390272039"
     },
     {
+      "id": "new-mxk9wxn8",
+      "family": "automotive",
+      "name": "FLALR2X-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D30817XX",
+          "3",
+          "23",
+          "0.42",
+          "2.40",
+          "0.32",
+          "3.1 / 3.4",
+          "14",
+          "10.9",
+          "19",
+          "500"
+        ],
+        [
+          "D30819XX",
+          "4",
+          "30",
+          "0.42",
+          "2.80",
+          "0.32",
+          "3.4 / 3.7",
+          "17",
+          "8.32",
+          "58",
+          "500"
+        ],
+        [
+          "D30821XX",
+          "5",
+          "36",
+          "0.42",
+          "3.10",
+          "0.32",
+          "3.9 / 4.2",
+          "21",
+          "6.96",
+          "66",
+          "500"
+        ],
+        [
+          "D30823XX",
+          "6",
+          "45",
+          "0.42",
+          "3.40",
+          "0.32",
+          "4.0 / 4.3",
+          "24",
+          "5.55",
+          "75",
+          "500"
+        ],
+        [
+          "D30827XX",
+          "10",
+          "50",
+          "0.52",
+          "4.50",
+          "0.48",
+          "5.3 / 6.0",
+          "42",
+          "3.21",
+          "104",
+          "500"
+        ],
+        [
+          "D308A11XX",
+          "12",
+          "60",
+          "0.52",
+          "5.40",
+          "0.48",
+          "5.8 / 6.5",
+          "48",
+          "2.68",
+          "116",
+          "500"
+        ],
+        [
+          "D30828XX",
+          "16",
+          "78",
+          "0.52",
+          "6.30",
+          "0.52",
+          "6.4 / 7.2",
+          "60",
+          "2.05",
+          "140",
+          "500"
+        ],
+        [
+          "D30856XX",
+          "20",
+          "95",
+          "0.52",
+          "6.90",
+          "0.52",
+          "7.0 / 7.8",
+          "65",
+          "1.69",
+          "152",
+          "500"
+        ],
+        [
+          "D30830XX",
+          "25",
+          "122",
+          "0.52",
+          "7.80",
+          "0.52",
+          "7.9 / 8.7",
+          "85",
+          "1.31",
+          "190",
+          "500"
+        ],
+        [
+          "D30857XX",
+          "30",
+          "141",
+          "0.52",
+          "8.30",
+          "0.64",
+          "8.7 / 9.6",
+          "103",
+          "1.14",
+          "208",
+          "500"
+        ],
+        [
+          "D30832XX",
+          "35",
+          "172",
+          "0.52",
+          "9.00",
+          "0.64",
+          "9.4 / 10.4",
+          "125",
+          "0.931",
+          "230",
+          "500"
+        ],
+        [
+          "D30858XX",
+          "40",
+          "193",
+          "0.52",
+          "9.60",
+          "0.71",
+          "10.0 / 11.1",
+          "140",
+          "0.835",
+          "248",
+          "500"
+        ],
+        [
+          "D30834XX",
+          "50",
+          "247",
+          "0.52",
+          "10.50",
+          "0.71",
+          "11.0 / 12.2",
+          "165",
+          "0.650",
+          "285",
+          "500"
+        ],
+        [
+          "D30835XX",
+          "60",
+          "289",
+          "0.52",
+          "11.60",
+          "0.80",
+          "12.0 / 13.3",
+          "198",
+          "0.556",
+          "300",
+          "500"
+        ],
+        [
+          "D30837XX",
+          "70",
+          "351",
+          "0.52",
+          "12.50",
+          "0.80",
+          "13.0 / 14.4",
+          "230",
+          "0.457",
+          "350",
+          "500"
+        ],
+        [
+          "D30859XX",
+          "85",
+          "420",
+          "0.52",
+          "13.60",
+          "0.90",
+          "14.4 / 15.8",
+          "280",
+          "0.387",
+          "375",
+          "500"
+        ],
+        [
+          "D30838XX",
+          "95",
+          "463",
+          "0.52",
+          "14.80",
+          "0.90",
+          "15.3 / 16.7",
+          "310",
+          "0.346",
+          "396",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "2X : Polyethylene cross-linked",
+          "A : Structure A",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk9wxn8.png?v=1797071607926",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxk9wxn8-3d.png?v=1797071612965"
+    },
+    {
       "id": "new-mx37kjni",
       "family": "automotive",
       "name": "FHL2X - A",
@@ -46723,6 +48997,177 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx37kjni.png?v=1796040157785",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx37kjni-3d.png?v=1796040198417"
+    },
+    {
+      "id": "new-mxkakhz0",
+      "family": "automotive",
+      "name": "FLAL2X-B",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D48927XX",
+          "10",
+          "50",
+          "0.52",
+          "4.5",
+          "0.80",
+          "5.9 / 6.5",
+          "53",
+          "3.21",
+          "109",
+          "500"
+        ],
+        [
+          "D48928XX",
+          "16",
+          "78",
+          "0.52",
+          "6.3",
+          "0.80",
+          "7.7 / 8.3",
+          "78",
+          "2.05",
+          "147",
+          "500"
+        ],
+        [
+          "D48930XX",
+          "25",
+          "122",
+          "0.52",
+          "7.8",
+          "1.04",
+          "9.4 / 10.4",
+          "121",
+          "1.31",
+          "193",
+          "500"
+        ],
+        [
+          "D48932XX",
+          "35",
+          "172",
+          "0.52",
+          "9.0",
+          "1.04",
+          "9.6 / 11.6",
+          "156",
+          "0.931",
+          "236",
+          "500"
+        ],
+        [
+          "D4858XX",
+          "40",
+          "193",
+          "0.52",
+          "9.6",
+          "1.12",
+          "11.2 / 12.4",
+          "178",
+          "0.835",
+          "256",
+          "500"
+        ],
+        [
+          "D48934XX",
+          "50",
+          "247",
+          "0.52",
+          "10.5",
+          "1.20",
+          "11.5 / 13.5",
+          "215",
+          "0.650",
+          "291",
+          "500"
+        ],
+        [
+          "D48935XX",
+          "60",
+          "289",
+          "0.52",
+          "11.6",
+          "1.20",
+          "13.4 / 14.6",
+          "250",
+          "0.556",
+          "327",
+          "500"
+        ],
+        [
+          "D48959XX",
+          "85",
+          "420",
+          "0.52",
+          "13.6",
+          "1.28",
+          "14.8 / 16.8",
+          "337",
+          "0.387",
+          "420",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "2X : Polyethylene cross-linked",
+          "B : Structure B",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3 (Asymmetrical Structure B)",
+          "Insulation : EBXL-XLPE (Standard wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkakhz0.png?v=1797072652315",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkakhz0-3d.png?v=1797072660529"
     },
     {
       "id": "new-mwypbs4j",
@@ -47412,6 +49857,229 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx9z57jl.png?v=1796448665519",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx9z57jl-3d.png?v=1796448713878"
+    },
+    {
+      "id": "new-mxkb78c3",
+      "family": "automotive",
+      "name": "FLAL2X-F",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D66641XX",
+          "120",
+          "305",
+          "0.72",
+          "14.6",
+          "1.28",
+          "17.7 / 19.7",
+          "450",
+          "0.255",
+          "415",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "2X : Polyethylene cross-linked",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3",
+          "Insulation : EBXL-XLPE Zero halogen, flame retardant (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkb78c3.png?v=1797073575600",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkb78c3-3d.png?v=1797073580842"
+    },
+    {
+      "id": "new-mxkbeifn",
+      "family": "automotive",
+      "name": "FLALR9Y-A",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D31008XX",
+          "0.75",
+          "7",
+          "0.38",
+          "1.3",
+          "0.24",
+          "1.7 / 1.9",
+          "4",
+          "43.6",
+          "15",
+          "500"
+        ],
+        [
+          "D31010XX",
+          "1.00",
+          "7",
+          "0.43",
+          "1.5",
+          "0.24",
+          "1.9 / 2.1",
+          "4.5",
+          "32.7",
+          "18",
+          "500"
+        ],
+        [
+          "D31012XX",
+          "1.25",
+          "19",
+          "0.30",
+          "1.7",
+          "0.24",
+          "2.1 / 2.3",
+          "5",
+          "26.3",
+          "21",
+          "500"
+        ],
+        [
+          "D31013XX",
+          "1.50",
+          "19",
+          "0.32",
+          "1.8",
+          "0.24",
+          "2.2 / 2.4",
+          "6",
+          "22.4",
+          "23",
+          "500"
+        ],
+        [
+          "D31014XX",
+          "2.00",
+          "19",
+          "0.37",
+          "2.0",
+          "0.28",
+          "2.5 / 2.8",
+          "8",
+          "16.6",
+          "28",
+          "500"
+        ],
+        [
+          "D31016XX",
+          "2.50",
+          "19",
+          "0.43",
+          "2.2",
+          "0.28",
+          "2.7 / 3.0",
+          "10",
+          "13.4",
+          "32",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Flame retardant",
+          "RoHS",
+          "Highly resistant against acids, alkaline, petro and diesel",
+          "Extra flexibility",
+          "Light weight",
+          "Excellent resistance to oil and flame"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. bending radius : 5 x cable OD (Static)",
+          "FL : Automotive cable",
+          "AL : Aluminium",
+          "R : Reduced wall thickness",
+          "2X : Polyethylene cross-linked",
+          "Standard : ISO 19642-4, LV 112-2"
+        ],
+        "application": [
+          "Light weight battery cable with standard aluminium conductor",
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places"
+        ],
+        "construction": [
+          "Conductor : Aluminium conductor EAL 99,7 acc. to EN 573-3",
+          "Insulation : EBXL-PP Zero halogen, flame retardant (Reduced wall thickness)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkbeifn.png?v=1797074022220",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkbeifn-3d.png?v=1797074029428"
     },
     {
       "id": "new-mx488nw4",
