@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,31 +7,203 @@
   <meta name="description" content="How Siechem collects, uses, and protects your personal information.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      display: flex;
-      align-items: flex-start;
-      background: var(--bg);
-      padding: 40px 0 60px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
     }
-    .stub-coming {
+
+    .legal-effective {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 10px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .legal-band {
+      padding: 40px 0 72px;
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sticky Section Nav */
+    .legal-toc {
+      position: sticky;
+      top: 96px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .legal-toc-title {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legal-toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 80px 24px;
-      gap: 16px;
+      gap: 4px;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-soft);
-      border-radius: 50%;
+
+    .legal-toc-list a {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 8px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius);
+      transition: background 0.15s, color 0.15s;
     }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
+
+    .legal-toc-list a:hover {
+      background: var(--bg-card);
+      color: var(--accent-2);
+    }
+
+    .legal-toc-num {
+      color: var(--accent-2);
+      font-weight: 700;
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Document Card */
+    .legal-doc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent-2);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .legal-intro {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .legal-section {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 96px;
+    }
+
+    .legal-section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .legal-section h2 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+
+    .legal-doc p {
+      font-size: var(--fs-base);
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      max-width: none;
+    }
+
+    .legal-doc p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-doc a {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .legal-doc a:hover {
+      text-decoration: underline;
+    }
+
+    .legal-list {
+      margin: 10px 0 14px 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: var(--fs-base);
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .legal-contact-box {
+      margin: 14px 0;
+      padding: 18px 22px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .legal-contact-box strong {
+      display: block;
+      font-size: var(--fs-base);
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .legal-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .legal-toc {
+        position: static;
+      }
+
+      .legal-toc-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .legal-band {
+        padding: 28px 0 56px;
+      }
+
+      .legal-doc {
+        padding: 24px 18px;
+      }
+
+      .legal-toc-list {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -42,32 +214,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -87,111 +311,213 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <!-- 1. Page Hero -->
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Privacy Policy</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">Legal</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">Privacy Policy</h1>
-        <p class="page-lede">How Siechem collects, uses, and protects your personal information.</p>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Legal</div>
+          <h1 class="page-title">Privacy Policy</h1>
+          <p class="page-lede">How Siechem Technologies Private Limited collects, uses, and protects your personal information.</p>
+          <span class="legal-effective">Effective Date: 16th August 2026</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <!-- 2. Legal Document + Contents -->
+  <section class="legal-band">
     <div class="container">
-      <div>
+      <div class="legal-layout fade-up">
 
-        <p style="font-size:13px;color:var(--text-faint);margin-bottom:18px;">Effective Date: 16th August 2026</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem Technologies Private Limited is committed to respecting privacy and safeguarding the personal information entrusted to it. This Privacy Policy outlines the manner in which personal data is collected, used, protected, and disclosed through the website <a href="https://www.siechem.com" style="color:var(--accent);">www.siechem.com</a> and other publicly accessible online services operated by the company.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">By accessing or using the website and related services, it is acknowledged that the terms of this Privacy Policy have been read and understood, and that the practices described herein are accepted. Where these terms are not agreed to, discontinuation of use of the website and services is advised.</p>
+        <aside class="legal-toc" aria-label="Privacy Policy Sections">
+          <h2 class="legal-toc-title">Contents</h2>
+          <ul class="legal-toc-list">
+            <li><a href="#sec-1"><span class="legal-toc-num">01</span>Personal Information</a></li>
+            <li><a href="#sec-2"><span class="legal-toc-num">02</span>Information We Collect</a></li>
+            <li><a href="#sec-3"><span class="legal-toc-num">03</span>Purpose of Use</a></li>
+            <li><a href="#sec-4"><span class="legal-toc-num">04</span>Disclosure</a></li>
+            <li><a href="#sec-5"><span class="legal-toc-num">05</span>Third-Party Services</a></li>
+            <li><a href="#sec-6"><span class="legal-toc-num">06</span>Data Security</a></li>
+            <li><a href="#sec-7"><span class="legal-toc-num">07</span>Access &amp; Deletion</a></li>
+            <li><a href="#sec-8"><span class="legal-toc-num">08</span>Cookies</a></li>
+            <li><a href="#sec-9"><span class="legal-toc-num">09</span>Consent</a></li>
+            <li><a href="#sec-10"><span class="legal-toc-num">10</span>Policy Changes</a></li>
+            <li><a href="#sec-11"><span class="legal-toc-num">11</span>Grievance &amp; Contact</a></li>
+          </ul>
+        </aside>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">1. Personal Information</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">&ldquo;Personal Information&rdquo; refers to any information that identifies, relates to, describes, or can reasonably be associated, directly or indirectly, with an individual or entity.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Such information may include, depending on the nature of interaction, name, designation, organisation, city, country, telephone number, email address, business details, and any other information voluntarily submitted through website forms, enquiries, communications, or other interactions.</p>
+        <article class="legal-doc">
+          <div class="legal-intro">
+            <p>Siechem Technologies Private Limited is committed to respecting privacy and safeguarding the personal information entrusted to it. This Privacy Policy outlines the manner in which personal data is collected, used, protected, and disclosed through the website <a href="https://www.siechem.com" target="_blank" rel="noopener">www.siechem.com</a> and other publicly accessible online services operated by the company.</p>
+            <p>By accessing or using the website and related services, it is acknowledged that the terms of this Privacy Policy have been read and understood, and that the practices described herein are accepted. Where these terms are not agreed to, discontinuation of use of the website and services is advised.</p>
+          </div>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">2. Information We Collect</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Information may be collected when enquiries are submitted, information is requested, communications are initiated, or online services are used.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">In addition, certain technical and usage data may be automatically collected during website access, including IP address, browser type, device information, date and time of access, pages visited, and related usage analytics.</p>
+          <section class="legal-section" id="sec-1">
+            <h2>1. Personal Information</h2>
+            <p>&ldquo;Personal Information&rdquo; refers to any information that identifies, relates to, describes, or can reasonably be associated, directly or indirectly, with an individual or entity.</p>
+            <p>Such information may include, depending on the nature of interaction, name, designation, organisation, city, country, telephone number, email address, business details, and any other information voluntarily submitted through website forms, enquiries, communications, or other interactions.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">3. Purpose of Using Personal Information</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:10px;">Collected information is used for legitimate business and operational purposes, including but not limited to:</p>
-        <ul style="margin:0 0 18px 20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.6;color:var(--text-muted);text-align:justify;text-justify:inter-word;">
-          <li>Responding to enquiries and requests;</li>
-          <li>Providing requested information, products, and services;</li>
-          <li>Facilitating communication with customers, suppliers, business partners, and stakeholders;</li>
-          <li>Delivering customer support services;</li>
-          <li>Enhancing website functionality, products, services, and user experience;</li>
-          <li>Analysing usage patterns and generating aggregated or statistical insights; and</li>
-          <li>Ensuring compliance with applicable legal, regulatory, and contractual obligations.</li>
-        </ul>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Personal Information is processed only for lawful and appropriate purposes in accordance with this Privacy Policy.</p>
+          <section class="legal-section" id="sec-2">
+            <h2>2. Information We Collect</h2>
+            <p>Information may be collected when enquiries are submitted, information is requested, communications are initiated, or online services are used.</p>
+            <p>In addition, certain technical and usage data may be automatically collected during website access, including IP address, browser type, device information, date and time of access, pages visited, and related usage analytics.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">4. Disclosure of Personal Information</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Personal Information is not sold, rented, or traded to third parties. Disclosure or transfer of Personal Information is not undertaken without consent, except where required or permitted under applicable law.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:10px;">Disclosure may occur where it is reasonably necessary to:</p>
-        <ul style="margin:0 0 18px 20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;line-height:1.6;color:var(--text-muted);text-align:justify;text-justify:inter-word;">
-          <li>Comply with applicable laws, regulations, court orders, or governmental directions;</li>
-          <li>Protect the rights, property, or safety of Siechem, its employees, customers, or other individuals; or</li>
-          <li>Prevent, detect, or investigate fraud, misuse, security incidents, or unlawful activities.</li>
-        </ul>
+          <section class="legal-section" id="sec-3">
+            <h2>3. Purpose of Using Personal Information</h2>
+            <p>Collected information is used for legitimate business and operational purposes, including but not limited to:</p>
+            <ul class="legal-list">
+              <li>Responding to enquiries and requests;</li>
+              <li>Providing requested information, products, and services;</li>
+              <li>Facilitating communication with customers, suppliers, business partners, and stakeholders;</li>
+              <li>Delivering customer support services;</li>
+              <li>Enhancing website functionality, products, services, and user experience;</li>
+              <li>Analysing usage patterns and generating aggregated or statistical insights; and</li>
+              <li>Ensuring compliance with applicable legal, regulatory, and contractual obligations.</li>
+            </ul>
+            <p>Personal Information is processed only for lawful and appropriate purposes in accordance with this Privacy Policy.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">5. Third-Party Websites and Services</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">The website may contain links to third-party websites, applications, or services. Such platforms operate independently and are governed by their own privacy policies and practices.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">No responsibility is assumed for the privacy practices, content, security, or data handling of third-party websites. Review of their respective privacy policies is advised prior to providing any personal information.</p>
+          <section class="legal-section" id="sec-4">
+            <h2>4. Disclosure of Personal Information</h2>
+            <p>Personal Information is not sold, rented, or traded to third parties. Disclosure or transfer of Personal Information is not undertaken without consent, except where required or permitted under applicable law.</p>
+            <p>Disclosure may occur where it is reasonably necessary to:</p>
+            <ul class="legal-list">
+              <li>Comply with applicable laws, regulations, court orders, or governmental directions;</li>
+              <li>Protect the rights, property, or safety of Siechem, its employees, customers, or other individuals; or</li>
+              <li>Prevent, detect, or investigate fraud, misuse, security incidents, or unlawful activities.</li>
+            </ul>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">6. Data Security and Protection</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Reasonable administrative, technical, and organisational safeguards are implemented to protect Personal Information against unauthorised access, disclosure, alteration, loss, or misuse.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Website hosting or support may be provided by third-party service providers or data centres. In such cases, appropriate safeguards are ensured for the protection of information processed on behalf of the organisation.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">However, it is acknowledged that no method of electronic transmission or storage can be guaranteed to be completely secure.</p>
+          <section class="legal-section" id="sec-5">
+            <h2>5. Third-Party Websites and Services</h2>
+            <p>The website may contain links to third-party websites, applications, or services. Such platforms operate independently and are governed by their own privacy policies and practices.</p>
+            <p>No responsibility is assumed for the privacy practices, content, security, or data handling of third-party websites. Review of their respective privacy policies is advised prior to providing any personal information.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">7. Access, Copy or Deletion of Personal Information</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Requests for access to, correction of, copying of, or deletion of Personal Information may be submitted to: <a href="mailto:erp@siechem.com" style="color:var(--accent);">erp@siechem.com</a>.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Such requests will be reviewed and addressed in accordance with applicable legal and regulatory requirements.</p>
+          <section class="legal-section" id="sec-6">
+            <h2>6. Data Security and Protection</h2>
+            <p>Reasonable administrative, technical, and organisational safeguards are implemented to protect Personal Information against unauthorised access, disclosure, alteration, loss, or misuse.</p>
+            <p>Website hosting or support may be provided by third-party service providers or data centres. In such cases, appropriate safeguards are ensured for the protection of information processed on behalf of the organisation.</p>
+            <p>However, it is acknowledged that no method of electronic transmission or storage can be guaranteed to be completely secure.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">8. Cookies</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Cookies and similar technologies may be used to enhance website functionality, analyse usage, and improve browsing experience.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Browser settings may be configured to refuse or restrict cookies; however, disabling cookies may impact the availability or functionality of certain website features.</p>
+          <section class="legal-section" id="sec-7">
+            <h2>7. Access, Copy or Deletion of Personal Information</h2>
+            <p>Requests for access to, correction of, copying of, or deletion of Personal Information may be submitted to: <a href="mailto:erp@siechem.com">erp@siechem.com</a>.</p>
+            <p>Such requests will be reviewed and addressed in accordance with applicable legal and regulatory requirements.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">9. Consent</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Access to or use of the website and services constitutes acknowledgment and consent to the collection, use, and processing of information as described in this Privacy Policy, subject to applicable laws and regulations.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Where required by law, additional consent shall be obtained through appropriate mechanisms.</p>
+          <section class="legal-section" id="sec-8">
+            <h2>8. Cookies</h2>
+            <p>Cookies and similar technologies may be used to enhance website functionality, analyse usage, and improve browsing experience.</p>
+            <p>Browser settings may be configured to refuse or restrict cookies; however, disabling cookies may impact the availability or functionality of certain website features.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">10. Changes to this Privacy Policy</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">This Privacy Policy may be updated or amended periodically to reflect changes in legal, regulatory, technological, or operational requirements.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Revised versions will be published on this page, and periodic review is recommended.</p>
+          <section class="legal-section" id="sec-9">
+            <h2>9. Consent</h2>
+            <p>Access to or use of the website and services constitutes acknowledgment and consent to the collection, use, and processing of information as described in this Privacy Policy, subject to applicable laws and regulations.</p>
+            <p>Where required by law, additional consent shall be obtained through appropriate mechanisms.</p>
+          </section>
 
-        <h3 style="font-size:16px;font-weight:800;margin:26px 0 10px;">11. Grievance and Contact</h3>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">For any questions, concerns, requests, or grievances relating to this Privacy Policy or the handling of Personal Information, the following contact details may be used:<br><br>Legal Team<br>Siechem Technologies Private Limited<br>26/27, Errabalu Chetty Street<br>Chennai &ndash; 600 001, India<br>Tel: +91 44 25226141 / 25220859<br>Email: <a href="mailto:legal@siechem.com" style="color:var(--accent);">legal@siechem.com</a></p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">All privacy-related concerns are addressed in a timely manner in accordance with applicable laws and regulatory requirements.</p>
+          <section class="legal-section" id="sec-10">
+            <h2>10. Changes to this Privacy Policy</h2>
+            <p>This Privacy Policy may be updated or amended periodically to reflect changes in legal, regulatory, technological, or operational requirements.</p>
+            <p>Revised versions will be published on this page, and periodic review is recommended.</p>
+          </section>
+
+          <section class="legal-section" id="sec-11">
+            <h2>11. Grievance and Contact</h2>
+            <p>For any questions, concerns, requests, or grievances relating to this Privacy Policy or the handling of Personal Information, the following contact details may be used:</p>
+            <div class="legal-contact-box">
+              <strong>Legal Team — Siechem Technologies Private Limited</strong>
+              26/27, Errabalu Chetty Street, Chennai &ndash; 600 001, India<br>
+              Tel: +91 44 25226141 / 25220859<br>
+              Email: <a href="mailto:legal@siechem.com">legal@siechem.com</a>
+            </div>
+            <p>All privacy-related concerns are addressed in a timely manner in accordance with applicable laws and regulatory requirements.</p>
+          </section>
+        </article>
+
       </div>
     </div>
   </section>
