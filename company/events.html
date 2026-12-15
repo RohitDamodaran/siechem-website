@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,38 +7,178 @@
   <meta name="description" content="Exhibitions, trade shows, and corporate events where you can meet the Siechem team.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      padding: 80px 0 60px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
     }
-    .stub-coming {
+
+    .events-band {
+      padding: 40px 0 72px;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 80px 24px;
-      gap: 16px;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-soft);
-      border-radius: 50%;
+
+    .event-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-2px);
+    }
+
+    .event-thumb-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: var(--bg-soft);
+      cursor: zoom-in;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+
+    .event-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .event-card:hover .event-thumb {
+      transform: scale(1.03);
+    }
+
+    .event-body {
+      padding: 18px 20px 20px;
       display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .event-date {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .event-title {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin: 0 0 6px;
+    }
+
+    .event-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+      max-width: none;
+    }
+
+    /* Simple Photo Lightbox */
+    .event-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 17, 21, 0.82);
+      display: none;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      padding: 24px;
     }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
+
+    .event-lightbox.open {
+      display: flex;
+    }
+
+    .event-lightbox-box {
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+    }
+
+    .event-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event-lightbox-caption {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .event-lightbox-close {
+      padding: 6px 12px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .event-lightbox-close:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    .event-lightbox-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      background: #16181D;
+    }
+
+    @media (max-width: 1120px) {
+      .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .events-band {
+        padding: 28px 0 56px;
+      }
+
+      .events-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -49,32 +189,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -94,100 +286,201 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <!-- 1. Page Hero -->
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Events</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">News & Events</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">Events</h1>
-        <p class="page-lede">Exhibitions, trade shows, and corporate events where you can meet the Siechem team.</p>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">News &amp; Events</div>
+          <h1 class="page-title">Events</h1>
+          <p class="page-lede">Exhibitions, trade shows, and corporate events where Siechem connects with global industry partners.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <!-- 2. Events Grid -->
+  <section class="events-band">
     <div class="container">
+      <div class="events-grid fade-up">
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-innotrans-2018.jpg" data-caption="InnoTrans, Berlin (September 2018)" aria-label="View InnoTrans 2018 photo">
+            <img src="/assets/company/event-innotrans-2018.jpg" alt="InnoTrans, Berlin" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">September 2018</span>
+            <h2 class="event-title">InnoTrans, Berlin</h2>
+            <p class="event-desc">International trade fair for transport technology.</p>
+          </div>
+        </article>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-innotrans-2018.jpg" alt="InnoTrans, Berlin" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">September 2018</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">InnoTrans, Berlin</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">International trade fair for transport technology</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-irce-2018.jpg" alt="International Rail Coach Expo, ICF Chennai" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">May 2018</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">International Rail Coach Expo, ICF Chennai</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">Rolling stock and rail coach industry expo</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-jito-2018.jpg" alt="JITO Connect, B &amp; C Mills (Binny), Chennai" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">February 2018</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">JITO Connect, B &amp; C Mills (Binny), Chennai</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">Business networking summit</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-elecxpo-2016.jpg" alt="ELECXPO, Chennai" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">2016</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">ELECXPO, Chennai</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">Electrical &amp; electronics industry exhibition</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-innotrans-2016.jpg" alt="InnoTrans, Berlin" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">2016</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">InnoTrans, Berlin</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">International trade fair for transport technology</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-solar.jpg" alt="Misterlight Solar" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">—</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">Misterlight Solar</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">Solar energy exhibition participation</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-innotrans-2014.jpg" alt="InnoTrans, Berlin" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">2014</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">InnoTrans, Berlin</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">International trade fair for transport technology</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px 22px;">
-          <img src="/assets/company/event-innotrans-2012.jpg" alt="InnoTrans, Berlin" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0;margin-bottom:14px;" />
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">2012</div>
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">InnoTrans, Berlin</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">International trade fair for transport technology</div>
-        </div>
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-irce-2018.jpg" data-caption="International Rail Coach Expo, ICF Chennai (May 2018)" aria-label="View International Rail Coach Expo 2018 photo">
+            <img src="/assets/company/event-irce-2018.jpg" alt="International Rail Coach Expo, ICF Chennai" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">May 2018</span>
+            <h2 class="event-title">International Rail Coach Expo, ICF Chennai</h2>
+            <p class="event-desc">Rolling stock and rail coach industry exhibition.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-jito-2018.jpg" data-caption="JITO Connect, B &amp; C Mills (Binny), Chennai (February 2018)" aria-label="View JITO Connect 2018 photo">
+            <img src="/assets/company/event-jito-2018.jpg" alt="JITO Connect, B &amp; C Mills (Binny), Chennai" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">February 2018</span>
+            <h2 class="event-title">JITO Connect, B &amp; C Mills (Binny), Chennai</h2>
+            <p class="event-desc">Business networking summit.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-elecxpo-2016.jpg" data-caption="ELECXPO, Chennai (2016)" aria-label="View ELECXPO 2016 photo">
+            <img src="/assets/company/event-elecxpo-2016.jpg" alt="ELECXPO, Chennai" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">2016</span>
+            <h2 class="event-title">ELECXPO, Chennai</h2>
+            <p class="event-desc">Electrical &amp; electronics industry exhibition.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-innotrans-2016.jpg" data-caption="InnoTrans, Berlin (2016)" aria-label="View InnoTrans 2016 photo">
+            <img src="/assets/company/event-innotrans-2016.jpg" alt="InnoTrans, Berlin" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">2016</span>
+            <h2 class="event-title">InnoTrans, Berlin</h2>
+            <p class="event-desc">International trade fair for transport technology.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-solar.jpg" data-caption="Misterlight Solar" aria-label="View Misterlight Solar photo">
+            <img src="/assets/company/event-solar.jpg" alt="Misterlight Solar" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">Exhibition</span>
+            <h2 class="event-title">Misterlight Solar</h2>
+            <p class="event-desc">Solar energy exhibition participation.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-innotrans-2014.jpg" data-caption="InnoTrans, Berlin (2014)" aria-label="View InnoTrans 2014 photo">
+            <img src="/assets/company/event-innotrans-2014.jpg" alt="InnoTrans, Berlin" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">2014</span>
+            <h2 class="event-title">InnoTrans, Berlin</h2>
+            <p class="event-desc">International trade fair for transport technology.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <button type="button" class="event-thumb-btn" data-src="/assets/company/event-innotrans-2012.jpg" data-caption="InnoTrans, Berlin (2012)" aria-label="View InnoTrans 2012 photo">
+            <img src="/assets/company/event-innotrans-2012.jpg" alt="InnoTrans, Berlin" loading="lazy" class="event-thumb" />
+          </button>
+          <div class="event-body">
+            <span class="event-date">2012</span>
+            <h2 class="event-title">InnoTrans, Berlin</h2>
+            <p class="event-desc">International trade fair for transport technology.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
+
+  <!-- Photo Lightbox -->
+  <div class="event-lightbox" id="event-lightbox" role="dialog" aria-modal="true" aria-labelledby="event-lightbox-caption">
+    <div class="event-lightbox-box">
+      <div class="event-lightbox-bar">
+        <span class="event-lightbox-caption" id="event-lightbox-caption"></span>
+        <button type="button" class="event-lightbox-close" id="event-lightbox-close">&times; Close</button>
+      </div>
+      <img id="event-lightbox-img" class="event-lightbox-img" src="" alt="" />
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container">
@@ -202,6 +495,43 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var lb = document.getElementById('event-lightbox');
+      var img = document.getElementById('event-lightbox-img');
+      var cap = document.getElementById('event-lightbox-caption');
+      var closeBtn = document.getElementById('event-lightbox-close');
+      var thumbs = document.querySelectorAll('.event-thumb-btn');
+
+      function openLb(src, caption) {
+        img.src = src;
+        img.alt = caption;
+        cap.textContent = caption;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+        img.src = '';
+        document.body.style.overflow = '';
+      }
+
+      thumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openLb(btn.getAttribute('data-src'), btn.getAttribute('data-caption'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+      });
+    })();
+  </script>
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
   <script src="/nav-mobile.js"></script>
 </body>
