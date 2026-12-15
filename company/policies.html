@@ -1,44 +1,280 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Policies — Siechem</title>
-  <meta name="description" content="Quality, Environmental, and Health & Safety policies governing Siechem's operations.">
+  <meta name="description" content="View Siechem's corporate policies covering CMRT, Quality, Environment, Health & Safety, Energy, ISMS, and Product Safety.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      min-height: 340px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
+    }
+
+    .policies-band {
+      padding: 40px 0 72px;
+    }
+
+    .policy-list-panel {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .policy-list-header {
+      padding: 16px 24px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      background: var(--bg);
-      padding: 80px 0 60px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .stub-coming {
+
+    .policy-list-header h2 {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .policy-count-badge {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 10px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    .policy-list {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 80px 24px;
-      gap: 16px;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-soft);
-      border-radius: 50%;
+
+    .policy-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: background 0.15s;
     }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
+
+    .policy-row:last-child {
+      border-bottom: none;
+    }
+
+    .policy-row:hover {
+      background: var(--bg-soft);
+    }
+
+    .policy-row-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .policy-num {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--text-faint);
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .policy-text {
+      min-width: 0;
+    }
+
+    .policy-name {
+      display: block;
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .policy-meta {
+      display: block;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .policy-view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-cta);
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+
+    .policy-view-btn:hover {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      transform: translateY(-1px);
+    }
+
+    /* Same-Page PDF Modal */
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 17, 21, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .pdf-modal.open {
+      display: flex;
+    }
+
+    .pdf-modal-dialog {
+      width: 100%;
+      max-width: 1040px;
+      height: 88vh;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .pdf-modal-bar {
+      background: #0F1115;
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pdf-modal-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+
+    .pdf-modal-title {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .pdf-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      border-radius: var(--radius);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .pdf-modal-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .pdf-modal-close {
+      background: var(--accent);
+      border-color: var(--accent);
+      padding: 6px 12px;
+    }
+
+    .pdf-modal-close:hover {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+
+    .pdf-modal-body {
+      flex: 1;
+      background: #2B303A;
+      position: relative;
+    }
+
+    .pdf-modal-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .policies-band {
+        padding: 28px 0 56px;
+      }
+
+      .policy-list-header,
+      .policy-row {
+        padding: 14px 16px;
+      }
+
+      .pdf-modal {
+        padding: 10px;
+      }
+
+      .pdf-modal-dialog {
+        height: 92vh;
+      }
+    }
   </style>
 </head>
 <body>
@@ -49,32 +285,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -94,104 +382,219 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <!-- 1. Page Hero -->
+  <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Policies</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">Governance</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">Policies</h1>
-        <p class="page-lede">Quality, Environmental, and Health & Safety policies governing Siechem's operations.</p>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Governance</div>
+          <h1 class="page-title">Corporate Policies</h1>
+          <p class="page-lede">Quality, environmental, health &amp; safety, energy, information security, and product safety policies governing Siechem&rsquo;s operations.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <!-- 2. Policy List -->
+  <section class="policies-band">
     <div class="container">
-      <div style="max-width: 800px;">
+      <div class="policy-list-panel fade-up">
+        <div class="policy-list-header">
+          <h2>Policy Documents</h2>
+          <span class="policy-count-badge">7 Policies</span>
+        </div>
+        <div class="policy-list">
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">01</span>
+              <div class="policy-text">
+                <span class="policy-name">CMRT Policy</span>
+              </div>
+            </div>
+            <button type="button" class="policy-view-btn" data-title="CMRT Policy" data-src="/assets/company/policies/cmrt-policy.pdf" data-filename="Siechem-CMRT-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
+          </div>
 
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem operates under a documented set of corporate policies covering quality, environment, health &amp; safety, energy, information security and product safety. Copies of any policy are available on request.</p>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">01</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">CMRT Policy</span>
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">02</span>
+              <div class="policy-text">
+                <span class="policy-name">Quality Policy</span>
+              </div>
             </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20CMRT%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
+            <button type="button" class="policy-view-btn" data-title="Quality Policy" data-src="/assets/company/policies/quality-policy.pdf" data-filename="Siechem-Quality-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">02</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">Quality Policy</span>
+
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">03</span>
+              <div class="policy-text">
+                <span class="policy-name">Environment Policy</span>
+              </div>
             </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20Quality%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
+            <button type="button" class="policy-view-btn" data-title="Environment Policy" data-src="/assets/company/policies/environment-policy.pdf" data-filename="Siechem-Environment-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">03</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">Environment Policy</span>
+
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">04</span>
+              <div class="policy-text">
+                <span class="policy-name">Health and Safety Policy</span>
+              </div>
             </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20Environment%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
+            <button type="button" class="policy-view-btn" data-title="Health and Safety Policy" data-src="/assets/company/policies/health-and-safety-policy.pdf" data-filename="Siechem-Health-and-Safety-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">04</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">Health and Safety Policy</span>
+
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">05</span>
+              <div class="policy-text">
+                <span class="policy-name">Energy Policy</span>
+              </div>
             </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20Health%20and%20Safety%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
+            <button type="button" class="policy-view-btn" data-title="Energy Policy" data-src="/assets/company/policies/energy-policy.pdf" data-filename="Siechem-Energy-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">05</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">Energy Policy</span>
+
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">06</span>
+              <div class="policy-text">
+                <span class="policy-name">ISMS Policy</span>
+              </div>
             </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20Energy%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
+            <button type="button" class="policy-view-btn" data-title="ISMS Policy" data-src="/assets/company/policies/isms-policy.pdf" data-filename="Siechem-ISMS-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">06</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">ISMS Policy</span>
+
+          <div class="policy-row">
+            <div class="policy-row-info">
+              <span class="policy-num">07</span>
+              <div class="policy-text">
+                <span class="policy-name">Product Safety Policy</span>
+              </div>
             </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20ISMS%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:14px 20px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              <span style="font-family:var(--mono);font-size:12px;color:var(--text-faint);">07</span>
-              <span style="font-size:14.5px;font-weight:600;color:var(--text);">Product Safety Policy</span>
-            </div>
-            <a href="mailto:sales@siechem.com?subject=Request%20for%20Product%20Safety%20Policy" style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;">Request a Copy →</a>
+            <button type="button" class="policy-view-btn" data-title="Product Safety Policy" data-src="/assets/company/policies/product-safety-policy.pdf" data-filename="Siechem-Product-Safety-Policy.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View
+            </button>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Same-Page PDF Modal -->
+  <div class="pdf-modal" id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="pdf-modal-dialog">
+      <div class="pdf-modal-bar">
+        <div class="pdf-modal-title-wrap">
+          <span class="pdf-modal-badge">PDF</span>
+          <h2 class="pdf-modal-title" id="pdf-modal-title">Policy Document</h2>
+        </div>
+        <div class="pdf-modal-actions">
+          <a id="pdf-modal-download" href="#" download class="pdf-modal-btn">Download</a>
+          <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener" class="pdf-modal-btn">New Tab</a>
+          <button type="button" id="pdf-modal-close" class="pdf-modal-btn pdf-modal-close" aria-label="Close PDF viewer">&times; Close</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe id="pdf-modal-frame" class="pdf-modal-frame" src="about:blank" title="Policy PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container">
@@ -206,6 +609,52 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var modal = document.getElementById('pdf-modal');
+      var frame = document.getElementById('pdf-modal-frame');
+      var titleEl = document.getElementById('pdf-modal-title');
+      var dlBtn = document.getElementById('pdf-modal-download');
+      var tabBtn = document.getElementById('pdf-modal-newtab');
+      var closeBtn = document.getElementById('pdf-modal-close');
+      var viewBtns = document.querySelectorAll('.policy-view-btn');
+
+      function openModal(title, src, filename) {
+        titleEl.textContent = title;
+        frame.src = src + '#view=FitH';
+        frame.title = title + ' PDF';
+        dlBtn.href = src;
+        dlBtn.setAttribute('download', filename);
+        tabBtn.href = src;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        frame.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(
+            btn.getAttribute('data-title'),
+            btn.getAttribute('data-src'),
+            btn.getAttribute('data-filename')
+          );
+        });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
   <script src="/nav-mobile.js"></script>
 </body>
