@@ -1,44 +1,473 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research & Development — Siechem</title>
-  <meta name="description" content="Govt. of India recognised R&amp;D centre specialising in E-Beam crosslinking, polymer compounding, and new material formulations.">
+  <title>Research &amp; Development — Siechem</title>
+  <meta name="description" content="Govt. of India (DSIR) recognised R&amp;D centre specialising in E-Beam crosslinking, polymer compounding, and custom cable formulations.">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    .stub-hero {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      padding: 80px 0 60px;
+    .page-hero-content.single .page-lede {
+      max-width: none;
     }
-    .stub-coming {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 80px 24px;
+
+    .rd-band {
+      padding: 48px 0;
+    }
+
+    .rd-band-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rd-section-head {
+      margin-bottom: 26px;
+    }
+
+    .rd-section-head h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .rd-section-head p {
+      font-size: var(--fs-base);
+      color: #2B303A;
+      max-width: none;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ── KPI Strip ── */
+    .rd-kpi-band {
+      padding: 32px 0 0;
+    }
+
+    .rd-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
-    .stub-coming-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-soft);
+
+    .rd-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .rd-kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .rd-kpi-val {
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .rd-kpi-lbl {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    /* ── Overview Split ── */
+    .rd-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .rd-prose p {
+      font-size: var(--fs-base);
+      line-height: 1.68;
+      color: #2B303A;
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .rd-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .rd-credentials-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .rd-cred-head {
+      padding: 18px 22px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rd-cred-kicker {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .rd-cred-head h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .rd-cred-list {
+      padding: 8px 22px;
+    }
+
+    .rd-cred-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rd-cred-item:last-child {
+      border-bottom: none;
+    }
+
+    .rd-cred-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .rd-cred-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .rd-cred-desc {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 3px;
+    }
+
+    /* ── 3 Research Priority Cards ── */
+    .rd-focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .rd-focus-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .rd-focus-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .rd-focus-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .rd-focus-card h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
       margin-bottom: 8px;
     }
-    .stub-coming h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .stub-coming p { font-size: 15px; color: var(--text-muted); max-width: 480px; line-height: 1.65; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
+
+    .rd-focus-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: none;
+      margin: 0;
+    }
+
+    /* ── 4x2 Performance Engineering Matrix ── */
+    .rd-prop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .rd-prop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+    }
+
+    .rd-prop-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-1px);
+    }
+
+    .rd-prop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .rd-prop-num {
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+    }
+
+    .rd-prop-card h3 {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .rd-prop-card p {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: none;
+      margin: 0;
+    }
+
+    .rd-callout {
+      margin-top: 22px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 22px;
+    }
+
+    .rd-callout p {
+      font-size: var(--fs-base);
+      color: #2B303A;
+      line-height: 1.65;
+      max-width: none;
+      margin: 0;
+    }
+
+    /* ── Technical Publications & White Papers ── */
+    .rd-pub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .rd-pub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .rd-pub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .rd-pub-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 3px 9px;
+      margin-bottom: 12px;
+    }
+
+    .rd-pub-card h3 {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .rd-pub-card p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .rd-pub-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .rd-pub-card:hover .rd-pub-link {
+      color: var(--accent);
+    }
+
+    /* ── Dark Bottom CTA ── */
+    .rd-cta-band {
+      background: var(--surface-dark);
+      color: #fff;
+      padding: 44px 0;
+    }
+
+    .rd-cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .rd-cta-text h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .rd-cta-text p {
+      font-size: var(--fs-base);
+      color: #9CA3AF;
+      max-width: none;
+      margin: 0;
+    }
+
+    .rd-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rd-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      border-radius: var(--radius);
+      transition: background 0.15s;
+    }
+
+    .rd-btn-primary:hover {
+      background: var(--accent-2);
+    }
+
+    .rd-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: transparent;
+      color: #fff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .rd-btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .rd-kpi-grid,
+      .rd-prop-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .rd-overview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rd-focus-grid,
+      .rd-pub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .rd-band {
+        padding: 36px 0;
+      }
+
+      .rd-kpi-grid,
+      .rd-focus-grid,
+      .rd-prop-grid,
+      .rd-pub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rd-cta-band {
+        padding: 36px 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -49,32 +478,84 @@
       <div class="nav-links">
         <a href="/siechem-redesign.html" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-        <div class="nav-company-menu">
-          <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+          <a href="/company/about.html" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/company/about.html" class="nav-company-item">About Us</a>
+              <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
+              <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
+              <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
+              <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
+              <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
+              <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
+              <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
+              <a href="/company/ppt.html" class="nav-company-item">PPT</a>
+              <a href="/company/policies.html" class="nav-company-item">Policies</a>
+              <a href="/company/csr.html" class="nav-company-item">CSR</a>
+              <a href="/company/careers.html" class="nav-company-item">Careers</a>
+              <a href="/company/events.html" class="nav-company-item">Events</a>
+              <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            </div>
           </div>
         </div>
-      </div>
         <a href="/products/products.html" class="nav-link">Products</a>
         <a href="/company/catalogues.html" class="nav-link">Catalogues</a>
         <a href="/company/certifications.html" class="nav-link">Certifications</a>
         <a href="/company/customers.html" class="nav-link">Customers</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Tech Support</a>
-        <a href="/tech-support/tech-support.html" class="nav-link">Resources</a>
+        <div class="nav-company-dropdown">
+          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu nav-company-menu-wide">
+            <div class="nav-company-grid-3">
+              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-company-dropdown">
+          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <div class="nav-company-menu">
+            <div class="nav-company-grid">
+              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+            </div>
+          </div>
+        </div>
         <a href="/company/contact.html" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
@@ -94,68 +575,330 @@
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-links">
       <div>
-      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-company-links" id="mob-co-links">
+          <a href="/company/about.html">About Us</a>
+          <a href="/company/mds-message.html">MD's Message</a>
+          <a href="/company/key-persons.html">Key Persons</a>
+          <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
+          <a href="/company/testing-facilities.html">Testing Facilities</a>
+          <a href="/company/research-development.html">Research &amp; Development</a>
+          <a href="/company/ethical-values.html">Ethical Values</a>
+          <a href="/company/mission-vision.html">Mission &amp; Vision</a>
+          <a href="/company/ppt.html">PPT</a>
+          <a href="/company/policies.html">Policies</a>
+          <a href="/company/csr.html">CSR</a>
+          <a href="/company/careers.html">Careers</a>
+          <a href="/company/events.html">Events</a>
+          <a href="/company/privacy-policy.html">Privacy Policy</a>
+        </div>
       </div>
-    </div>
       <a href="/products/products.html">Products</a>
       <a href="/company/catalogues.html">Catalogues</a>
       <a href="/company/certifications.html">Certifications</a>
       <a href="/company/customers.html">Customers</a>
-      <a href="/tech-support/tech-support.html">Tech Support</a>
-      <a href="/tech-support/tech-support.html">Resources</a>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-techsup-links" id="mob-ts-links">
+          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a>
+          <a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a>
+          <a href="/tech-support/ts-cable-handling.html">Cable Handling System</a>
+          <a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a>
+          <a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a>
+          <a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a>
+          <a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a>
+          <a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a>
+          <a href="/tech-support/ts-color-code.html">Color Code Chart</a>
+          <a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a>
+          <a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a>
+          <a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a>
+          <a href="/tech-support/ts-derating-factors.html">Derating Factors</a>
+          <a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a>
+          <a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a>
+          <a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a>
+          <a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a>
+          <a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a>
+          <a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a>
+          <a href="/tech-support/ts-publication.html">Publication</a>
+          <a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a>
+          <a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a>
+          <a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a>
+          <a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a>
+          <a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a>
+          <a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="mobile-resources-links" id="mob-res-links">
+          <a href="/resources/res-5s.html">5S</a>
+          <a href="/resources/res-awards.html">Awards / Recognition</a>
+          <a href="/resources/res-capabilities.html">Capabilities</a>
+          <a href="/resources/res-covid19.html">COVID-19</a>
+          <a href="/resources/res-cricket-teams.html">Cricket Teams</a>
+          <a href="/resources/res-customer-care.html">Customer Care</a>
+          <a href="/resources/res-customer-comments.html">Customer Comments</a>
+          <a href="/resources/res-green-technology.html">Green Technology</a>
+          <a href="/resources/res-metal-trend.html">Metal Trend</a>
+          <a href="/resources/res-part-number-index.html">Part Number Index</a>
+          <a href="/resources/res-reach.html">REACH</a>
+          <a href="/resources/res-rohs.html">RoHS</a>
+          <a href="/resources/res-siechem-erp.html">Siechem ERP</a>
+          <a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+        </div>
+      </div>
       <a href="/company/contact.html">Contact Us</a>
     </div>
   </div>
 
-  <section class="stub-hero">
+  <!-- 1. Page Hero -->
+  <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Research & Development</span></div>
-      <div style="max-width: 680px; margin-top: 24px;">
-        <div class="eyebrow">Innovation</div>
-        <h1 class="page-title" style="font-size: clamp(30px, 4.5vw, 52px);">Research & Development</h1>
-        <p class="page-lede">Govt. of India recognised R&amp;D centre specialising in E-Beam crosslinking, polymer compounding, and new material formulations.</p>
+      <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><a href="/company/about.html">Company</a><span class="breadcrumb-sep"></span><span>Research &amp; Development</span></div>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Innovation</div>
+          <h1 class="page-title">Research &amp; Development</h1>
+          <p class="page-lede">Govt. of India (DSIR) recognised R&amp;D centre specialising in E-Beam crosslinking, polymer compounding, and next-generation cable formulations.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section-padding">
+  <!-- 2. Top KPI Strip -->
+  <section class="rd-kpi-band">
     <div class="container">
-      <div style="max-width: 800px;">
+      <div class="rd-kpi-grid fade-up">
+        <div class="rd-kpi-card">
+          <div class="rd-kpi-val">5%</div>
+          <div class="rd-kpi-lbl">Of annual revenue reinvested in R&amp;D projects</div>
+        </div>
+        <div class="rd-kpi-card">
+          <div class="rd-kpi-val">23M+</div>
+          <div class="rd-kpi-lbl">Specialty wire &amp; cable part numbers developed</div>
+        </div>
+        <div class="rd-kpi-card">
+          <div class="rd-kpi-val">34 Segments</div>
+          <div class="rd-kpi-lbl">Industrial, EV, aerospace, defence &amp; energy markets</div>
+        </div>
+        <div class="rd-kpi-card">
+          <div class="rd-kpi-val">DSIR</div>
+          <div class="rd-kpi-lbl">Recognised by Ministry of Science &amp; Technology, Govt. of India</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Siechem&rsquo;s commitment to customer-centric R&amp;D distinguishes it within the industry. As a global leader in innovation in specialty wires, cables, and accessories, we bring together highly qualified PhDs, engineers, researchers, and technicians across our research centers.</p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--text-muted);margin-bottom:18px;">Their efforts are focused on core priorities: continuously enhancing safety and reliability, improving operational efficiency through digital platforms, and supporting the development of environmentally friendly, sustainable solutions that are ethically and morally responsible.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:32px;">
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">5%</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">of annual revenue invested in R&amp;D</div>
+  <!-- 3. R&D Overview & Credentials Split -->
+  <section class="rd-band">
+    <div class="container">
+      <div class="rd-overview-grid fade-up">
+        <div class="rd-prose">
+          <div class="rd-section-head">
+            <div class="eyebrow">Customer-Centric Innovation</div>
+            <h2>Recognised Excellence in Specialty Cable Research</h2>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">23M+</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">part numbers developed</div>
+          <p>Siechem&rsquo;s in-house Research &amp; Development facility is officially recognised by the <strong>Department of Scientific and Industrial Research (DSIR), Ministry of Science &amp; Technology, Government of India</strong>&mdash;one of the most prestigious approvals the company has earned.</p>
+          <p>Our commitment to customer-centric R&amp;D distinguishes Siechem across the global specialty wire and cable industry. Manned by highly qualified PhDs, experienced technocrats, young engineers, researchers, and technicians, the R&amp;D team has developed more than 23 million part numbers spanning 34 market segments, registered multiple patents, and published peer-reviewed technical papers.</p>
+          <p>With approximately 5% of annual revenue dedicated directly to R&amp;D initiatives, our research centres maintain an active pipeline of custom development projects&mdash;continuously advancing polymer compounding, electron-beam (E-Beam) crosslinking, eco-friendly material alternatives, and process optimization without compromising quality, environmental, or safety standards.</p>
+        </div>
+
+        <aside class="rd-credentials-card">
+          <div class="rd-cred-head">
+            <div class="rd-cred-kicker">R&amp;D Highlights</div>
+            <h3>Key Innovation Strengths</h3>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">34</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">market segments covered</div>
+          <div class="rd-cred-list">
+            <div class="rd-cred-item">
+              <span class="rd-cred-dot" aria-hidden="true"></span>
+              <div>
+                <div class="rd-cred-title">Govt. of India DSIR Recognition</div>
+                <div class="rd-cred-desc">Accredited by the Ministry of Science &amp; Technology for in-house industrial R&amp;D excellence.</div>
+              </div>
+            </div>
+            <div class="rd-cred-item">
+              <span class="rd-cred-dot" aria-hidden="true"></span>
+              <div>
+                <div class="rd-cred-title">Patents &amp; Published Research</div>
+                <div class="rd-cred-desc">Multiple registered patents and technical papers advancing cable material science and longevity.</div>
+              </div>
+            </div>
+            <div class="rd-cred-item">
+              <span class="rd-cred-dot" aria-hidden="true"></span>
+              <div>
+                <div class="rd-cred-title">In-House Compounding &amp; E-Beam</div>
+                <div class="rd-cred-desc">Custom insulating, sheathing, and jacketing compounds engineered alongside in-house E-Beam irradiation.</div>
+              </div>
+            </div>
+            <div class="rd-cred-item">
+              <span class="rd-cred-dot" aria-hidden="true"></span>
+              <div>
+                <div class="rd-cred-title">Independent R&amp;D Laboratory</div>
+                <div class="rd-cred-desc">Dedicated analytical and qualification facilities operating independently alongside Quality Control.</div>
+              </div>
+            </div>
           </div>
-          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:20px;">
-            <div style="font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;">DSIR</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5;">recognized by Ministry of Science &amp; Technology</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Core Research Priorities -->
+  <section class="rd-band rd-band-soft">
+    <div class="container">
+      <div class="rd-section-head fade-up">
+        <div class="eyebrow">Strategic Pillars</div>
+        <h2>Core Research &amp; Engineering Priorities</h2>
+        <p>Every R&amp;D project is guided by three interconnected commitments across product design, manufacturing, and sustainability.</p>
+      </div>
+
+      <div class="rd-focus-grid fade-up">
+        <div class="rd-focus-card">
+          <div class="rd-focus-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           </div>
+          <h3>Safety &amp; Reliability</h3>
+          <p>Continuously enhancing cable safety, fire retardancy, electrical performance, and long-term operational reliability for mission-critical aerospace, defence, EV, solar, and industrial systems.</p>
+        </div>
+
+        <div class="rd-focus-card">
+          <div class="rd-focus-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><path d="M12 10v6"/><path d="M9 13l3-3 3 3"/></svg>
+          </div>
+          <h3>Green Materials &amp; Sustainability</h3>
+          <p>Developing environmentally friendly alternate materials, halogen-free formulations, and cleaner processes that reduce emissions and pollution while maintaining ethical and moral responsibility.</p>
+        </div>
+
+        <div class="rd-focus-card">
+          <div class="rd-focus-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 10h2l2-3 2 6 2-3h2"/></svg>
+          </div>
+          <h3>Digital Efficiency &amp; Process Optimization</h3>
+          <p>Improving operational efficiency through digital engineering platforms and continuous process optimization&mdash;accelerating custom prototyping from concept to full-scale manufacturing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Customer-Specific Performance Engineering Matrix -->
+  <section class="rd-band">
+    <div class="container">
+      <div class="rd-section-head fade-up">
+        <div class="eyebrow">Custom Cable Engineering</div>
+        <h2>Performance Properties Engineered for Demanding Environments</h2>
+        <p>Siechem&rsquo;s R&amp;D team develops customer-specific wires and cables engineered to <strong>reduce weight</strong>, <strong>improve flexibility</strong>, and enhance performance across eight critical resistance domains:</p>
+      </div>
+
+      <div class="rd-prop-grid fade-up">
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">01</span></div>
+          <h3>Oil Resistance</h3>
+          <p>Compounds engineered to resist mineral oils, hydraulic fluids, and industrial lubricants without swelling or degradation.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">02</span></div>
+          <h3>Chemical Resistance</h3>
+          <p>Protection against acids, alkalis, fuels, and aggressive industrial solvents in petrochemical and process plants.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">03</span></div>
+          <h3>UV Resistance</h3>
+          <p>Weather-stabilised jacketing built for decades of outdoor exposure in solar PV, wind energy, and transit installations.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">04</span></div>
+          <h3>Ozone Resistance</h3>
+          <p>Crosslinked elastomeric and polymer insulations resisting surface cracking in high-voltage and outdoor environments.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">05</span></div>
+          <h3>Electrical Performance</h3>
+          <p>High dielectric strength, stable insulation resistance, and low loss performance across power, data, and signal lines.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">06</span></div>
+          <h3>Mechanical Durability</h3>
+          <p>Superior tensile strength, abrasion resistance, cut-through protection, and high-cycle flex endurance with reduced weight.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">07</span></div>
+          <h3>Thermal Endurance</h3>
+          <p>Wide operating temperature stability from sub-zero conditions to elevated thermal ratings via E-Beam crosslinking.</p>
+        </div>
+
+        <div class="rd-prop-card">
+          <div class="rd-prop-top"><span class="rd-prop-num">08</span></div>
+          <h3>Fire Resistance</h3>
+          <p>Flame-retardant, low-smoke, zero-halogen (LSZH) and fire-survival designs meeting stringent transit and safety norms.</p>
+        </div>
+      </div>
+
+      <div class="rd-callout fade-up">
+        <p>Every customised cable formulation is engineered to balance <strong>weight reduction</strong>, <strong>enhanced flexibility</strong>, and <strong>multi-hazard durability</strong>&mdash;strictly upholding international quality, environmental, and safety standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. White Papers & Technical Publications -->
+  <section class="rd-band rd-band-soft">
+    <div class="container">
+      <div class="rd-section-head fade-up">
+        <div class="eyebrow">Published Knowledge</div>
+        <h2>White Papers &amp; Technical Publications</h2>
+        <p>Explore technical research and engineering insights published by Siechem&rsquo;s R&amp;D team.</p>
+      </div>
+
+      <div class="rd-pub-grid fade-up">
+        <a href="/tech-support/ts-wp-ebeam.html" class="rd-pub-card">
+          <span class="rd-pub-tag">White Paper</span>
+          <h3>Electron-Beam Crosslinking</h3>
+          <p>How electron-beam irradiation transforms polymer molecular structures to elevate thermal rating, mechanical toughness, and chemical resistance.</p>
+          <span class="rd-pub-link">Read White Paper
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+
+        <a href="/tech-support/ts-wp-ageing.html" class="rd-pub-card">
+          <span class="rd-pub-tag">White Paper</span>
+          <h3>Accelerated Ageing &amp; Cable Life</h3>
+          <p>Methodology for predicting long-term wire and cable service life through Arrhenius thermal ageing and laboratory endurance testing.</p>
+          <span class="rd-pub-link">Read White Paper
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+
+        <a href="/tech-support/ts-publication.html" class="rd-pub-card">
+          <span class="rd-pub-tag">Research Archive</span>
+          <h3>Technical Publications</h3>
+          <p>Browse Siechem&rsquo;s technical papers and industry publications covering specialty cable design, materials, and qualification standards.</p>
+          <span class="rd-pub-link">View Publications
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Dark Bottom CTA -->
+  <section class="rd-cta-band">
+    <div class="container">
+      <div class="rd-cta-inner">
+        <div class="rd-cta-text">
+          <h2>Have a Custom Cable or Material Requirement?</h2>
+          <p>Partner directly with our DSIR-recognised R&amp;D team to engineer a tailored wire or cable solution for your application.</p>
+        </div>
+        <div class="rd-cta-actions">
+          <a href="/company/contact.html" class="rd-btn-primary">Request Custom Design
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="/company/testing-facilities.html" class="rd-btn-ghost">Testing Facilities</a>
+          <a href="/company/manufacturing-facility.html" class="rd-btn-ghost">Manufacturing Facility</a>
         </div>
       </div>
     </div>
@@ -170,7 +913,7 @@
         <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about.html">About</a></li><li><a href="/company/certifications.html">Certifications</a></li><li><a href="/company/customers.html">Customers</a></li><li><a href="/company/contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
       </div>
-      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000 sq.ft</span></div>
+      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd. | <a href="/company/privacy-policy.html">Privacy Policy</a></span><span>Established 2002 · 100,000 sq.ft</span></div>
     </div>
   </footer>
 

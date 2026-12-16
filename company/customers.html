@@ -1,4 +1,4 @@
-﻿<!--
+<!--
   FILE: /company/customers.html
 
   PURPOSE:
@@ -47,7 +47,7 @@
   <link rel="canonical" href="https://siechem.vercel.app/company/customers.html">
   <link rel="stylesheet" href="/theme.css">
   <style>
-    /* ── Industry Verticals — Tab + Panel ── */
+    /* -- Industry Verticals � Tab + Panel -- */
     .ind-layout {
       display: grid;
       grid-template-columns: 260px 1fr;
@@ -86,7 +86,7 @@
       border-bottom: 1px solid var(--border);
       transition: background 0.15s;
       color: var(--text-muted);
-      font-size: 13.5px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       white-space: nowrap;
     }
@@ -121,32 +121,32 @@
     @media (max-width: 640px) { .ind-panel { padding: 24px; gap: 20px; } }
 
     .ind-panel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .ind-panel-title { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
-    .ind-panel-sub { font-size: 14px; color: var(--text-muted); line-height: 1.6; max-width: 520px; }
+    .ind-panel-title { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .ind-panel-sub { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6; max-width: 520px; }
     .ind-big-count {
-      font-size: 56px; font-weight: 900; letter-spacing: -2px;
+      font-size: var(--fs-display); font-weight: 900; letter-spacing: -2px;
       color: var(--accent); line-height: 1;
       font-family: var(--mono);
       flex-shrink: 0;
     }
-    .ind-big-label { font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-top: 4px; }
+    .ind-big-label { font-size: var(--fs-xs); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-top: 4px; }
 
     .ind-panel-divider { height: 1px; background: var(--border); }
 
     .ind-specs-row { display: flex; gap: 32px; flex-wrap: wrap; }
     .ind-spec { display: flex; flex-direction: column; gap: 3px; }
-    .ind-spec-label { font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
-    .ind-spec-value { font-size: 15px; font-weight: 700; color: var(--text); }
+    .ind-spec-label { font-size: var(--fs-xs); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+    .ind-spec-value { font-size: var(--fs-base); font-weight: 700; color: var(--text); }
 
     .ind-clients-wrap { display: flex; flex-direction: column; gap: 10px; }
-    .ind-clients-label { font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+    .ind-clients-label { font-size: var(--fs-xs); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
     .ind-clients-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .ind-client-pill {
       padding: 5px 14px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius:0;
-      font-size: 12.5px;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -157,7 +157,7 @@
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius:0;
-      font-size: 12px;
+      font-size: var(--fs-xs);
       font-weight: 600;
       font-family: var(--mono);
       color: var(--text-muted);
@@ -214,25 +214,25 @@
       border: 1px solid var(--accent-border);
       border-radius:0;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: var(--accent-2);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
-    .case-card h3 { font-size:20px; font-weight:700; letter-spacing:-0.3px; margin-bottom:8px; }
-    .case-card .client { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; font-style: italic; }
+    .case-card h3 { font-size:var(--fs-h3); font-weight:700; letter-spacing:-0.3px; margin-bottom:8px; }
+    .case-card .client { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: 18px; font-style: italic; }
     .case-card .case-stats { display:flex; gap:24px; flex-wrap:wrap; padding-top:18px; border-top:1px solid var(--border); }
     @media (max-width: 640px) {
       .case-card { padding: 20px; border-radius:0; }
-      .case-card h3 { font-size: 17px; }
+      .case-card h3 { font-size: var(--fs-lede); }
       .case-card .case-stats { gap: 16px; }
       .ind-panel { padding: 18px; gap: 16px; }
     }
     @media (max-width: 480px) {
       .case-card { padding: 16px; }
-      .ind-tab { padding: 12px 14px; font-size: 13px; }
+      .ind-tab { padding: 12px 14px; font-size: var(--fs-sm); }
     }
 
     .map-wrap {
@@ -244,12 +244,6 @@
       overflow: hidden;
     }
     .map-svg { width:100%; height:auto; max-height: 480px; opacity: 0.85; }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
   </style>
   <style>
     /* .page-hero's border-bottom is a global theme.css rule (used sitewide),
@@ -408,7 +402,7 @@
       <div class="page-hero-content">
         <div class="fade-up">
           <div class="eyebrow">Who We Serve</div>
-          <h1 class="page-title">When It<br/>Has to <em>Work,</em><br/>They Choose Siechem.</h1>
+          <h1 class="page-title">When It Has to <em>Work,</em> They Choose Siechem.</h1>
           <p class="page-lede">Tier-1 OEMs across aerospace, defence, automotive, marine, railway and renewable energy specify Siechem because failure isn't on the table. Over 50 countries. 2,000+ active customers. Confidentiality always respected.</p>
         </div>
         <div class="fade-up fade-up-2">
@@ -556,7 +550,7 @@
         <div id="ind-aero" class="ind-panel active" role="tabpanel">
           <div class="ind-big-count">14</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Aerospace &amp; Defence</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Aerospace &amp; Defence</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">HAL, BEL, BHEL, DRDO labs, ISRO contractors and MoD-empanelled defence OEMs trust our MIL-Spec wire for airframes, avionics racks, ground support equipment and missile systems.</p>
           </div>
           <div class="ind-specs-row">
@@ -578,7 +572,7 @@
         <div id="ind-auto" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">240+</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Automotive &amp; EV</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Automotive &amp; EV</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Tier-1 OEMs across passenger, commercial and electric vehicle segments. High-temperature wire for ICE, battery management harnesses for EV, and wire harness supply for Tier-2 vendors.</p>
           </div>
           <div class="ind-specs-row">
@@ -600,7 +594,7 @@
         <div id="ind-renew" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">85+</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Renewable Energy</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Renewable Energy</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Solar EPCs, wind turbine OEMs and energy storage system integrators rely on our TÜV-certified solar DC cable for utility-scale farms, rooftop installations and off-grid hybrid systems.</p>
           </div>
           <div class="ind-specs-row">
@@ -621,7 +615,7 @@
         <div id="ind-marine" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">38</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Marine &amp; Offshore</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Marine &amp; Offshore</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Naval shipyards, offshore platform contractors and marine equipment OEMs require IEC 60092 and DNV-GL approved shipboard cables for power, control and communication across vessel types.</p>
           </div>
           <div class="ind-specs-row">
@@ -641,7 +635,7 @@
         <div id="ind-rail" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">22</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Railway &amp; Metro</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Railway &amp; Metro</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Rolling stock OEMs, signalling contractors and metro construction projects specify our EN 45545-2 fire-rated rolling stock cables, signalling quads and track-side power cables.</p>
           </div>
           <div class="ind-specs-row">
@@ -662,7 +656,7 @@
         <div id="ind-oil" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">45</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Oil &amp; Gas</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Oil &amp; Gas</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Petrochemical EPCs, refinery contractors and hazardous area instrumentation teams rely on our BS 5308 instrumentation cables, ATEX-compliant designs and armoured fire-resistant variants.</p>
           </div>
           <div class="ind-specs-row">
@@ -683,7 +677,7 @@
         <div id="ind-build" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">600+</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Building &amp; Infrastructure</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Building &amp; Infrastructure</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Real estate developers, commercial contractors and data centre construction firms choose our fire-survival, low-smoke zero-halogen building wires and structured cabling solutions.</p>
           </div>
           <div class="ind-specs-row">
@@ -704,7 +698,7 @@
         <div id="ind-indus" class="ind-panel" role="tabpanel">
           <div class="ind-big-count">950+</div>
           <div>
-            <h3 style="font-size:1.35rem;font-weight:700;margin:0 0 8px">Industrial Control &amp; Automation</h3>
+            <h3 style="font-size:var(--fs-h3);font-weight:700;margin:0 0 8px">Industrial Control &amp; Automation</h3>
             <p style="color:var(--text-muted);line-height:1.7;margin:0">Process plant integrators, machine tool OEMs and robotics manufacturers depend on our flexible control cables, screened instrumentation cables and PROFIBUS-certified communication cables.</p>
           </div>
           <div class="ind-specs-row">
@@ -739,7 +733,7 @@
           <span class="industry-tag">Aerospace</span>
           <h3>Custom MIL-DTL-16878/4 for ISRO satellite harness</h3>
           <p class="client">— Lead supplier, geostationary communications satellite program · 2023</p>
-          <p style="font-size:14px; color:var(--text-muted); line-height:1.7;">Developed silver-plated copper, PTFE-insulated, 26 AWG hi-flex wiring in 8 strict color codes for satellite electrical assembly. Vacuum-baked, EOL outgassing &lt;1% TML. Delivered 12 km within 90 days.</p>
+          <p style="font-size:var(--fs-sm); color:var(--text-muted); line-height:1.7;">Developed silver-plated copper, PTFE-insulated, 26 AWG hi-flex wiring in 8 strict color codes for satellite electrical assembly. Vacuum-baked, EOL outgassing &lt;1% TML. Delivered 12 km within 90 days.</p>
           <div class="case-stats">
             <div class="spec"><span class="spec-label">Spec</span><span class="spec-value">M16878/4</span></div>
             <div class="spec"><span class="spec-label">Lead Time</span><span class="spec-value">90 <span class="unit">days</span></span></div>
@@ -750,7 +744,7 @@
           <span class="industry-tag">Solar EPC</span>
           <h3>500 MW utility-scale solar installation in Rajasthan</h3>
           <p class="client">— Top-3 Indian renewable energy developer · 2024</p>
-          <p style="font-size:14px; color:var(--text-muted); line-height:1.7;">Solar DC cable to TUV 2PfG 1169 in 6 mm² and 10 mm² sections. UV-stabilised for desert ambient of 55 °C. 1,200 km total delivered over 6 months. Zero field failures in first 18 months of operation.</p>
+          <p style="font-size:var(--fs-sm); color:var(--text-muted); line-height:1.7;">Solar DC cable to TUV 2PfG 1169 in 6 mm² and 10 mm² sections. UV-stabilised for desert ambient of 55 °C. 1,200 km total delivered over 6 months. Zero field failures in first 18 months of operation.</p>
           <div class="case-stats">
             <div class="spec"><span class="spec-label">Volume</span><span class="spec-value">1,200 <span class="unit">km</span></span></div>
             <div class="spec"><span class="spec-label">Capacity</span><span class="spec-value">500 <span class="unit">MW</span></span></div>
@@ -761,7 +755,7 @@
           <span class="industry-tag">Automotive EV</span>
           <h3>800V battery interconnect for premium EV platform</h3>
           <p class="client">— Tier-1 European auto OEM (under NDA) · 2024</p>
-          <p style="font-size:14px; color:var(--text-muted); line-height:1.7;">Custom 50/70 mm² flexible battery wire to LV216-2 spec. High-voltage 800V rated, electron-beam crosslinked silicone insulation. Survives 150,000 km flex cycle test with no measurable property degradation.</p>
+          <p style="font-size:var(--fs-sm); color:var(--text-muted); line-height:1.7;">Custom 50/70 mm² flexible battery wire to LV216-2 spec. High-voltage 800V rated, electron-beam crosslinked silicone insulation. Survives 150,000 km flex cycle test with no measurable property degradation.</p>
           <div class="case-stats">
             <div class="spec"><span class="spec-label">Spec</span><span class="spec-value">LV216-2</span></div>
             <div class="spec"><span class="spec-label">Voltage</span><span class="spec-value">800<span class="unit">V</span></span></div>
@@ -772,7 +766,7 @@
           <span class="industry-tag">Railway Metro</span>
           <h3>Chennai Metro Phase II — rolling stock wiring</h3>
           <p class="client">— Alstom Transport · 2022–2024</p>
-          <p style="font-size:14px; color:var(--text-muted); line-height:1.7;">Full EN 45545-2 HL3 fire-rated wiring package for 78 metro coaches. LSZH compounds, fire-survival circuits, signalling quad cables. Multi-year framework agreement with continuous on-site QA.</p>
+          <p style="font-size:var(--fs-sm); color:var(--text-muted); line-height:1.7;">Full EN 45545-2 HL3 fire-rated wiring package for 78 metro coaches. LSZH compounds, fire-survival circuits, signalling quad cables. Multi-year framework agreement with continuous on-site QA.</p>
           <div class="case-stats">
             <div class="spec"><span class="spec-label">Coaches</span><span class="spec-value">78</span></div>
             <div class="spec"><span class="spec-label">Fire Rating</span><span class="spec-value">HL3</span></div>
@@ -859,7 +853,7 @@
         <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about.html">About</a></li><li><a href="/company/certifications.html">Certifications</a></li><li><a href="/company/customers.html">Customers</a></li><li><a href="/company/contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
       </div>
-      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000 sq.ft</span></div>
+      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd. | <a href="/company/privacy-policy.html">Privacy Policy</a></span><span>Established 2002 · 100,000 sq.ft</span></div>
     </div>
   </footer>
 

@@ -75,16 +75,16 @@
       display: flex; align-items: center; justify-content: center;
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--accent-2);
       margin-bottom: 18px;
       text-align: center;
       line-height: 1.1;
     }
-    .cert-card h3 { font-size:16px; font-weight:700; margin-bottom:6px; letter-spacing:-0.2px; }
-    .cert-card .scope { font-size:11.5px; font-family:var(--mono); color:var(--accent-2); letter-spacing:0.04em; text-transform:uppercase; margin-bottom:12px; }
-    .cert-card p { font-size:13.5px; color:var(--text-muted); line-height:1.6; margin-bottom:12px; }
-    .cert-card .meta { font-size:11.5px; color:var(--text-faint); font-family:var(--mono); padding-top:12px; border-top:1px solid var(--border); }
+    .cert-card h3 { font-size:var(--fs-base); font-weight:700; margin-bottom:6px; letter-spacing:-0.2px; }
+    .cert-card .scope { font-size:var(--fs-xs); font-family:var(--mono); color:var(--accent-2); letter-spacing:0.04em; text-transform:uppercase; margin-bottom:12px; }
+    .cert-card p { font-size:var(--fs-sm); color:var(--text-muted); line-height:1.6; margin-bottom:12px; }
+    .cert-card .meta { font-size:var(--fs-xs); color:var(--text-faint); font-family:var(--mono); padding-top:12px; border-top:1px solid var(--border); }
 
     .approvals-grid {
       display: grid;
@@ -133,8 +133,8 @@
       box-shadow: 0 10px 28px rgba(0,0,0,0.09); background: var(--bg-card-hover); border-color: var(--accent-border);}
     @media (max-width: 640px) {
       .cert-card { padding: 18px; }
-      .cert-card .badge { width: 44px; height: 44px; font-size: 11px; margin-bottom: 14px; }
-      .cert-card h3 { font-size: 15px; }
+      .cert-card .badge { width: 44px; height: 44px; font-size: var(--fs-xs); margin-bottom: 14px; }
+      .cert-card h3 { font-size: var(--fs-base); }
       .compliance-band { padding: 22px 18px; border-radius:0; gap: 20px; }
       .approvals-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
       .approval-logo { padding: 12px 10px; min-height: 64px; }
@@ -143,12 +143,6 @@
     @media (max-width: 480px) {
       .approvals-grid { grid-template-columns: repeat(3, 1fr); }
     }
-  </style>
-  <style>
-    /* Left-align page content instead of centering it in the viewport --
-       matches the layout the client set on the Careers hero. */
-    .container { margin-left: 84px; margin-right: auto; }
-    @media (max-width: 980px) { .container { margin-left: auto; } }
   </style>
   <style>
     /* .page-hero's border-bottom is a global theme.css rule (used sitewide),
@@ -307,7 +301,7 @@
       <div class="page-hero-content">
         <div class="fade-up">
           <div class="eyebrow">Compliance &amp; Quality</div>
-          <h1 class="page-title">Certified by<br/>the <em>People</em><br/>Who Set the Bar.</h1>
+          <h1 class="page-title">Certified by the <em>People</em> Who Set the Bar.</h1>
           <p class="page-lede">Every product line is third-party tested and certified to the standards your project specifies. Full documentation available on request — datasheets, test reports, declarations of conformity.</p>
         </div>
         <div class="fade-up fade-up-2">
@@ -418,7 +412,7 @@
     <div class="container">
       <div class="compliance-band">
         <div>
-          <h3 style="font-size:26px; font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:10px;">Need a document?</h3>
+          <h3 style="font-size:var(--fs-h2); font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:10px;">Need a document?</h3>
           <p style="color:var(--text-muted);">All certificates, declarations, test reports and type-approval documents are available on request — usually within one business day.</p>
         </div>
         <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end;">
@@ -440,7 +434,7 @@
         <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about.html">About</a></li><li><a href="/company/certifications.html">Certifications</a></li><li><a href="/company/customers.html">Customers</a></li><li><a href="/company/contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
       </div>
-      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000 sq.ft</span></div>
+      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd. | <a href="/company/privacy-policy.html">Privacy Policy</a></span><span>Established 2002 · 100,000 sq.ft</span></div>
     </div>
   </footer>
 
