@@ -10770,79 +10770,6 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxhecd1d-3d.png?v=1796897461600"
     },
     {
-      "id": "new-mxnavv7w",
-      "family": "automotive",
-      "name": "Coaxial 105 50 2DS",
-      "headers": [
-        "Part Number",
-        "Conductor Construction — Nominal Cross- Section",
-        "No. of Strands",
-        "Diameter of Single wire max.",
-        "Conductor Diameter \nMin / Max",
-        "Screen Max.",
-        "Outersheath wall thickness Min.",
-        "Overall Diameter \nMin / Max",
-        "Weight Approx.",
-        "Max. Conductor Resistance at 20° C",
-        "Standard Length*"
-      ],
-      "rows": [
-        [
-          "",
-          "mm²",
-          "Nos.",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "kg/km",
-          "Ω/km",
-          "mtrs"
-        ],
-        [
-          "D23396XXYY",
-          "0.40",
-          "7",
-          "0.28",
-          "2.0 / 2.2",
-          "0.16",
-          "0.28",
-          "4.0 / 4.4",
-          "42",
-          "48.6",
-          "500"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Coaxial design for minimal interference",
-          "RoHS",
-          "High-frequency support",
-          "Durable construction",
-          "Low signal loss",
-          "Compatible with various devices",
-          "Available in different lengths"
-        ],
-        "technical": [
-          "Temperature range : -40°C to +105°C",
-          "Characteristic Impedance : 50 ± 3Ω"
-        ],
-        "application": [
-          "Coaxial cables commonly used due to shielding and low signal loss",
-          "Used to transmit RF signal between antenna and receiver / transmitter"
-        ],
-        "construction": [
-          "Conductor : Tinned Copper Conductor Cu ETP1 EN 13602",
-          "Insulation : Polypropylene Foamed - White",
-          "Braid : ATC",
-          "Outer sheath : Polyvinyl chloride (PVC) - Black"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w.png?v=1797310081785",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w-3d.png?v=1797310096103"
-    },
-    {
       "id": "new-mxo85z5g",
       "family": "automotive",
       "name": "Coaxial 105 50 20G",
@@ -11156,6 +11083,59 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxoag7ca.png?v=1797314183582",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxoag7ca-3d.png?v=1797314190016"
+    },
+    {
+      "id": "new-mxsm998g",
+      "family": "automotive",
+      "name": "New Type",
+      "headers": [
+        "S.No",
+        "Type",
+        "Conductor",
+        "Insulation",
+        "Spec",
+        "Temp. Range"
+      ],
+      "rows": [],
+      "info": {
+        "frequencyTable": {
+          "rows": [
+            {
+              "title": "Frequency (GHz)",
+              "values": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "title": "Min. Attenuation (dB/100m)",
+              "values": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "title": "",
+              "values": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "new-mxoayaxu",
@@ -55870,7 +55850,33 @@
           "Core Identification : White",
           "Braid : Al foil with ATC Braid",
           "Outer sheath : Polyvinyl chloride - Black"
-        ]
+        ],
+        "frequencyTable": {
+          "rows": [
+            {
+              "title": "Frequency (GHz)",
+              "values": [
+                "0.05",
+                "0.1",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "title": "Max. Attenuation (dB/100m)",
+              "values": [
+                "12.9",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxn4dmuh.png?v=1797243589361",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxn4dmuh-3d.png?v=1797243600311"
@@ -57052,6 +57058,79 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8.png?v=1796717173057",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8-3d.png?v=1796717175572"
+    },
+    {
+      "id": "new-mxnavv7w",
+      "family": "automotive",
+      "name": "Coaxial 105 50 2DS",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMin / Max",
+        "Screen Max.",
+        "Outersheath wall thickness Min.",
+        "Overall Diameter \nMin / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D23396XXYY",
+          "0.40",
+          "7",
+          "0.28",
+          "2.0 / 2.2",
+          "0.16",
+          "0.28",
+          "4.0 / 4.4",
+          "42",
+          "48.6",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Coaxial design for minimal interference",
+          "RoHS",
+          "High-frequency support",
+          "Durable construction",
+          "Low signal loss",
+          "Compatible with various devices",
+          "Available in different lengths"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C",
+          "Characteristic Impedance : 50 ± 3Ω"
+        ],
+        "application": [
+          "Coaxial cables commonly used due to shielding and low signal loss",
+          "Used to transmit RF signal between antenna and receiver / transmitter"
+        ],
+        "construction": [
+          "Conductor : Tinned Copper Conductor Cu ETP1 EN 13602",
+          "Insulation : Polypropylene Foamed - White",
+          "Braid : ATC",
+          "Outer sheath : Polyvinyl chloride (PVC) - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w.png?v=1797310081785",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w-3d.png?v=1797310096103"
     },
     {
       "id": "4aafd0241b",
