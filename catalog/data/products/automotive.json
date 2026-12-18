@@ -10770,142 +10770,6 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxhecd1d-3d.png?v=1796897461600"
     },
     {
-      "id": "new-mxeed1s8",
-      "family": "automotive",
-      "name": "G3ZH",
-      "headers": [
-        "Part Number",
-        "Conductor Construction — Nominal Cross- Section",
-        "No. of Strands",
-        "Diameter of Single wire max.",
-        "Conductor Diameter Nom.",
-        "Insulation Wall Thickness Nom.",
-        "Core Diameter Min. / Max.",
-        "Weight Approx.",
-        "Max. Conductor Resistance at 20° C",
-        "Current Carrying Capacity",
-        "Standard Length*"
-      ],
-      "rows": [
-        [
-          "",
-          "mm²",
-          "Nos.",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "kg/km",
-          "Ω/km",
-          "Amps",
-          "mtrs"
-        ],
-        [
-          "D20627XX",
-          "10.00",
-          "80",
-          "0.41",
-          "4.5",
-          "0.48",
-          "5.3 / 6.0",
-          "107",
-          "1.91",
-          "109",
-          "500"
-        ],
-        [
-          "D206A11XX",
-          "12.00",
-          "96",
-          "0.41",
-          "5.4",
-          "0.48",
-          "5.8 / 6.5",
-          "126",
-          "1.21",
-          "147",
-          "500"
-        ],
-        [
-          "D20628XX",
-          "16.00",
-          "126",
-          "0.41",
-          "6.3",
-          "0.52",
-          "6.4 / 7.0",
-          "166",
-          "0.99",
-          "170",
-          "500"
-        ],
-        [
-          "D20656XX",
-          "20.00",
-          "152",
-          "0.41",
-          "6.9",
-          "0.52",
-          "7.0 / 7.5",
-          "204",
-          "0.527",
-          "263",
-          "500"
-        ],
-        [
-          "D20630XX",
-          "25.00",
-          "196",
-          "0.41",
-          "7.8",
-          "0.52",
-          "10.0 / 12.5",
-          "252",
-          "0.493",
-          "256",
-          "500"
-        ],
-        [
-          "D20632XX",
-          "30.00",
-          "276",
-          "0.41",
-          "9.0",
-          "0.64",
-          "11.0 / 13.5",
-          "353",
-          "0.368",
-          "291",
-          "500"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Electron Beam Cross Linked",
-          "Flame retardant",
-          "Highly resistant against acids, alkaline, petrol and diesel",
-          "Extra flexibility",
-          "RoHS"
-        ],
-        "technical": [
-          "Temperature range : -40°C to +125°C / 3000hrs",
-          "Voltage : 60V",
-          "Standard : PSA B25 1110"
-        ],
-        "application": [
-          "Low-tension electric wire for Automobiles",
-          "Used in motorcycles and othermotor vehicles for starting, charging, lighting, signal and instrument panel circuits"
-        ],
-        "construction": [
-          "Conductor : Bare copper conductor",
-          "Insulation : EBXL - XLPE (Minium wall thickness)",
-          "Color : As per customer order"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8.png?v=1796717173057",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8-3d.png?v=1796717175572"
-    },
-    {
       "id": "new-mxnavv7w",
       "family": "automotive",
       "name": "Coaxial 105 50 2DS",
@@ -11129,6 +10993,92 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxo8wb23.png?v=1797311897244",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxo8wb23-3d.png?v=1797312459251"
+    },
+    {
+      "id": "new-mxr6sqjh",
+      "family": "automotive",
+      "name": "Siechem 100 JSTP ETH 105 - 3",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Screen wire Dia Max.",
+        "Outersheath wall thickness Nom",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D256A2602",
+          "2 x 0.14",
+          "7",
+          "0.17",
+          "0.55",
+          "0.28",
+          "1.20 / 1.26",
+          "0.11",
+          "0.26",
+          "3.6 / 4.0",
+          "21",
+          "125",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "RoHS",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communication systems",
+          "High tensile strength",
+          "Resistant to oils, fuels, acids and alkaline",
+          "Low capacitance and power loss"
+        ],
+        "technical": [
+          "Temperature Range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance (at 20°C) : 100 ± 5Ω",
+          "Insertion loss (at 20°C) : <0.0397 dB / Km @1MHz",
+          "<0.115 dB/Km @ 10MHz",
+          "<0.370 dB/Km @ 100MHz",
+          "<0.958 dB/Km @ 300MHz",
+          "Attenuation of shield : ≥35 dB"
+        ],
+        "application": [
+          "Automotive cables with excellent electrical properties for general use in CAN - Bus or sensor cables",
+          "Control panel and switchboards",
+          "Internal wiring of appliances and equipment"
+        ],
+        "construction": [
+          "Conductor : Stranded Tinned Copper",
+          "Insulation : PP Foamed",
+          "Shield : Al foil with ATC Braid",
+          "Outer sheath : Polyvinyl chloride - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr6sqjh.png?v=1797489485939",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr6sqjh-3d.png?v=1797489489292"
     },
     {
       "id": "new-mxoag7ca",
@@ -44039,6 +43989,87 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxop5yd3-3d.png?v=1797340020961"
     },
     {
+      "id": "new-mxpnepee",
+      "family": "automotive",
+      "name": "Siechem 100 JUTP ETH 125 - 4",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Outer sheath Wall thickness Min",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D2520502",
+          "2 x 0.35",
+          "7",
+          "0.27",
+          "0.9",
+          "0.2",
+          "1.2 / 1.3",
+          "0.50",
+          "3.80 / 4.15",
+          "20",
+          "55.5",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communicatin systems",
+          "High tensile strength",
+          "Resistant to oil, fuels, acids and alkaline",
+          "Low capacitance and power loss",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance : 100Ω ± 10 (at 20°C)",
+          "J : Jacket",
+          "UTP : Unchielded twisted pair"
+        ],
+        "application": [
+          "Automotive cables with excellent electrical properties for general use in CAN-Bus or sensor cables",
+          "Control panel and switchboards",
+          "Internal wiring of appliances and equipment"
+        ],
+        "construction": [
+          "Conductor : CU ETP1 acc. to EN 13602, Sreanded Tinned Copper Conductor",
+          "Insulation : EBXL - PP (White & Green)",
+          "Seprator : Tape material",
+          "Outer Sheath : TPE - S (Black)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxpnepee.png?v=1797396691557",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxpnepee-3d.png?v=1797396695037"
+    },
+    {
       "id": "6571957cd1",
       "family": "automotive",
       "name": "AV f",
@@ -51115,6 +51146,89 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxkbeifn-3d.png?v=1797074029428"
     },
     {
+      "id": "new-mxr7uwok",
+      "family": "automotive",
+      "name": "Siechem 100 JSTP ETH CPP",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Screen wire Dia Max.",
+        "Outersheath wall thickness Min Max",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D2570502",
+          "2 x 0.35",
+          "7",
+          "0.26",
+          "0.80",
+          "0.60",
+          "1.90 / 1.95",
+          "0.11",
+          "0.60 / 0.80",
+          "5.8 / 6.0",
+          "40",
+          "55.5",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "RoHS",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communication systems",
+          "High tensile strength",
+          "Resistant to oils, fuels, acids and alkaline",
+          "Low capacitance and power loss"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance : 100 ± 10Ω",
+          "Screening attenuation : >55dB",
+          "Min. bending radius : 5 x cable OD (Static)"
+        ],
+        "application": [
+          "Automotive cables with excellent electrical properties for general use in CAN-BUS or sensor cables",
+          "Control panel and switchboards",
+          "Internal wiring of appliances and equipment"
+        ],
+        "construction": [
+          "Conductor : Stranded Tinned Copper CU ETP1 EN 13602",
+          "Insulation : PP Foamed",
+          "Shield : Al / PET foil with ATC braid",
+          "Outer sheath : Polyurethane - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr7uwok.png?v=1797491231778",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr7uwok-3d.png?v=1797491235289"
+    },
+    {
       "id": "new-mxmszh3m",
       "family": "automotive",
       "name": "FLALR9Y-B",
@@ -51772,6 +51886,94 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxmuzlaw.png?v=1797227752304",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxmuzlaw-3d.png?v=1797227757727"
+    },
+    {
+      "id": "new-mxr8ciqb",
+      "family": "automotive",
+      "name": "FL9YBC11Y Sn",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Screen wire Dia Max.",
+        "Outersheath wall thickness Nom",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D256A2602",
+          "4 x 0.14",
+          "7",
+          "0.16",
+          "0.48",
+          "0.27",
+          "1.15 / 1.25",
+          "0.11",
+          "0.41",
+          "4.4 / 4.8",
+          "30",
+          "125",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "RoHS",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communication systems",
+          "High tensile strength",
+          "Resistant to oils, fuels, acids and alkaline",
+          "Low capacitance and power loss"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance : 100 ± 6Ω",
+          "FL : Automotive cable",
+          "9Y : PP (Polypropylene)",
+          "B : Foil shield",
+          "C : Copper Wire braiding (ATC)",
+          "11Y : TPE-U (Thermoplastic elastomer on polyurethane basis, PUR)",
+          "Sn : Tinned conductor"
+        ],
+        "application": [
+          "Automotive cables with excellent electrical properties for general use in CAN-BUS or sensor cables",
+          "Control panel and switchboards",
+          "Internal wiring of appliances and equipment"
+        ],
+        "construction": [
+          "Conductor : Stranded Tinned Copper Conductor",
+          "Insulation : Polypropylene (PP)",
+          "Filler : Polypropylene strande (PPS)",
+          "Shield : Al foil with ATC braid",
+          "Outer Sheath : Polyurethane (PUR) - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr8ciqb.png?v=1797493135838",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr8ciqb-3d.png?v=1797493143664"
     },
     {
       "id": "new-mx488nw4",
@@ -54151,6 +54353,87 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxa2apx2-3d.png?v=1796453964746"
     },
     {
+      "id": "new-mxpnsgr1",
+      "family": "automotive",
+      "name": "Siechem 100 JUTP ETH 125 - 7",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Outer sheath Wall thickness Min",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D2530102",
+          "2 x 0.13",
+          "7",
+          "0.17",
+          "0.55",
+          "0.15",
+          "0.90 / 1.00",
+          "0.45",
+          "3.05 / 3.35",
+          "11",
+          "170",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "Electron beam cross-linked",
+          "RoHS",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communication systems",
+          "High tensile strength",
+          "Resistant to oils, fuels, acids and alkaline",
+          "Low capacitance and power loss"
+        ],
+        "technical": [
+          "Temperature Range :-40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance : 100Ω ± 10Ω (at 20°C)",
+          "J : Jacket",
+          "UTP : Unshielded twisted pair"
+        ],
+        "application": [
+          "Automotive cables with excellent electrical properties for general use in CAN - BUS or sensor cables",
+          "Control panel and switchboards",
+          "Internal wiring of appluances and equipment"
+        ],
+        "construction": [
+          "Conductor : Stranded of copper alloy, CuSn 0.3 alloy; IACS 72% Sn content 0.3 ± 0.05%",
+          "Insulation : EBXL - Polypropylene (Red & Green)",
+          "Outer sheath : TPE-S (Black)",
+          "Colour : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxpnsgr1.png?v=1797397618465",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxpnsgr1-3d.png?v=1797397626708"
+    },
+    {
       "id": "new-mxa4fj0d",
       "family": "automotive",
       "name": "A3Z",
@@ -55302,6 +55585,98 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxn3g5wa-3d.png?v=1797242830549"
     },
     {
+      "id": "new-mxr42x27",
+      "family": "automotive",
+      "name": "Siechem 100 JSTP ETH 105",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Inner sheath Wall thickness Nom",
+        "Innersheath Diameter Min / Max",
+        "Screen wire Dia Max.",
+        "Outersheath wall thickness Nom",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D2540102",
+          "2 x 0.13",
+          "7",
+          "0.16",
+          "0.55",
+          "0.20",
+          "0.9 / 1.0",
+          "0.45",
+          "2.6 / 3.0",
+          "0.11",
+          "0.40",
+          "3.9 / 4.3",
+          "30",
+          "170",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Excellent conductivity",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communicatino systems",
+          "High tensile strength",
+          "Resistant to oil, fuels, acids and alkaline",
+          "Low capacitance and power loss",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature Range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance (at 20°C) : 100 ± 5Ω",
+          "J : Jacket",
+          "STP : Shielded Twisted Pair"
+        ],
+        "application": [
+          "Automotive cables with excellent electrical properties for general use in CAN-BUS or sensor cables",
+          "Control panel and switchboards",
+          "Internal wiring of appluances and equipment"
+        ],
+        "construction": [
+          "Conductor : Stranded copper alloy",
+          "CuSn 0.3 alloy; IACS 72%",
+          "Sn content 0.3 ± 0.05%",
+          "Insulation : Polypropylene (White & Green)",
+          "Inner sheath : Polypropylene - Black",
+          "Shield : ATC with Aluminium foil",
+          "Outer Sheath : Polyvinyl chloride - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr42x27.png?v=1797487525339",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr42x27-3d.png?v=1797487529620"
+    },
+    {
       "id": "new-mxeaobk2",
       "family": "automotive",
       "name": "C3ZH",
@@ -56232,6 +56607,91 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxn839oe-3d.png?v=1797249757547"
     },
     {
+      "id": "new-mxr679j9",
+      "family": "automotive",
+      "name": "Siechem 100 JSTP ETH 105 - 2",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Insulation wall thickness Min",
+        "Core Diameter\nMin / Max",
+        "Screen wire Dia Max.",
+        "Outersheath wall thickness Nom",
+        "Overall Diameter Min / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D255A2602",
+          "2 x 0.14",
+          "7",
+          "0.17",
+          "0.55",
+          "0.28",
+          "1.20 / 1.26",
+          "0.11",
+          "0.26",
+          "3.5 / 4.0",
+          "20",
+          "125",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "RoHS",
+          "High dielectric strength",
+          "Ideal for low-voltage signal and communication systems",
+          "Resistant to oils, fuels, acids and alkaline",
+          "Low capacitance and power loss"
+        ],
+        "technical": [
+          "Temperature Range : -40°C to +105°C / 3000hrs",
+          "Voltage : 60V",
+          "Characteristic Impedance : 100 ± 5Ω (at 20°C)",
+          "Attenuation of shielding : ≥50dB",
+          "Max. Rated frequency : <3.102 (at 4600 MHz)",
+          "JSTP : Jacketed Shielded Twisted Pair",
+          "ETH : Ethernet",
+          "Stranded : EN 13602 / ISO 6722-1"
+        ],
+        "application": [
+          "Used for high-speed data transmission between sensors, cameras and control units in safety systems",
+          "Connects multimedia components displays and entertainment modules",
+          "Internal wiring of appliances and equipment"
+        ],
+        "construction": [
+          "Conductor : Stranded Tinned Copper CU ETP1 EN 13602",
+          "Insulation : PP Foamed - (White & Green)",
+          "Shield : Al/PET/Al foil with ATC braid",
+          "Coverage : 90%",
+          "Outer sheath : Plasticized Polyvinyl Chloride (Class B) - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr679j9.png?v=1797488443143",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxr679j9-3d.png?v=1797488446501"
+    },
+    {
       "id": "new-mxn8c91i",
       "family": "automotive",
       "name": "Coaxial 105L 50 058",
@@ -56456,6 +56916,142 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxn9t1mt.png?v=1797252641349",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxn9t1mt-3d.png?v=1797252646704"
+    },
+    {
+      "id": "new-mxeed1s8",
+      "family": "automotive",
+      "name": "G3ZH",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Current Carrying Capacity",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps",
+          "mtrs"
+        ],
+        [
+          "D20627XX",
+          "10.00",
+          "80",
+          "0.41",
+          "4.5",
+          "0.48",
+          "5.3 / 6.0",
+          "107",
+          "1.91",
+          "109",
+          "500"
+        ],
+        [
+          "D206A11XX",
+          "12.00",
+          "96",
+          "0.41",
+          "5.4",
+          "0.48",
+          "5.8 / 6.5",
+          "126",
+          "1.21",
+          "147",
+          "500"
+        ],
+        [
+          "D20628XX",
+          "16.00",
+          "126",
+          "0.41",
+          "6.3",
+          "0.52",
+          "6.4 / 7.0",
+          "166",
+          "0.99",
+          "170",
+          "500"
+        ],
+        [
+          "D20656XX",
+          "20.00",
+          "152",
+          "0.41",
+          "6.9",
+          "0.52",
+          "7.0 / 7.5",
+          "204",
+          "0.527",
+          "263",
+          "500"
+        ],
+        [
+          "D20630XX",
+          "25.00",
+          "196",
+          "0.41",
+          "7.8",
+          "0.52",
+          "10.0 / 12.5",
+          "252",
+          "0.493",
+          "256",
+          "500"
+        ],
+        [
+          "D20632XX",
+          "30.00",
+          "276",
+          "0.41",
+          "9.0",
+          "0.64",
+          "11.0 / 13.5",
+          "353",
+          "0.368",
+          "291",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Electron Beam Cross Linked",
+          "Flame retardant",
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "RoHS"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "Voltage : 60V",
+          "Standard : PSA B25 1110"
+        ],
+        "application": [
+          "Low-tension electric wire for Automobiles",
+          "Used in motorcycles and othermotor vehicles for starting, charging, lighting, signal and instrument panel circuits"
+        ],
+        "construction": [
+          "Conductor : Bare copper conductor",
+          "Insulation : EBXL - XLPE (Minium wall thickness)",
+          "Color : As per customer order"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8.png?v=1796717173057",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8-3d.png?v=1796717175572"
     },
     {
       "id": "4aafd0241b",
