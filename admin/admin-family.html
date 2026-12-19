@@ -147,12 +147,12 @@
   }
   .info-extra-block textarea:focus { border-color: var(--accent); }
 
-  .table-scroll { overflow-x: auto; border-radius:0; border: 1px solid var(--border); }
+  .table-scroll { max-height: calc(100vh - 240px); overflow: auto; border-radius:0; border: 1px solid var(--border); }
   /* table-layout:auto (not fixed) lets each column grow to fit its content
      instead of being squeezed into an equal/percentage split — if the sum
      exceeds the card width, .table-scroll's overflow-x:auto kicks in rather
      than truncating anything. */
-  table.spec-table { min-width: 100%; table-layout: auto; border-collapse: collapse; font-size: var(--fs-base); }
+  table.spec-table { min-width: 100%; table-layout: auto; border-collapse: separate; border-spacing: 0; font-size: var(--fs-base); }
   table.spec-table th { background: var(--bg-soft); text-align: center; padding: 10px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); vertical-align: bottom; }
   table.spec-table th input, table.spec-table th textarea { width: 100%; border: none; background: none; padding: 0; display: block; font-family: inherit; text-align: center; }
   table.spec-table th textarea.h-label {
@@ -217,18 +217,37 @@
   }
   table.spec-table td.cell-wide input:focus { min-width: 320px; }
   table.spec-table td input:focus, table.spec-table th input:focus, table.spec-table th textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
-  /* Lock the Part Number column in place during horizontal scroll. */
-  table.spec-table th:first-child, table.spec-table td:first-child {
-    position: sticky; left: 0; z-index: 2;
+  table.spec-table thead { position: sticky; top: 0; z-index: 4; }
+
+  /* Row controls (first column) and Part Number (second) stay put during
+     horizontal scroll. Part Number's offset equals the controls' fixed width. */
+  table.spec-table td.row-actions, table.spec-table th.col-actions,
+  table.spec-table th:nth-child(2), table.spec-table td:nth-child(2) {
+    position: sticky; z-index: 2;
     box-shadow: 1px 0 0 0 var(--border);
   }
-  table.spec-table th:first-child { background: var(--bg-soft); z-index: 3; }
-  table.spec-table td:first-child { background: var(--bg-card); }
-  table.spec-table tbody tr:hover td:first-child { background: #FBF7F2; }
-
-  table.spec-table td.row-actions, table.spec-table th.col-actions { width: 36px; text-align: center; border-right: none; }
-  table.spec-table td.row-actions button { border: none; background: none; color: var(--text-dim); cursor: pointer; font-size: var(--fs-lede); padding: 6px; border-radius:0; }
-  table.spec-table td.row-actions button:hover { color: #B91C1C; background: #FEF2F2; }
+  table.spec-table td.row-actions, table.spec-table th.col-actions {
+    left: 0; width: 44px; min-width: 44px; max-width: 44px; text-align: center; padding: 2px 0;
+  }
+  table.spec-table th:nth-child(2), table.spec-table td:nth-child(2) { left: 44px; }
+  table.spec-table th.col-actions, table.spec-table th:nth-child(2) { background: var(--bg-soft); z-index: 3; }
+  table.spec-table thead th.col-actions, table.spec-table thead th:nth-child(2) { z-index: 5; }
+  table.spec-table th.col-actions { box-shadow: 1px 0 0 0 var(--border), -2px 0 0 0 var(--bg-soft); }
+  table.spec-table td.row-actions, table.spec-table td:nth-child(2) { background: var(--bg-card); }
+  table.spec-table tbody tr:hover td.row-actions, table.spec-table tbody tr:hover td:nth-child(2) { background: #FBF7F2; }
+  table.spec-table td.row-actions { user-select: none; }
+  /* Taller rows: room for the three controls and easier cell targets. */
+  table.spec-table tbody td input { padding-top: 16px; padding-bottom: 16px; }
+  table.spec-table tbody td.row-actions button { line-height: 1; height: 20px; display: flex; align-items: center; justify-content: center; }
+  table.spec-table td.row-actions button[data-drag-row] { cursor: grab; touch-action: none; }
+  table.spec-table td.row-actions button[data-drag-row]:hover { color: var(--text); background: var(--bg-soft); }
+  table.spec-table td.row-actions button { display: block; width: 100%; border: none; background: none; color: var(--text-dim); cursor: pointer; font-size: var(--fs-lede); padding: 0; border-radius:0; }
+  table.spec-table td.row-actions button[data-ins-row]:hover { color: var(--accent-2); background: var(--bg-soft); }
+  table.spec-table td.row-actions button[data-del-row]:hover { color: #B91C1C; background: #FEF2F2; }
+  table.spec-table tr.row-dragging td { opacity: 0.45; }
+  table.spec-table tr.row-dragging button[data-drag-row] { cursor: grabbing; }
+  table.spec-table tr.drop-before td { box-shadow: inset 0 3px 0 0 var(--accent); }
+  table.spec-table tr.drop-after td { box-shadow: inset 0 -3px 0 0 var(--accent); }
   table.spec-table th button.col-del {
     border: none; background: none; color: var(--text-dim); cursor: pointer;
     font-size: var(--fs-base); padding: 2px 6px; border-radius:0; display: block; margin: 0 auto 4px;
@@ -388,8 +407,7 @@
   @media (max-width: 700px) {
     .col-tools { gap: 3px; margin-bottom: 4px; }
     .col-tools button { padding: 6px 6px; font-size: var(--fs-sm); }
-    table.spec-table td.row-actions button { padding: 9px; font-size: var(--fs-lede); }
-    table.spec-table td.row-actions, table.spec-table th.col-actions { width: 42px; }
+    table.spec-table td.row-actions button { padding: 9px 0; font-size: var(--fs-lede); }
     .colorcode-chip button { padding: 5px 6px; font-size: var(--fs-base); }
   }
 </style>
@@ -590,7 +608,7 @@
                  placeholder="+ parent" title="Parent column label — repeat the same text on neighbouring columns to merge them">
         </th>`;
       }).join('');
-      const groupRow = `<tr class="hgroup-row">${groupCells}<th></th></tr>`;
+      const groupRow = `<tr class="hgroup-row"><th class="col-actions"></th>${groupCells}</tr>`;
 
       const headerCells = s.headers.map((h, i) => {
         const { label, unit } = splitHeaderLabelUnit(h);
@@ -608,13 +626,14 @@
 
       const rowCells = s.rows.map((row, ri) => `
         <tr data-row="${ri}">
-          ${s.headers.map((_, ci) => `<td><input type="text" data-r="${ri}" data-c="${ci}" value="${escapeAttr(row[ci] || '')}"></td>`).join('')}
           <td class="row-actions">
-            <button data-mv-row="${ri}" data-dir="-1" title="Move row up">&#8593;</button>
             <button data-ins-row="${ri}" title="Insert row below">+</button>
-            <button data-mv-row="${ri}" data-dir="1" title="Move row down">&#8595;</button>
-            <button data-del-row="${ri}" title="Delete row">&times;</button>
+            <button type="button" data-drag-row="${ri}" title="Drag to move this row" aria-label="Drag to move this row">
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="9" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="9" cy="13" r="1.5"/></svg>
+            </button>
+            <button data-del-row="${ri}" title="Delete row">&minus;</button>
           </td>
+          ${s.headers.map((_, ci) => `<td><input type="text" data-r="${ri}" data-c="${ci}" value="${escapeAttr(row[ci] || '')}"></td>`).join('')}
         </tr>
       `).join('');
 
@@ -804,7 +823,7 @@
           </div>
           <div class="table-scroll">
             <table class="spec-table">
-              <thead>${groupRow}<tr>${headerCells}<th class="col-actions"></th></tr></thead>
+              <thead>${groupRow}<tr><th class="col-actions"></th>${headerCells}</tr></thead>
               <tbody id="specRows">${rowCells}</tbody>
             </table>
           </div>
@@ -900,15 +919,15 @@
         renderEditor();
         saveSeries(s);
       }));
-      panel.querySelectorAll('[data-mv-row]').forEach(btn => btn.addEventListener('click', e => {
-        const ri = +e.currentTarget.dataset.mvRow;
-        const to = ri + (+e.currentTarget.dataset.dir);
-        if (to < 0 || to >= s.rows.length) return;
-        const [moved] = s.rows.splice(ri, 1);
+      // ── Drag a row to reorder it ──────────────────────────────────
+      // Pointer events rather than HTML5 drag-and-drop, so it also works on
+      // touch screens and leaves text selection inside the cells alone.
+      bindRowDrag(panel.querySelector('#specRows'), (from, to) => {
+        const [moved] = s.rows.splice(from, 1);
         s.rows.splice(to, 0, moved);
         renderEditor();
         saveSeries(s);
-      }));
+      });
 
       // ── Insert / move columns ─────────────────────────────────────
       panel.querySelectorAll('[data-ins-col]').forEach(btn => btn.addEventListener('click', e => {
@@ -1418,6 +1437,68 @@
 
     function escapeAttr(s) { return String(s ?? '').replace(/"/g, '&quot;'); }
     function escapeHtml(s) { return String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+
+    // Rows are dragged only by their handle, so cells stay free for editing,
+    // selecting text and scrolling.
+    function bindRowDrag(tbody, onMove) {
+      tbody.addEventListener('pointerdown', e => {
+        const handle = e.target.closest('[data-drag-row]');
+        if (!handle || e.button !== 0) return;
+        e.preventDefault();
+        const row = handle.closest('tr');
+        const rows = [...tbody.rows];
+        const from = rows.indexOf(row);
+        const box = tbody.closest('.table-scroll');
+        const y0 = e.clientY;
+        let insertAt = from, y = y0, dragging = false, frame;
+        const clear = () => rows.forEach(r => r.classList.remove('drop-before', 'drop-after'));
+        const mark = () => {
+          clear();
+          insertAt = rows.findIndex(r => { const b = r.getBoundingClientRect(); return y < b.top + b.height / 2; });
+          if (insertAt < 0) insertAt = rows.length;
+          if (insertAt === from || insertAt === from + 1) return;
+          if (insertAt < rows.length) rows[insertAt].classList.add('drop-before');
+          else rows[rows.length - 1].classList.add('drop-after');
+        };
+        // Scroll the table while the pointer is held near its top or bottom.
+        const autoScroll = () => {
+          const b = box.getBoundingClientRect();
+          const head = box.querySelector('thead').offsetHeight;
+          const step = y < b.top + head + 30 ? -8 : y > b.bottom - 30 ? 8 : 0;
+          if (step) { box.scrollTop += step; mark(); }
+          frame = requestAnimationFrame(autoScroll);
+        };
+        const move = ev => {
+          y = ev.clientY;
+          if (!dragging) {
+            if (Math.abs(y - y0) < 4) return;
+            dragging = true;
+            if (document.activeElement) document.activeElement.blur();
+            document.body.style.userSelect = 'none';
+            row.classList.add('row-dragging');
+            frame = requestAnimationFrame(autoScroll);
+          }
+          ev.preventDefault();
+          window.getSelection().removeAllRanges();
+          mark();
+        };
+        const end = ev => {
+          document.removeEventListener('pointermove', move);
+          document.removeEventListener('pointerup', end);
+          document.removeEventListener('pointercancel', end);
+          if (!dragging) return;
+          cancelAnimationFrame(frame);
+          document.body.style.userSelect = '';
+          row.classList.remove('row-dragging');
+          clear();
+          const to = insertAt > from ? insertAt - 1 : insertAt;
+          if (ev.type === 'pointerup' && to !== from) onMove(from, to);
+        };
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', end);
+        document.addEventListener('pointercancel', end);
+      });
+    }
 
     // Spreadsheet-style 4-direction navigation between spec-table cells.
     // Left/Right only jump to the next cell when the caret is already at
