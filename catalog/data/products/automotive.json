@@ -457,186 +457,6 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxehziqd-3d.png?v=1796722279614"
     },
     {
-      "id": "d478d997b7",
-      "family": "automotive",
-      "name": "Auto 125X-B / FLR2X-B",
-      "headers": [
-        "Part Number",
-        "Conductor Construction — Nominal Cross- Section mm²",
-        "No. of Strands Nos",
-        "Diameter of Single wire Max. mm",
-        "Conductor Diameter Max. mm",
-        "Insulation Wall Thickness Nom. mm",
-        "Cable — Overall Diameter Max. mm",
-        "Weight Approx. Kg/Km",
-        "Current Carrying Capacity Amps",
-        "Max. Conductor Resistance at 20°C Ω/km",
-        "Standard Length* mtrs"
-      ],
-      "rows": [
-        [
-          "84305XX",
-          "0.35",
-          "12",
-          "0.21",
-          "0.90",
-          "0.25",
-          "1.4",
-          "5",
-          "12",
-          "54.4",
-          "500"
-        ],
-        [
-          "84306XX",
-          "0.5",
-          "16",
-          "0.21",
-          "1.10",
-          "0.28",
-          "1.6",
-          "6",
-          "15",
-          "37.1",
-          "500"
-        ],
-        [
-          "84308XX",
-          "0.75",
-          "24",
-          "0.21",
-          "1.30",
-          "0.30",
-          "1.9",
-          "9",
-          "20",
-          "24.7",
-          "500"
-        ],
-        [
-          "84310XX",
-          "1",
-          "32",
-          "0.21",
-          "1.50",
-          "0.30",
-          "2.1",
-          "12",
-          "24",
-          "18.5",
-          "500"
-        ],
-        [
-          "84313XX",
-          "1.5",
-          "30",
-          "0.26",
-          "1.80",
-          "0.30",
-          "2.4",
-          "17",
-          "30",
-          "12.7",
-          "500"
-        ],
-        [
-          "84314XX",
-          "2",
-          "28",
-          "0.31",
-          "2.00",
-          "0.35",
-          "2.8",
-          "23",
-          "37",
-          "9.42",
-          "500"
-        ],
-        [
-          "84316XX",
-          "2.5",
-          "50",
-          "0.26",
-          "2.20",
-          "0.35",
-          "3.0",
-          "26",
-          "42",
-          "7.60",
-          "500"
-        ],
-        [
-          "84317XX",
-          "3",
-          "44",
-          "0.31",
-          "2.40",
-          "0.40",
-          "3.4",
-          "33",
-          "49",
-          "6.15",
-          "500"
-        ],
-        [
-          "84319XX",
-          "4",
-          "56",
-          "0.31",
-          "2.80",
-          "0.40",
-          "3.7",
-          "41",
-          "58",
-          "4.71",
-          "500"
-        ],
-        [
-          "84323XX",
-          "6",
-          "84",
-          "0.31",
-          "3.40",
-          "0.40",
-          "4.3",
-          "62",
-          "75",
-          "3.14",
-          "500"
-        ]
-      ],
-      "catalogueNo": "843",
-      "info": {
-        "features": [
-          "Flame retardant.",
-          "Highly resistant against acids, lyes, petrol and diesel.",
-          "Extra flexibility."
-        ],
-        "technical": [
-          "Temperature Range : -40°C to +125°C (3000 Hours)",
-          "Test Voltage : 3kV (r.m.s.) for cables < 0.5 mm²",
-          "5kV (r.m.s.) for cables ≥ 0.5 mm²",
-          "Standard : ISO 6722,Class C",
-          "FL : Automotive Cable",
-          "R : Reduced wall Thickness",
-          "2X : Cross Linked PE",
-          "B : Asymmetrical"
-        ],
-        "application": [
-          "Low-Tension electric wire for Automobiles.",
-          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits."
-        ],
-        "construction": [
-          "Conductor : Soft - Annealed Electrolytic Copper E-Cu ETP1 According to DIN 13602, Bare conductor",
-          "Insulation : PE-X, with properties according to ISO 6722, Class C.",
-          "Colour : As per customer order.",
-          "Single core."
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/d478d997b7.png?v=1794891791257",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/d478d997b7-3d.png?v=1794891795527"
-    },
-    {
       "id": "new-mxhf8neg",
       "family": "automotive",
       "name": "R6Y",
@@ -1225,212 +1045,218 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/9039e0c26e-3d.png?v=1795070225587"
     },
     {
-      "id": "48ee3e940c",
+      "id": "new-mx4dh2dd",
       "family": "automotive",
-      "name": "AEX f",
+      "name": "FLRYW-F",
       "headers": [
         "Part Number",
-        "Conductor Construction — Nominal Cross- Section mm²",
-        "No. of Strands Nos",
-        "Diameter of Single wire max. mm",
-        "Conductor Diameter Approx. mm",
-        "Insulation Wall Thickness Nom. mm",
-        "Overall Diameter (Nom/Max) mm",
-        "Weight Approx. Kg/Km",
-        "Max. Conductor Resistance at 20°C Ω/km",
-        "Current Carrying Capacity Amps",
-        "Standard Length* mtrs"
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter Nom.",
+        "Insulation Wall Thickness Nom.",
+        "Core Diameter Min. / Max.",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C (Bare / Tinned)",
+        "Current Carrying Capacity"
       ],
       "rows": [
         [
-          "81406XX",
-          "0.5",
-          "20",
-          "0.18",
-          "1.0",
-          "0.5",
-          "2.0/2.2",
-          "10",
-          "36.7",
-          "16",
-          "500"
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "Amps"
         ],
         [
-          "81408XX",
-          "0.75",
-          "30",
-          "0.18",
-          "1.2",
-          "0.5",
-          "2.2/2.4",
-          "13",
-          "24.4",
-          "21",
-          "500"
-        ],
-        [
-          "81412XX",
-          "1.25",
-          "50",
-          "0.18",
-          "1.5",
-          "0.5",
-          "2.72.9",
-          "18",
-          "14.7",
-          "29",
-          "500"
-        ],
-        [
-          "81414XX",
-          "2",
-          "37",
-          "0.26",
-          "1.8",
-          "0.6",
-          "3.0/3.3",
-          "27",
-          "9.50",
-          "37",
-          "500"
-        ],
-        [
-          "81455XX",
-          "15",
-          "19/9",
+          "D49723XX",
+          "6.00",
+          "189",
+          "0.21",
+          "3.40",
           "0.32",
-          "5.3",
-          "1.1",
-          "7.5/8.0",
-          "166",
-          "1.37",
-          "129",
-          "500"
+          "4.00 / 4.30",
+          "67",
+          "3.14 / 3.23",
+          "75"
         ],
         [
-          "81456XX",
-          "20",
-          "19/13",
+          "D49725XX",
+          "8.00",
+          "240",
+          "0.21",
+          "4.30",
           "0.32",
-          "6.5",
-          "1.1",
-          "8.7/9.3",
-          "215",
-          "0.946",
-          "162",
-          "500"
+          "4.60 / 5.00",
+          "84",
+          "2.38 / 2.52",
+          "91"
         ],
         [
-          "81457XX",
-          "30",
-          "19/19",
-          "0.32",
-          "7.8",
-          "1.4",
-          "10.6/11.3",
+          "D49727XX",
+          "10.00",
           "320",
-          "0.647",
-          "204",
-          "500"
+          "0.21",
+          "4.50",
+          "0.48",
+          "5.30 / 6.00",
+          "114",
+          "1.82 / 1.85",
+          "104"
         ],
         [
-          "81458XX",
-          "40",
-          "19/26",
-          "0.32",
-          "9.1",
-          "1.4",
-          "11.9/12.6",
-          "420",
-          "0.473",
-          "246",
-          "500"
+          "D497A11XX",
+          "12.00",
+          "380",
+          "0.21",
+          "5.40",
+          "0.48",
+          "5.80 / 6.50",
+          "134",
+          "1.52 / 1.60",
+          "116"
         ],
         [
-          "81434XX",
-          "50",
-          "19/32",
-          "0.32",
-          "10.1",
-          "1.6",
-          "13.3/14.1",
-          "520",
-          "0.384",
-          "287",
-          "500"
+          "D49728XX",
+          "16.00",
+          "512",
+          "0.21",
+          "6.30",
+          "0.52",
+          "6.40 / 7.20",
+          "179",
+          "1.16 / 1.18",
+          "140"
         ],
         [
-          "81435XX",
-          "60",
-          "19/39",
-          "0.32",
-          "11.1",
-          "1.6",
-          "14.3/15.1",
-          "620",
-          "0.315",
-          "328",
-          "500"
+          "D49756XX",
+          "20.00",
+          "610",
+          "0.21",
+          "6.90",
+          "0.52",
+          "7.00 / 7.80",
+          "211",
+          "0.955 / 0.999",
+          "152"
         ],
         [
-          "81459XX",
-          "85",
-          "19/56",
-          "0.32",
-          "13.1",
-          "2.0",
-          "17.1/18.1",
-          "895",
-          "0.220",
-          "422",
-          "500"
+          "D49730XX",
+          "25.00",
+          "790",
+          "0.21",
+          "7.80",
+          "0.52",
+          "7.90 / 8.70",
+          "270",
+          "0.743 / 0.757",
+          "190"
         ],
         [
-          "81439XX",
-          "100",
-          "19/71",
-          "0.32",
-          "14.9",
-          "2.0",
-          "18.9/19.9",
-          "1105",
-          "0.173",
-          "500",
-          "500"
+          "D49757XX",
+          "30.00",
+          "903",
+          "0.21",
+          "8.30",
+          "0.64",
+          "8.70 / 9.60",
+          "312",
+          "0.647 / 0.684",
+          "208"
+        ],
+        [
+          "D49732XX",
+          "35.00",
+          "1102",
+          "0.21",
+          "9.00",
+          "0.64",
+          "9.40 / 10.40",
+          "377",
+          "0.527 / 0.538",
+          "230"
+        ],
+        [
+          "D49758XX",
+          "40.00",
+          "1235",
+          "0.21",
+          "9.60",
+          "0.71",
+          "10.00 / 11.10",
+          "424",
+          "0.473 / 0.500",
+          "248"
+        ],
+        [
+          "D49734XX",
+          "50.00",
+          "1600",
+          "0.21",
+          "10.50",
+          "0.71",
+          "11.00 / 12.20",
+          "543",
+          "0.368 / 0.375",
+          "285"
+        ],
+        [
+          "D49735XX",
+          "60.00",
+          "1841",
+          "0.21",
+          "11.60",
+          "0.80",
+          "12.00 / 13.30",
+          "627",
+          "0.315 / 0.333",
+          "317"
+        ],
+        [
+          "D49737XX",
+          "70.00",
+          "2147",
+          "0.21",
+          "12.50",
+          "0.80",
+          "13.00 / 14.40",
+          "727",
+          "0.259 / 0.264",
+          "350"
         ]
       ],
-      "catalogueNo": "814",
       "info": {
         "features": [
           "Flame retardant",
-          "Highly resistant against acids, lyes, petrol and diesel.",
-          "Extra Flexible conductors with electron beam cross linked polyethylene thin wall insulation for smaller diameter and lesser weight.",
-          "Excellent flexibility.",
-          "Heat resistant."
+          "Highly resistant against acids, alkaline, petrol and diesel",
+          "Extra flexibility",
+          "RoHS"
         ],
         "technical": [
-          "Temperature Range : -40°C to +120°C (3000 Hours)",
-          "Standard : JASO D 608: 2014",
-          "Test Voltage : 1 kV",
-          "A : Low tension cables for automobiles",
-          "E : Polyethylene insulated",
-          "X : Electron beam cross linked",
-          "f : Extra flexible conductor",
-          "Conductor Resistance: IEC 60228/BS 6360"
+          "Temperature range : -40°C to +125°C / 3000hrs",
+          "-40°C to +110°C / 3000hrs",
+          "Voltage : 60V",
+          "Min. Bending radius : 5 x Cable OD",
+          "Standard : ISO 19642-3"
         ],
         "application": [
-          "Wire harness of low-tension electric circuits for automobiles.",
-          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits.",
-          "Especially used for circuits requiring heat resistance."
+          "Low-tension electric wir for automobiles",
+          "Used in motorcycles and other motr vehicles for starting, charging, lighting, signal and instrument panel circuits",
+          "Especially used for circuits requiring heat resistance"
         ],
         "construction": [
-          "Conductor : Soft-annealed electrolytic copper E-Cu ETP1 according to JIS C 3102, bare conductor construction according to JASO D 608:2014",
-          "Insulation : Electron beam cross linked polyethylene",
-          "Colour : As per customer order.",
-          "SIngle Core"
+          "Conductor : Bare copper conductor, Asymmetrical Structure C",
+          "Insulation : PVC (Reduced wall thickness)",
+          "Colour : As per customer order"
         ]
       },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/48ee3e940c.png?v=1784743966945"
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4dh2dd.png?v=1796110127276",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4dh2dd-3d.png?v=1796110131793"
     },
     {
       "id": "79e4c7b845",
@@ -10770,156 +10596,184 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxhecd1d-3d.png?v=1796897461600"
     },
     {
-      "id": "new-mxo85z5g",
+      "id": "d478d997b7",
       "family": "automotive",
-      "name": "Coaxial 105 50 20G",
+      "name": "Auto 125X-B / FLR2X-B",
       "headers": [
         "Part Number",
-        "Conductor Construction — Nominal Cross- Section",
-        "No. of Strands",
-        "Diameter of Single wire max.",
-        "Conductor Diameter \nMax",
-        "Core Diameter\nMin / Max",
-        "Screen Max.",
-        "Outersheath wall thickness Min.",
-        "Overall Diameter \nMin / Max",
-        "Weight Approx.",
-        "Max. Conductor Resistance at 20° C",
-        "Standard Length*"
+        "Conductor Construction — Nominal Cross- Section mm²",
+        "No. of Strands Nos",
+        "Diameter of Single wire Max. mm",
+        "Conductor Diameter Max. mm",
+        "Insulation Wall Thickness Nom. mm",
+        "Cable — Overall Diameter Max. mm",
+        "Weight Approx. Kg/Km",
+        "Current Carrying Capacity Amps",
+        "Max. Conductor Resistance at 20°C Ω/km",
+        "Standard Length* mtrs"
       ],
       "rows": [
         [
-          "",
-          "mm²",
-          "Nos.",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "kg/km",
-          "Ω/km",
-          "mtrs"
+          "84305XX",
+          "0.35",
+          "12",
+          "0.21",
+          "0.90",
+          "0.25",
+          "1.4",
+          "5",
+          "12",
+          "54.4",
+          "500"
         ],
         [
-          "D23406XXYY",
-          "0.50",
-          "1",
-          "0.84",
-          "0.84",
-          "2.35 / 2.45",
-          "0.11",
-          "0.16",
-          "3.4 / 3.5",
+          "84306XX",
+          "0.5",
+          "16",
+          "0.21",
+          "1.10",
+          "0.28",
+          "1.6",
+          "6",
+          "15",
+          "37.1",
+          "500"
+        ],
+        [
+          "84308XX",
+          "0.75",
           "24",
-          "33.9",
+          "0.21",
+          "1.30",
+          "0.30",
+          "1.9",
+          "9",
+          "20",
+          "24.7",
           "500"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Coaxial design for minimal interference",
-          "RoHS",
-          "High-frequency support",
-          "Durable construction",
-          "Low signal loss",
-          "Compatible with various devices",
-          "Available in different lengths"
-        ],
-        "technical": [
-          "Temperature range : -40°C to +105°C",
-          "Characteristic Impedance : 50 ± 3Ω"
-        ],
-        "application": [
-          "Coaxial cables commonly used due to shielding and low signal loss",
-          "Used to transmit RF signal between antenna and receiver / transmitter"
-        ],
-        "construction": [
-          "Conductor : Tinned Copper Conductor Cu ETP1 EN 13602",
-          "Insulation : Polypropylene Foamed - White",
-          "Braid : ATC",
-          "Outer sheath : Polyvinyl chloride (PVC) - Black"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w.png?v=1797310081785",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w-3d.png?v=1797310096103"
-    },
-    {
-      "id": "new-mxo8wb23",
-      "family": "automotive",
-      "name": "Coaxial 105 50 20G-1",
-      "headers": [
-        "Part Number",
-        "Conductor Construction — Nominal Cross- Section",
-        "No. of Strands",
-        "Diameter of Single wire max.",
-        "Conductor Diameter \nMax",
-        "Core Diameter\nMin / Max",
-        "Screen Max.",
-        "Outersheath wall thickness Min.",
-        "Overall Diameter \nMin / Max",
-        "Weight Approx.",
-        "Max. Conductor Resistance at 20° C",
-        "Standard Length*"
-      ],
-      "rows": [
-        [
-          "",
-          "mm²",
-          "Nos.",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "kg/km",
-          "Ω/km",
-          "mtrs"
         ],
         [
-          "D23506XXYY",
-          "0.50",
+          "84310XX",
           "1",
-          "0.85",
-          "0.85",
-          "2.35 / 2.45",
-          "0.10",
-          "0.16",
-          "3.4 / 3.6",
+          "32",
+          "0.21",
+          "1.50",
+          "0.30",
+          "2.1",
+          "12",
+          "24",
+          "18.5",
+          "500"
+        ],
+        [
+          "84313XX",
+          "1.5",
+          "30",
+          "0.26",
+          "1.80",
+          "0.30",
+          "2.4",
+          "17",
+          "30",
+          "12.7",
+          "500"
+        ],
+        [
+          "84314XX",
+          "2",
+          "28",
+          "0.31",
+          "2.00",
+          "0.35",
+          "2.8",
           "23",
-          "33.9",
+          "37",
+          "9.42",
+          "500"
+        ],
+        [
+          "84316XX",
+          "2.5",
+          "50",
+          "0.26",
+          "2.20",
+          "0.35",
+          "3.0",
+          "26",
+          "42",
+          "7.60",
+          "500"
+        ],
+        [
+          "84317XX",
+          "3",
+          "44",
+          "0.31",
+          "2.40",
+          "0.40",
+          "3.4",
+          "33",
+          "49",
+          "6.15",
+          "500"
+        ],
+        [
+          "84319XX",
+          "4",
+          "56",
+          "0.31",
+          "2.80",
+          "0.40",
+          "3.7",
+          "41",
+          "58",
+          "4.71",
+          "500"
+        ],
+        [
+          "84323XX",
+          "6",
+          "84",
+          "0.31",
+          "3.40",
+          "0.40",
+          "4.3",
+          "62",
+          "75",
+          "3.14",
           "500"
         ]
       ],
+      "catalogueNo": "843",
       "info": {
         "features": [
-          "Coaxial design for minimal interference",
-          "RoHS",
-          "High-frequency support",
-          "Durable construction",
-          "Low signal loss",
-          "Compatible with various devices",
-          "Available in different lengths"
+          "Flame retardant.",
+          "Highly resistant against acids, lyes, petrol and diesel.",
+          "Extra flexibility."
         ],
         "technical": [
-          "Temperature range : -40°C to +105°C",
-          "Characteristic Impedance : 50 ± 3Ω"
+          "Temperature Range : -40°C to +125°C (3000 Hours)",
+          "Test Voltage : 3kV (r.m.s.) for cables < 0.5 mm²",
+          "5kV (r.m.s.) for cables ≥ 0.5 mm²",
+          "Standard : ISO 6722,Class C",
+          "FL : Automotive Cable",
+          "R : Reduced wall Thickness",
+          "2X : Cross Linked PE",
+          "B : Asymmetrical"
         ],
         "application": [
-          "Coaxial cables commonly used due to shielding and low signal loss",
-          "Used to transmit RF signal between antenna and receiver / transmitter"
+          "Low-Tension electric wire for Automobiles.",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits."
         ],
         "construction": [
-          "Conductor : Solid Bare Copper Conductor CU ETP1 EN 13602",
-          "Insulation : Polypropylene foamed",
-          "Shield : Copper foil with APC braid",
-          "Outer sheath : Polyvinyl chloride (PVC) - Black"
+          "Conductor : Soft - Annealed Electrolytic Copper E-Cu ETP1 According to DIN 13602, Bare conductor",
+          "Insulation : PE-X, with properties according to ISO 6722, Class C.",
+          "Colour : As per customer order.",
+          "Single core."
         ]
       },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxo8wb23.png?v=1797311897244",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxo8wb23-3d.png?v=1797312459251"
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/d478d997b7.png?v=1794891791257",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/d478d997b7-3d.png?v=1794891795527"
     },
     {
       "id": "new-mxr6sqjh",
@@ -11138,6 +10992,288 @@
       }
     },
     {
+      "id": "new-mxnavv7w",
+      "family": "automotive",
+      "name": "Coaxial 105 50 2DS",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMin / Max",
+        "Screen Max.",
+        "Outersheath wall thickness Min.",
+        "Overall Diameter \nMin / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D23396XXYY",
+          "0.40",
+          "7",
+          "0.28",
+          "2.0 / 2.2",
+          "0.16",
+          "0.28",
+          "4.0 / 4.4",
+          "42",
+          "48.6",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Coaxial design for minimal interference",
+          "RoHS",
+          "High-frequency support",
+          "Durable construction",
+          "Low signal loss",
+          "Compatible with various devices",
+          "Available in different lengths"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C",
+          "Characteristic Impedance : 50 ± 3Ω"
+        ],
+        "application": [
+          "Coaxial cables commonly used due to shielding and low signal loss",
+          "Used to transmit RF signal between antenna and receiver / transmitter"
+        ],
+        "construction": [
+          "Conductor : Tinned Copper Conductor Cu ETP1 EN 13602",
+          "Insulation : Polypropylene Foamed - White",
+          "Braid : ATC",
+          "Outer sheath : Polyvinyl chloride (PVC) - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w.png?v=1797310081785",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w-3d.png?v=1797310096103"
+    },
+    {
+      "id": "48ee3e940c",
+      "family": "automotive",
+      "name": "AEX f",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section mm²",
+        "No. of Strands Nos",
+        "Diameter of Single wire max. mm",
+        "Conductor Diameter Approx. mm",
+        "Insulation Wall Thickness Nom. mm",
+        "Overall Diameter (Nom/Max) mm",
+        "Weight Approx. Kg/Km",
+        "Max. Conductor Resistance at 20°C Ω/km",
+        "Current Carrying Capacity Amps",
+        "Standard Length* mtrs"
+      ],
+      "rows": [
+        [
+          "81406XX",
+          "0.5",
+          "20",
+          "0.18",
+          "1.0",
+          "0.5",
+          "2.0/2.2",
+          "10",
+          "36.7",
+          "16",
+          "500"
+        ],
+        [
+          "81408XX",
+          "0.75",
+          "30",
+          "0.18",
+          "1.2",
+          "0.5",
+          "2.2/2.4",
+          "13",
+          "24.4",
+          "21",
+          "500"
+        ],
+        [
+          "81412XX",
+          "1.25",
+          "50",
+          "0.18",
+          "1.5",
+          "0.5",
+          "2.72.9",
+          "18",
+          "14.7",
+          "29",
+          "500"
+        ],
+        [
+          "81414XX",
+          "2",
+          "37",
+          "0.26",
+          "1.8",
+          "0.6",
+          "3.0/3.3",
+          "27",
+          "9.50",
+          "37",
+          "500"
+        ],
+        [
+          "81455XX",
+          "15",
+          "19/9",
+          "0.32",
+          "5.3",
+          "1.1",
+          "7.5/8.0",
+          "166",
+          "1.37",
+          "129",
+          "500"
+        ],
+        [
+          "81456XX",
+          "20",
+          "19/13",
+          "0.32",
+          "6.5",
+          "1.1",
+          "8.7/9.3",
+          "215",
+          "0.946",
+          "162",
+          "500"
+        ],
+        [
+          "81457XX",
+          "30",
+          "19/19",
+          "0.32",
+          "7.8",
+          "1.4",
+          "10.6/11.3",
+          "320",
+          "0.647",
+          "204",
+          "500"
+        ],
+        [
+          "81458XX",
+          "40",
+          "19/26",
+          "0.32",
+          "9.1",
+          "1.4",
+          "11.9/12.6",
+          "420",
+          "0.473",
+          "246",
+          "500"
+        ],
+        [
+          "81434XX",
+          "50",
+          "19/32",
+          "0.32",
+          "10.1",
+          "1.6",
+          "13.3/14.1",
+          "520",
+          "0.384",
+          "287",
+          "500"
+        ],
+        [
+          "81435XX",
+          "60",
+          "19/39",
+          "0.32",
+          "11.1",
+          "1.6",
+          "14.3/15.1",
+          "620",
+          "0.315",
+          "328",
+          "500"
+        ],
+        [
+          "81459XX",
+          "85",
+          "19/56",
+          "0.32",
+          "13.1",
+          "2.0",
+          "17.1/18.1",
+          "895",
+          "0.220",
+          "422",
+          "500"
+        ],
+        [
+          "81439XX",
+          "100",
+          "19/71",
+          "0.32",
+          "14.9",
+          "2.0",
+          "18.9/19.9",
+          "1105",
+          "0.173",
+          "500",
+          "500"
+        ]
+      ],
+      "catalogueNo": "814",
+      "info": {
+        "features": [
+          "Flame retardant",
+          "Highly resistant against acids, lyes, petrol and diesel.",
+          "Extra Flexible conductors with electron beam cross linked polyethylene thin wall insulation for smaller diameter and lesser weight.",
+          "Excellent flexibility.",
+          "Heat resistant."
+        ],
+        "technical": [
+          "Temperature Range : -40°C to +120°C (3000 Hours)",
+          "Standard : JASO D 608: 2014",
+          "Test Voltage : 1 kV",
+          "A : Low tension cables for automobiles",
+          "E : Polyethylene insulated",
+          "X : Electron beam cross linked",
+          "f : Extra flexible conductor",
+          "Conductor Resistance: IEC 60228/BS 6360"
+        ],
+        "application": [
+          "Wire harness of low-tension electric circuits for automobiles.",
+          "Used in motorcycles and other motor vehicles for starting, charging, lighting, signal and instrument panel circuits.",
+          "Especially used for circuits requiring heat resistance."
+        ],
+        "construction": [
+          "Conductor : Soft-annealed electrolytic copper E-Cu ETP1 according to JIS C 3102, bare conductor construction according to JASO D 608:2014",
+          "Insulation : Electron beam cross linked polyethylene",
+          "Colour : As per customer order.",
+          "SIngle Core"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/48ee3e940c.png?v=1784743966945",
+      "colorNote": "Current Carrying capacity given is for the maximum conductor operating temperature of 105°C and ambient air temperature of 40°C."
+    },
+    {
       "id": "new-mxoayaxu",
       "family": "automotive",
       "name": "FLS9Y",
@@ -11323,220 +11459,6 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/c202fefa79.png?v=1795092472434",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/c202fefa79-3d.png?v=1795092475890"
-    },
-    {
-      "id": "new-mx4dh2dd",
-      "family": "automotive",
-      "name": "FLRYW-F",
-      "headers": [
-        "Part Number",
-        "Conductor Construction — Nominal Cross- Section",
-        "No. of Strands",
-        "Diameter of Single wire max.",
-        "Conductor Diameter Nom.",
-        "Insulation Wall Thickness Nom.",
-        "Core Diameter Min. / Max.",
-        "Weight Approx.",
-        "Max. Conductor Resistance at 20° C (Bare / Tinned)",
-        "Current Carrying Capacity"
-      ],
-      "rows": [
-        [
-          "",
-          "mm²",
-          "Nos.",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "kg/km",
-          "Ω/km",
-          "Amps"
-        ],
-        [
-          "D49723XX",
-          "6.00",
-          "189",
-          "0.21",
-          "3.40",
-          "0.32",
-          "4.00 / 4.30",
-          "67",
-          "3.14 / 3.23",
-          "75"
-        ],
-        [
-          "D49725XX",
-          "8.00",
-          "240",
-          "0.21",
-          "4.30",
-          "0.32",
-          "4.60 / 5.00",
-          "84",
-          "2.38 / 2.52",
-          "91"
-        ],
-        [
-          "D49727XX",
-          "10.00",
-          "320",
-          "0.21",
-          "4.50",
-          "0.48",
-          "5.30 / 6.00",
-          "114",
-          "1.82 / 1.85",
-          "104"
-        ],
-        [
-          "D497A11XX",
-          "12.00",
-          "380",
-          "0.21",
-          "5.40",
-          "0.48",
-          "5.80 / 6.50",
-          "134",
-          "1.52 / 1.60",
-          "116"
-        ],
-        [
-          "D49728XX",
-          "16.00",
-          "512",
-          "0.21",
-          "6.30",
-          "0.52",
-          "6.40 / 7.20",
-          "179",
-          "1.16 / 1.18",
-          "140"
-        ],
-        [
-          "D49756XX",
-          "20.00",
-          "610",
-          "0.21",
-          "6.90",
-          "0.52",
-          "7.00 / 7.80",
-          "211",
-          "0.955 / 0.999",
-          "152"
-        ],
-        [
-          "D49730XX",
-          "25.00",
-          "790",
-          "0.21",
-          "7.80",
-          "0.52",
-          "7.90 / 8.70",
-          "270",
-          "0.743 / 0.757",
-          "190"
-        ],
-        [
-          "D49757XX",
-          "30.00",
-          "903",
-          "0.21",
-          "8.30",
-          "0.64",
-          "8.70 / 9.60",
-          "312",
-          "0.647 / 0.684",
-          "208"
-        ],
-        [
-          "D49732XX",
-          "35.00",
-          "1102",
-          "0.21",
-          "9.00",
-          "0.64",
-          "9.40 / 10.40",
-          "377",
-          "0.527 / 0.538",
-          "230"
-        ],
-        [
-          "D49758XX",
-          "40.00",
-          "1235",
-          "0.21",
-          "9.60",
-          "0.71",
-          "10.00 / 11.10",
-          "424",
-          "0.473 / 0.500",
-          "248"
-        ],
-        [
-          "D49734XX",
-          "50.00",
-          "1600",
-          "0.21",
-          "10.50",
-          "0.71",
-          "11.00 / 12.20",
-          "543",
-          "0.368 / 0.375",
-          "285"
-        ],
-        [
-          "D49735XX",
-          "60.00",
-          "1841",
-          "0.21",
-          "11.60",
-          "0.80",
-          "12.00 / 13.30",
-          "627",
-          "0.315 / 0.333",
-          "317"
-        ],
-        [
-          "D49737XX",
-          "70.00",
-          "2147",
-          "0.21",
-          "12.50",
-          "0.80",
-          "13.00 / 14.40",
-          "727",
-          "0.259 / 0.264",
-          "350"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Flame retardant",
-          "Highly resistant against acids, alkaline, petrol and diesel",
-          "Extra flexibility",
-          "RoHS"
-        ],
-        "technical": [
-          "Temperature range : -40°C to +125°C / 3000hrs",
-          "-40°C to +110°C / 3000hrs",
-          "Voltage : 60V",
-          "Min. Bending radius : 5 x Cable OD",
-          "Standard : ISO 19642-3"
-        ],
-        "application": [
-          "Low-tension electric wir for automobiles",
-          "Used in motorcycles and other motr vehicles for starting, charging, lighting, signal and instrument panel circuits",
-          "Especially used for circuits requiring heat resistance"
-        ],
-        "construction": [
-          "Conductor : Bare copper conductor, Asymmetrical Structure C",
-          "Insulation : PVC (Reduced wall thickness)",
-          "Colour : As per customer order"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4dh2dd.png?v=1796110127276",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx4dh2dd-3d.png?v=1796110131793"
     },
     {
       "id": "2a6cd1afa6",
@@ -57060,15 +56982,16 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxeed1s8-3d.png?v=1796717175572"
     },
     {
-      "id": "new-mxnavv7w",
+      "id": "new-mxo85z5g",
       "family": "automotive",
-      "name": "Coaxial 105 50 2DS",
+      "name": "Coaxial 105 50 20G",
       "headers": [
         "Part Number",
         "Conductor Construction — Nominal Cross- Section",
         "No. of Strands",
         "Diameter of Single wire max.",
-        "Conductor Diameter \nMin / Max",
+        "Conductor Diameter \nMax",
+        "Core Diameter\nMin / Max",
         "Screen Max.",
         "Outersheath wall thickness Min.",
         "Overall Diameter \nMin / Max",
@@ -57086,21 +57009,23 @@
           "mm",
           "mm",
           "mm",
+          "mm",
           "kg/km",
           "Ω/km",
           "mtrs"
         ],
         [
-          "D23396XXYY",
-          "0.40",
-          "7",
-          "0.28",
-          "2.0 / 2.2",
+          "D23406XXYY",
+          "0.50",
+          "1",
+          "0.84",
+          "0.84",
+          "2.35 / 2.45",
+          "0.11",
           "0.16",
-          "0.28",
-          "4.0 / 4.4",
-          "42",
-          "48.6",
+          "3.4 / 3.5",
+          "24",
+          "33.9",
           "500"
         ]
       ],
@@ -57131,6 +57056,82 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w.png?v=1797310081785",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxnavv7w-3d.png?v=1797310096103"
+    },
+    {
+      "id": "new-mxo8wb23",
+      "family": "automotive",
+      "name": "Coaxial 105 50 20G-1",
+      "headers": [
+        "Part Number",
+        "Conductor Construction — Nominal Cross- Section",
+        "No. of Strands",
+        "Diameter of Single wire max.",
+        "Conductor Diameter \nMax",
+        "Core Diameter\nMin / Max",
+        "Screen Max.",
+        "Outersheath wall thickness Min.",
+        "Overall Diameter \nMin / Max",
+        "Weight Approx.",
+        "Max. Conductor Resistance at 20° C",
+        "Standard Length*"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "Nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "Ω/km",
+          "mtrs"
+        ],
+        [
+          "D23506XXYY",
+          "0.50",
+          "1",
+          "0.85",
+          "0.85",
+          "2.35 / 2.45",
+          "0.10",
+          "0.16",
+          "3.4 / 3.6",
+          "23",
+          "33.9",
+          "500"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Coaxial design for minimal interference",
+          "RoHS",
+          "High-frequency support",
+          "Durable construction",
+          "Low signal loss",
+          "Compatible with various devices",
+          "Available in different lengths"
+        ],
+        "technical": [
+          "Temperature range : -40°C to +105°C",
+          "Characteristic Impedance : 50 ± 3Ω"
+        ],
+        "application": [
+          "Coaxial cables commonly used due to shielding and low signal loss",
+          "Used to transmit RF signal between antenna and receiver / transmitter"
+        ],
+        "construction": [
+          "Conductor : Solid Bare Copper Conductor CU ETP1 EN 13602",
+          "Insulation : Polypropylene foamed",
+          "Shield : Copper foil with APC braid",
+          "Outer sheath : Polyvinyl chloride (PVC) - Black"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxo8wb23.png?v=1797311897244",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mxo8wb23-3d.png?v=1797312459251"
     },
     {
       "id": "4aafd0241b",
