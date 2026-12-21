@@ -1,15 +1,15 @@
 {
   "series": [
     {
-      "id": "251057cc5d",
+      "id": "57e39f994b",
       "family": "emd-locomotive",
-      "name": "Siechem EMD/40019324 ATC, 125°C Diesel Electric Locomotive Cables",
+      "name": "Siechem EMD/9513207 ATC, 80°C Diesel Electric Locomotive Cables",
       "headers": [
         "EMD Part Number",
         "Number of Cores and Conductor Size",
-        "Nom. Outer \nDiameter",
-        "Nom. Outer \nDiameter",
-        "Total Weight approx."
+        "Outer Diameter in m m",
+        "",
+        "Total Weight Kg/Km approx."
       ],
       "rows": [
         [
@@ -20,14 +20,14 @@
           "Kg/Km"
         ],
         [
-          "40019324",
-          "2Cx20 AWG",
-          "6.1976+0.152/6.1976-0.381",
-          "0.244+0.006/0.244-0.015",
-          "73.19"
+          "9513207",
+          "5Cx16 AWG",
+          "10.414 ± 0.508",
+          "0.41 ± 0.02",
+          "178.57"
         ]
       ],
-      "catalogueNo": "40019324",
+      "catalogueNo": "9513207",
       "info": {
         "features": [
           "Excellent resistance to high and low temperature",
@@ -41,9 +41,9 @@
           "Electron Beam Cross Linked."
         ],
         "technical": [
-          "Temperature Range : -55C to +125°C (>10000 hrs @ +125°C).",
-          "Rated Voltage : 250 V DC",
-          "Specification: EDPS 179 -40019324",
+          "Temperature Range: -55°C to +80°C (>10000 hrs @ +125°C).",
+          "Specification: EDPS 179 -9513207",
+          "Voltage: 600 V AC",
           "NFPA -130"
         ],
         "application": [
@@ -52,14 +52,13 @@
         ],
         "construction": [
           "Conductor: Annealed Tinned Copper Flexible Conductor.",
-          "Insulation: Specially formulated Dual",
-          "Layer, EBXL 125°C",
-          "Braiding",
+          "Insulation: Specially formulated Dual Layer, EBXL 125°C",
           "Tape: Polyester",
-          "Inner shield: Cu.Mylar Tape",
+          "Screening: Al.Mylar Tape",
           "Drain wire: ATC",
-          "Outer shield: ATC",
-          "Outer sheath: Specially formulated Dual Layer, EBXL 125°C",
+          "Shielding: ATC",
+          "Tape: Polyester",
+          "Outer sheath: Neoprene",
           "Colour : Grey or as per Customer order."
         ]
       }
@@ -1016,15 +1015,14 @@
       }
     },
     {
-      "id": "4f9492ea97",
+      "id": "251057cc5d",
       "family": "emd-locomotive",
-      "name": "Siechem ATC, 125°C Diesel Electric Locomotive Cables",
+      "name": "Siechem EMD/40019324 ATC, 125°C Diesel Electric Locomotive Cables",
       "headers": [
-        "Part Number",
+        "EMD Part Number",
         "Number of Cores and Conductor Size",
-        "Nom. Outer Diameter",
-        "Nom. Outer Diameter",
-        "Conductor Resistance at 20° C",
+        "Nom. Outer \nDiameter",
+        "Nom. Outer \nDiameter",
         "Total Weight approx."
       ],
       "rows": [
@@ -1032,34 +1030,34 @@
           "",
           "Nos x AWG",
           "mm",
-          "inches",
-          "ohm/km",
+          "Inches",
           "Kg/Km"
         ],
         [
-          "2608004",
-          "4Cx16 AWG",
-          "11.94 ± 0.57",
-          "0.470± 0.02",
-          "15.81",
-          "223.13"
+          "40019324",
+          "2Cx20 AWG",
+          "6.1976+0.152/6.1976-0.381",
+          "0.244+0.006/0.244-0.015",
+          "73.19"
         ]
       ],
-      "catalogueNo": "2608004",
+      "catalogueNo": "40019324",
       "info": {
         "features": [
           "Excellent resistance to high and low temperature",
           "Outstanding Flame retardant",
+          "Halogen free",
           "Excellent flexibility",
           "Resistance to Oil, Fuel, Ozone and Weathering.",
           "Easy to strip",
-          "Very Low smoke density",
+          "Low smoke density",
           "Soldering iron resistant",
           "Electron Beam Cross Linked."
         ],
         "technical": [
-          "Temperature Range: -65°C to +125°C",
-          "Voltage Grade: 600 V",
+          "Temperature Range : -55C to +125°C (>10000 hrs @ +125°C).",
+          "Rated Voltage : 250 V DC",
+          "Specification: EDPS 179 -40019324",
           "NFPA -130"
         ],
         "application": [
@@ -1068,12 +1066,15 @@
         ],
         "construction": [
           "Conductor: Annealed Tinned Copper Flexible Conductor.",
-          "Insulation: Electron Beam Cross linked Specially Formulated Polyolefin",
-          "Individual Shielding: ATC Min 95% Coverage",
-          "Filler: Optional",
+          "Insulation: Specially formulated Dual",
+          "Layer, EBXL 125°C",
+          "Braiding",
           "Tape: Polyester",
-          "Outer sheath: Electron Beam Cross Linked polyolefin",
-          "Colour : Dark Grey."
+          "Inner shield: Cu.Mylar Tape",
+          "Drain wire: ATC",
+          "Outer shield: ATC",
+          "Outer sheath: Specially formulated Dual Layer, EBXL 125°C",
+          "Colour : Grey or as per Customer order."
         ]
       }
     },
@@ -1455,6 +1456,68 @@
       }
     },
     {
+      "id": "4f9492ea97",
+      "family": "emd-locomotive",
+      "name": "Siechem ATC, 125°C Diesel Electric Locomotive Cables",
+      "headers": [
+        "Part Number",
+        "Number of Cores and Conductor Size",
+        "Nom. Outer Diameter",
+        "Nom. Outer Diameter",
+        "Conductor Resistance at 20° C",
+        "Total Weight approx."
+      ],
+      "rows": [
+        [
+          "",
+          "Nos x AWG",
+          "mm",
+          "inches",
+          "ohm/km",
+          "Kg/Km"
+        ],
+        [
+          "2608004",
+          "4Cx16 AWG",
+          "11.94 ± 0.57",
+          "0.470± 0.02",
+          "15.81",
+          "223.13"
+        ]
+      ],
+      "catalogueNo": "2608004",
+      "info": {
+        "features": [
+          "Excellent resistance to high and low temperature",
+          "Outstanding Flame retardant",
+          "Excellent flexibility",
+          "Resistance to Oil, Fuel, Ozone and Weathering.",
+          "Easy to strip",
+          "Very Low smoke density",
+          "Soldering iron resistant",
+          "Electron Beam Cross Linked."
+        ],
+        "technical": [
+          "Temperature Range: -65°C to +125°C",
+          "Voltage Grade: 600 V",
+          "NFPA -130"
+        ],
+        "application": [
+          "Thin-walled Flexible EBXL Cables for Tap Changer of Electric Locomotives.",
+          "For Diesel Electric Locomotive Cables."
+        ],
+        "construction": [
+          "Conductor: Annealed Tinned Copper Flexible Conductor.",
+          "Insulation: Electron Beam Cross linked Specially Formulated Polyolefin",
+          "Individual Shielding: ATC Min 95% Coverage",
+          "Filler: Optional",
+          "Tape: Polyester",
+          "Outer sheath: Electron Beam Cross Linked polyolefin",
+          "Colour : Dark Grey."
+        ]
+      }
+    },
+    {
       "id": "4883e61e74",
       "family": "emd-locomotive",
       "name": "Siechem EMD/40012496 ATC, 110°C Diesel Electric Locomotive Cables",
@@ -1571,69 +1634,6 @@
           "Layer, EBXL125°C.",
           "Laid up : Cores are twisted.",
           "Colour : Yellow/Brown, Yellow/Red, Yellow/Orange or as per Customer order."
-        ]
-      }
-    },
-    {
-      "id": "57e39f994b",
-      "family": "emd-locomotive",
-      "name": "Siechem EMD/9513207 ATC, 80°C Diesel Electric Locomotive Cables",
-      "headers": [
-        "EMD Part Number",
-        "Number of Cores and Conductor Size",
-        "Outer Diameter in m m",
-        "",
-        "Total Weight Kg/Km approx."
-      ],
-      "rows": [
-        [
-          "",
-          "Nos x AWG",
-          "mm",
-          "Inches",
-          "Kg/Km"
-        ],
-        [
-          "9513207",
-          "5Cx16 AWG",
-          "10.414 ± 0.508",
-          "0.41 ± 0.02",
-          "178.57"
-        ]
-      ],
-      "catalogueNo": "9513207",
-      "info": {
-        "features": [
-          "Excellent resistance to high and low temperature",
-          "Outstanding Flame retardant",
-          "Halogen free",
-          "Excellent flexibility",
-          "Resistance to Oil, Fuel, Ozone and Weathering.",
-          "Easy to strip",
-          "Low smoke density",
-          "Soldering iron resistant",
-          "Electron Beam Cross Linked."
-        ],
-        "technical": [
-          "Temperature Range: -55°C to +80°C (>10000 hrs @ +125°C).",
-          "Specification: EDPS 179 -9513207",
-          "Voltage: 600 V AC",
-          "NFPA -130"
-        ],
-        "application": [
-          "Thin-walled Flexible EBXL Cables for Tap Changer of Electric Locomotives.",
-          "For Diesel Electric Locomotive Cables."
-        ],
-        "construction": [
-          "Conductor: Annealed Tinned Copper Flexible Conductor.",
-          "Insulation: Specially formulated Dual Layer, EBXL 125°C",
-          "Tape: Polyester",
-          "Screening: Al.Mylar Tape",
-          "Drain wire: ATC",
-          "Shielding: ATC",
-          "Tape: Polyester",
-          "Outer sheath: Neoprene",
-          "Colour : Grey or as per Customer order."
         ]
       }
     }
