@@ -37,11 +37,6 @@ const SKIP_PAGES = new Set([
   'fgreview.html',
 ]);
 
-/* WIP drafts kept in the working tree — not part of the public site */
-const SKIP_PATTERNS = [
-  /^company\/key-persons-design-\d+\.html$/,
-];
-
 /* The homepage is served at / via a rewrite in vercel.json */
 const HOME = 'siechem-redesign.html';
 
@@ -71,7 +66,7 @@ async function walk(dir, out = []) {
 }
 
 const pages = (await walk(ROOT))
-  .filter(p => !SKIP_PAGES.has(p) && !SKIP_PATTERNS.some(re => re.test(p)))
+  .filter(p => !SKIP_PAGES.has(p))
   .sort();
 
 const today = new Date().toISOString().slice(0, 10);

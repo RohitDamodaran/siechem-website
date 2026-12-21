@@ -32,39 +32,27 @@ catalog/data/review-flags.json
 .claude/
 ```
 
-### 1.3 Six Key Persons design drafts — `company/key-persons-design-1.html` … `-6.html` (untracked)
-Design explorations for the Key Persons page. The live page is still `company/key-persons.html`; one variant needs to be picked and merged.
+### 1.3 Removed draft prototypes (21 Dec 2026)
+- `company/key-persons-design-1.html` … `-6.html` — six Key Persons layout mock-ups; deleted because the live `company/key-persons.html` design is the one in use.
+- `admin/admin-family-preview.html` — old admin table mock-up; deleted.
 
-| File | Title |
-|---|---|
-| `company/key-persons-design-1.html` | Design 1: Executive Spotlight & Department Tabs |
-| `company/key-persons-design-2.html` | Design 2: Editorial Portrait Cards |
-| `company/key-persons-design-3.html` | Design 3: Organizational Pillars & Hierarchy |
-| `company/key-persons-design-4.html` | Design 4: Interactive Spotlight & Roster |
-| `company/key-persons-design-5.html` | Design 5: Swiss Industrial Index |
-| `company/key-persons-design-6.html` | Design 6: 3D Horizontal Scroll Deck |
-
-### 1.4 Admin page preview — `admin/admin-family-preview.html` (untracked)
-A static mock-up titled "Admin Preview: Automotive Primary Cables" (approx. 216 lines). Not wired into the admin flow.
-
-### 1.5 Domain references updated to `www.siechem.in` (modified — 21 Dec 2026)
+### 1.4 Domain references updated to `www.siechem.in` (modified — 21 Dec 2026)
 All public-facing domain references were switched from the legacy `https://siechem.vercel.app` to `https://www.siechem.in`:
 
 - **Canonical and `og:url` tags**: the 12 pages that pointed at `siechem.vercel.app` were updated; `og:url` on 11 pages updated; a canonical tag was **added to 59 pages** that had none. All 71 public pages in the sitemap now carry a self-referencing canonical on `https://www.siechem.in`.
 - `robots.txt`: Sitemap line → `https://www.siechem.in/sitemap.xml`.
-- `scripts/gen-sitemap.mjs`: `ORIGIN` → `https://www.siechem.in`; also skips WIP drafts (`company/key-persons-design-*.html`) and `fgreview.html` so they never enter the sitemap.
+- `scripts/gen-sitemap.mjs`: `ORIGIN` → `https://www.siechem.in`; skips the scratch `fgreview.html` so it never enters the sitemap.
 - `sitemap.xml`: regenerated — 69 URLs, all on `www.siechem.in`.
 - `api/quote.js`: "Submitted via www.siechem.in" and the footer link in the customer email updated.
 - `catalogue-view.html` deliberately has no canonical (query-param template, excluded from the sitemap).
 
 **Still to do for the cutover (deploy-side):** commit + push so Vercel rebuilds; confirm `siechem.in` / `www.siechem.in` show *Valid Configuration* + certificate in Vercel → Domains; verify the domain in Google Search Console and submit `/sitemap.xml`; add redirects for high-traffic URLs from the old `siechem.com` site.
 
-**Note on `fgreview.html`:** this untracked file in the repo root is a saved copy of FortiGuard's "Web Filter Classification Rating Request" page (not part of the site), and `company/key-persons-design-*.html` are WIP drafts. Do not commit them; `node scripts/minify.mjs` copies everything not in its `EXCLUDE` list into `dist/`, so anything committed and pushed is served publicly.
+**Note on `fgreview.html`:** this untracked file in the repo root is a saved copy of FortiGuard's "Web Filter Classification Rating Request" page (scratch only — never commit it). `node scripts/minify.mjs` copies everything not in its `EXCLUDE` list into `dist/`, so anything committed and pushed is served publicly.
 
-### ⚠️ Caution with the untracked files
-- The drafts sit in **deployed folders** (`company/`, `admin/`). Every file in a deployed folder is public after the next push to `main`.
-- **Avoid `git add .`** — add files by name. Only commit the design file and preview once the team has chosen what to keep, and add the rest to `.vercelignore` or delete them.
-- `admin/admin-family-preview.html` is currently **not** in `.vercelignore`, so pushing it as-is makes it publicly reachable (the static page itself has no secret data, but it is still visible).
+### ⚠️ Caution with untracked files
+- **Avoid `git add .`** — add files by name.
+- Keep scratch files like `fgreview.html` out of the repo, or delete them before committing.
 
 ---
 
@@ -75,7 +63,7 @@ Ordered roughly by priority.
 ### 2.1 Domain / SEO cutover to `siechem.in` — **code done (21 Dec 2026), awaiting deploy**
 Verified live: `https://siechem.in` returns `308` → `https://www.siechem.in/`, and `www.siechem.in` returns `200` with a valid Let's Encrypt certificate (no chain errors). So `https://www.siechem.in` is the canonical host.
 
-**Done in the working tree** (see §1.5): canonical/`og:url` tags updated and missing ones added across all public pages; `robots.txt`, `scripts/gen-sitemap.mjs`, `sitemap.xml` and `api/quote.js` updated. No `siechem.vercel.app` references remain in site code.
+**Done in the working tree** (see §1.4): canonical/`og:url` tags updated and missing ones added across all public pages; `robots.txt`, `scripts/gen-sitemap.mjs`, `sitemap.xml` and `api/quote.js` updated. No `siechem.vercel.app` references remain in site code.
 
 **Remaining (deploy-side / manual)**
 1. Commit and push to `main`; confirm the Vercel deploy succeeds.
@@ -158,8 +146,8 @@ The old site is still served by the previous cPanel web host (DNS on Cloudflare)
 
 ## 5. Suggested order of work
 
-1. Review and merge the homepage mobile fix + `.vercelignore` change, and commit the domain-reference fix (§1.5) so the canonical cutover goes live.
-2. Pick one Key Persons design variant, decide what to do with the other drafts and the admin preview.
+1. Review and merge the homepage mobile fix + `.vercelignore` change, and commit the domain-reference fix (§1.4) so the canonical cutover goes live.
+2. ~~Pick one Key Persons design variant and decide about the drafts/admin preview~~ — all six design drafts and the admin preview have been deleted (21 Dec 2026).
 3. ~~Do the domain/SEO cutover (2.1)~~ — code done; finish the deploy-side checks (Search Console, `siechem.com` redirects).
 4. ~~Repoint the 30 PDF links (2.2)~~ — fixed in `families.json` and normalised in `admin-publish.js`; optional: update the URLs in Supabase `admin_families.data`.
 5. Ask the client to upgrade Supabase and Vercel plans (2.4) and supply the four logos (2.5).
