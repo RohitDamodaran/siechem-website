@@ -18,7 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://siechem.vercel.app';
+const ORIGIN = 'https://www.siechem.in';
 
 /* Directories that never contain indexable pages */
 const SKIP_DIRS = new Set([
@@ -34,7 +34,13 @@ const SKIP_PAGES = new Set([
   'products/product-family.html',
   'products/product-variant.html',
   'catalogues/catalogue-view.html',
+  'fgreview.html',
 ]);
+
+/* WIP drafts kept in the working tree — not part of the public site */
+const SKIP_PATTERNS = [
+  /^company\/key-persons-design-\d+\.html$/,
+];
 
 /* The homepage is served at / via a rewrite in vercel.json */
 const HOME = 'siechem-redesign.html';
@@ -65,7 +71,7 @@ async function walk(dir, out = []) {
 }
 
 const pages = (await walk(ROOT))
-  .filter(p => !SKIP_PAGES.has(p))
+  .filter(p => !SKIP_PAGES.has(p) && !SKIP_PATTERNS.some(re => re.test(p)))
   .sort();
 
 const today = new Date().toISOString().slice(0, 10);

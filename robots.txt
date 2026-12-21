@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://siechem.vercel.app/sitemap.xml
+Sitemap: https://www.siechem.in/sitemap.xml

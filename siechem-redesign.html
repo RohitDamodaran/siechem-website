@@ -3,7 +3,7 @@
 
   PURPOSE:
     The main homepage of the Siechem website redesign. This is what visitors land on
-    from siechem.vercel.app/ (/index.html redirects here). It introduces the brand,
+    from www.siechem.in/ (/index.html redirects here). It introduces the brand,
     showcases product segments, displays headline statistics, and funnels visitors
     to either the product pages or the contact/quote page.
 
@@ -44,7 +44,7 @@
   <meta property="og:description"
     content="India's leading specialty wires & cables manufacturer. AS9100, TÜV, UL & MIL-Spec qualified.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://siechem.vercel.app/">
+  <link rel="canonical" href="https://www.siechem.in/">
   <link rel="stylesheet" href="/theme.css">
 
   <style>
@@ -995,7 +995,7 @@
 
     @media (max-width: 640px) {
       .caps-stats-card {
-        padding: 40px;
+        padding: 16px;
         grid-template-columns: repeat(2, 1fr);
         gap: 0;
       }
@@ -1014,8 +1014,9 @@
         border-bottom: none;
       }
 
-      .caps-stat-item:nth-last-child(2) {
-        border-bottom: none;
+      .caps-stat-item:last-child {
+        grid-column: 1 / -1;
+        border-right: none;
       }
     }
 

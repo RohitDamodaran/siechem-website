@@ -110,7 +110,7 @@ function companyEmailHtml({ name, phone, company, email, part_number, cable_type
     <tr><td style="padding:8px 12px;background:#f3f4f6;font-weight:600;">Delivery</td><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;">${esc(delivery) || '—'}</td></tr>
     <tr><td style="padding:8px 12px;background:#f3f4f6;font-weight:600;vertical-align:top;">Notes</td><td style="padding:8px 12px;">${esc(message) || '—'}</td></tr>
   </table>
-  <p style="margin-top:20px;font-size:12px;color:#9ca3af;">Submitted via siechem.vercel.app</p>
+  <p style="margin-top:20px;font-size:12px;color:#9ca3af;">Submitted via www.siechem.in</p>
 </body></html>`;
 }
 
@@ -214,7 +214,7 @@ function buildSpecEmail({ name, part_number, quantity, delivery, message, cable_
       <p style="margin:0;font-size:12px;color:#9ca3af;">
         <a href="mailto:sales@siechem.com" style="color:#e31e24;text-decoration:none;">sales@siechem.com</a>
         &nbsp;·&nbsp;
-        <a href="https://siechem.vercel.app" style="color:#e31e24;text-decoration:none;">siechem.vercel.app</a>
+        <a href="https://www.siechem.in" style="color:#e31e24;text-decoration:none;">www.siechem.in</a>
       </p>
     </td>
   </tr>
