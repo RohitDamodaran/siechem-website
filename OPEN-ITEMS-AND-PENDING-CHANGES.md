@@ -83,15 +83,13 @@ Verified live: `https://siechem.in` returns `308` → `https://www.siechem.in/`,
 3. Verify the domain in Google Search Console and submit `/sitemap.xml`.
 4. Collect high-traffic URLs from the old `siechem.com` site and add redirects in `vercel.json` for any that would 404.
 
-### 2.2 30 catalogue PDF links point at the old GitHub owner — **high priority**
-In `catalog/data/families.json`, all 30 unique catalogue PDF URLs look like:
-```
-https://github.com/nareshh3105/siechem-website/releases/download/catalogues-v1/aero-44.pdf
-```
-The repo now belongs to `RohitDamodaran/siechem-website`. The old links work only because GitHub redirects them; that redirect disappears if the old username ever creates a repo with the same name.
+### 2.2 30 catalogue PDF links point at the old GitHub owner — **fixed (21 Dec 2026)**
+All 30 `datasheets[].url` entries in `catalog/data/families.json` now use the current repo owner:
+`https://github.com/RohitDamodaran/siechem-website/releases/download/catalogues-v1/<file>.pdf` (all 30 verified HTTP 200).
 
-**Important:** `catalog/data/*.json` is generated. The next admin **Publish** overwrites hand edits.
-**To do:** fix the URLs in the admin panel's family fields (so Supabase stores the corrected links), then Publish. Longer term, move the PDFs to Supabase Storage or another host to remove the dependency on GitHub Releases.
+Because `families.json` is regenerated from Supabase's `admin_families.data` column, `api/admin-publish.js` now also rewrites the legacy `nareshh3105` prefix to the current `REPO` on every publish — so the old owner cannot come back through Publish.
+
+**Optional follow-up:** the `data` JSON stored in Supabase still contains the old owner URLs. Publishing normalises them in the output, so the site is fine, but updating the DB rows directly would keep the admin database consistent. Longer term, moving the PDFs to Supabase Storage or another host would remove the dependency on GitHub Releases.
 
 ### 2.3 Legacy Vercel project decommission — **high priority, unblocked once 2.1 is deployed**
 The original project at `siechem.vercel.app` (previous maintainer's personal account) still exists as a rollback. The code no longer references it, but **keep it until the new canonical setup is deployed and verified**. Once stable: delete the project and its deploy hook, revoke the previous maintainer's personal GitHub token, and rotate any credentials shared outside a password manager.
@@ -163,7 +161,7 @@ The old site is still served by the previous cPanel web host (DNS on Cloudflare)
 1. Review and merge the homepage mobile fix + `.vercelignore` change, and commit the domain-reference fix (§1.5) so the canonical cutover goes live.
 2. Pick one Key Persons design variant, decide what to do with the other drafts and the admin preview.
 3. ~~Do the domain/SEO cutover (2.1)~~ — code done; finish the deploy-side checks (Search Console, `siechem.com` redirects).
-4. Repoint the 30 PDF links through admin (2.2), then Publish.
+4. ~~Repoint the 30 PDF links (2.2)~~ — fixed in `families.json` and normalised in `admin-publish.js`; optional: update the URLs in Supabase `admin_families.data`.
 5. Ask the client to upgrade Supabase and Vercel plans (2.4) and supply the four logos (2.5).
 6. Once the domain fix is live and verified, decommission the legacy project (2.3).
 7. Quick code fixes: shrink `cer-5.png`/`cer-18.png`, sanitise admin error messages, env-var for `REPO`.

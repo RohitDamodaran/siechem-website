@@ -13,6 +13,24 @@ const { supabaseAdmin } = require('./_lib/supabaseAdmin');
 const REPO = 'RohitDamodaran/siechem-website';
 const BRANCH = 'main';
 
+// Catalogue PDFs are GitHub Release assets. Older DB rows still point at the
+// pre-transfer repo owner; rewrite those URLs to the current repo on publish so
+// the regenerated families.json never reintroduces the old owner.
+const LEGACY_REPO_URL = 'https://github.com/nareshh3105/siechem-website/';
+const CURRENT_REPO_URL = `https://github.com/${REPO}/`;
+
+function normalizeDatasheetUrls(data) {
+  if (!data || !Array.isArray(data.datasheets)) return data;
+  return {
+    ...data,
+    datasheets: data.datasheets.map(d =>
+      typeof d.url === 'string' && d.url.startsWith(LEGACY_REPO_URL)
+        ? { ...d, url: CURRENT_REPO_URL + d.url.slice(LEGACY_REPO_URL.length) }
+        : d
+    )
+  };
+}
+
 async function gh(path, opts = {}) {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error('GITHUB_TOKEN is not set');
@@ -117,7 +135,7 @@ module.exports = async function handler(req, res) {
     // live seriesCount recomputed from the DB.
     const familiesJson = {
       families: families.map(f => ({
-        ...f.data,
+        ...normalizeDatasheetUrls(f.data),
         id: f.id,
         name: f.name,
         segment: f.segment,
