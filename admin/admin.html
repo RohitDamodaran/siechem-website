@@ -176,7 +176,7 @@
           <h2>${seg} <span class="seg-count">(${bySegment[seg].length})</span></h2>
           <div class="family-grid">
             ${bySegment[seg].map(f => `
-              <a class="family-card" href="/admin/admin-family.html?f=${encodeURIComponent(f.id)}">
+              <a class="family-card" href="/admin/admin-family?f=${encodeURIComponent(f.id)}">
                 <svg class="go-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <h3>${f.name}</h3>
                 <p>${(f.summary || '').slice(0, 90)}${(f.summary || '').length > 90 ? '…' : ''}</p>

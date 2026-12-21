@@ -107,9 +107,9 @@ The form posts to `/api/quote`, which escapes the input and sends two emails: th
 ```bash
 git clone https://github.com/RohitDamodaran/siechem-website.git
 cd siechem-website
-python -m http.server 8321
+node scripts/serve.mjs
 ```
-Open `http://localhost:8321/siechem-redesign.html`. Use a server, not a double-click on the file, because pages load `/theme.css` and JSON by site-root paths.
+Open `http://localhost:8321/`. Use a server, not a double-click on the file, because pages load `/theme.css` and JSON by site-root paths. The site uses extensionless URLs (`cleanUrls` in `vercel.json`); `scripts/serve.mjs` mirrors that locally, whereas plain `python -m http.server` would 404 on internal links.
 
 This covers the public pages. The admin panel and forms need the API:
 ```bash

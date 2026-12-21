@@ -1,18 +1,18 @@
 <!--
-  FILE: /company/catalogues.html
+  FILE: /company/catalogues
 
   PURPOSE:
     Technical literature download hub. Lists every Siechem product catalogue as a
     visual card (dark mock-cover design), plus an Engineering Toolkit section of
     application notes, white papers, and reference tables. The cards don't have
-    real PDF links yet — they link to /company/contact.html so sales can send the right
+    real PDF links yet — they link to /company/contact so sales can send the right
     document to the right person (prevents outdated versions from circulating).
 
   PAGE SECTIONS (in order):
     1. Nav + breadcrumb      — "Home → Catalogues"
     2. Page hero             — "Every Spec. Every Diagram. One Library." + R&D image
     3. Filter bar            — "By Segment" / "By Standard" toggle (same pattern as
-                                /products/products.html) — segment shows cat-card covers,
+                                /products/products) — segment shows cat-card covers,
                                 standard shows standard pills
     4. Catalogue grid        — each card is a .cat-card with:
                                   • .cat-cover  — dark mock book-cover (3:4 ratio on
@@ -52,10 +52,10 @@
   <meta property="og:title" content="Catalogues & Datasheets | Siechem Wires & Cables">
   <meta property="og:description" content="Download Siechem product catalogues for Aerospace, Automotive, Solar and Industrial cables. Updated datasheets and compliance documents.">
   <meta property="og:image" content="https://www.siechem.in/screenshots/og-home.jpg">
-  <meta property="og:url" content="https://www.siechem.in/company/catalogues.html">
+  <meta property="og:url" content="https://www.siechem.in/company/catalogues">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://www.siechem.in/company/catalogues.html">
+  <link rel="canonical" href="https://www.siechem.in/company/catalogues">
   <link rel="stylesheet" href="/theme.css">
   <style>
     .cat-card {
@@ -213,92 +213,92 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
+      <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
       <div class="nav-links">
-        <a href="/siechem-redesign.html" class="nav-link">Home</a>
+        <a href="/" class="nav-link">Home</a>
         <div class="nav-company-dropdown">
-        <a href="/company/about.html" class="nav-link nav-company-trigger">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <a href="/company/about" class="nav-link nav-company-trigger">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
         <div class="nav-company-menu">
           <div class="nav-company-grid">
-            <a href="/company/about.html" class="nav-company-item">About Us</a>
-            <a href="/company/mds-message.html" class="nav-company-item">MD's Message</a>
-            <a href="/company/key-persons.html" class="nav-company-item">Key Persons</a>
-            <a href="/company/manufacturing-facility.html" class="nav-company-item">Manufacturing Facility</a>
-            <a href="/company/testing-facilities.html" class="nav-company-item">Testing Facilities</a>
-            <a href="/company/research-development.html" class="nav-company-item">Research &amp; Development</a>
-            <a href="/company/ethical-values.html" class="nav-company-item">Ethical Values</a>
-            <a href="/company/mission-vision.html" class="nav-company-item">Mission &amp; Vision</a>
-            <a href="/company/ppt.html" class="nav-company-item">PPT</a>
-            <a href="/company/policies.html" class="nav-company-item">Policies</a>
-            <a href="/company/csr.html" class="nav-company-item">CSR</a>
-            <a href="/company/careers.html" class="nav-company-item">Careers</a>
-            <a href="/company/events.html" class="nav-company-item">Events</a>
-            <a href="/company/privacy-policy.html" class="nav-company-item">Privacy Policy</a>
+            <a href="/company/about" class="nav-company-item">About Us</a>
+            <a href="/company/mds-message" class="nav-company-item">MD's Message</a>
+            <a href="/company/key-persons" class="nav-company-item">Key Persons</a>
+            <a href="/company/manufacturing-facility" class="nav-company-item">Manufacturing Facility</a>
+            <a href="/company/testing-facilities" class="nav-company-item">Testing Facilities</a>
+            <a href="/company/research-development" class="nav-company-item">Research &amp; Development</a>
+            <a href="/company/ethical-values" class="nav-company-item">Ethical Values</a>
+            <a href="/company/mission-vision" class="nav-company-item">Mission &amp; Vision</a>
+            <a href="/company/ppt" class="nav-company-item">PPT</a>
+            <a href="/company/policies" class="nav-company-item">Policies</a>
+            <a href="/company/csr" class="nav-company-item">CSR</a>
+            <a href="/company/careers" class="nav-company-item">Careers</a>
+            <a href="/company/events" class="nav-company-item">Events</a>
+            <a href="/company/privacy-policy" class="nav-company-item">Privacy Policy</a>
           </div>
         </div>
       </div>
-        <a href="/products/products.html" class="nav-link">Products</a>
-        <a href="/company/catalogues.html" class="nav-link active">Catalogues</a>
-        <a href="/company/certifications.html" class="nav-link">Certifications</a>
-        <a href="/company/customers.html" class="nav-link">Customers</a>
+        <a href="/products/products" class="nav-link">Products</a>
+        <a href="/company/catalogues" class="nav-link active">Catalogues</a>
+        <a href="/company/certifications" class="nav-link">Certifications</a>
+        <a href="/company/customers" class="nav-link">Customers</a>
         <div class="nav-company-dropdown">
-          <a href="/tech-support/tech-support.html" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <a href="/tech-support/tech-support" class="nav-link nav-company-trigger">Tech Support <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
           <div class="nav-company-menu nav-company-menu-wide">
             <div class="nav-company-grid-3">
-              <a href="/tech-support/ts-awg-sqmm.html" class="nav-company-item">AWG to Square mm Conversion</a>
-              <a href="/tech-support/ts-braid-shield-calc.html" class="nav-company-item">Braid Shield Calculation</a>
-              <a href="/tech-support/ts-cable-handling.html" class="nav-company-item">Cable Handling System</a>
-              <a href="/tech-support/ts-cable-installation.html" class="nav-company-item">Cable Installation Procedure</a>
-              <a href="/tech-support/ts-cable-life-calc.html" class="nav-company-item">Cable Life Calculation</a>
-              <a href="/tech-support/ts-cable-size-auto.html" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
-              <a href="/tech-support/ts-cable-size-solar.html" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
-              <a href="/tech-support/ts-capacitance-calc.html" class="nav-company-item">Capacitance Calculation</a>
-              <a href="/tech-support/ts-color-code.html" class="nav-company-item">Color Code Chart</a>
-              <a href="/tech-support/ts-ptfe-comparison.html" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
-              <a href="/tech-support/ts-conductor-resistance.html" class="nav-company-item">Conductor Resistance Calculation</a>
-              <a href="/tech-support/ts-current-carrying.html" class="nav-company-item">Current Carrying Capacity Calculation</a>
-              <a href="/tech-support/ts-derating-factors.html" class="nav-company-item">Derating Factors</a>
-              <a href="/tech-support/ts-electrical-losses.html" class="nav-company-item">Electrical Losses Calculation</a>
-              <a href="/tech-support/ts-impedance-calc.html" class="nav-company-item">Impedance Calculation</a>
-              <a href="/tech-support/ts-inductance-calc.html" class="nav-company-item">Inductance Calculation</a>
-              <a href="/tech-support/ts-insulation-resistance.html" class="nav-company-item">Insulation Resistance Calculation</a>
-              <a href="/tech-support/ts-nfpa.html" class="nav-company-item">NFPA Electrical Safety Standard</a>
-              <a href="/tech-support/ts-packaging.html" class="nav-company-item">Packaging of Wires and Cables</a>
-              <a href="/tech-support/ts-publication.html" class="nav-company-item">Publication</a>
-              <a href="/tech-support/ts-reactance-calc.html" class="nav-company-item">Reactance Calculation</a>
-              <a href="/tech-support/ts-short-circuit-calc.html" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
-              <a href="/tech-support/ts-toxicity-index.html" class="nav-company-item">Toxicity Index Calculation</a>
-              <a href="/tech-support/ts-voltage-drop.html" class="nav-company-item">Voltage Drop Calculation</a>
-              <a href="/tech-support/ts-wp-ebeam.html" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
-              <a href="/tech-support/ts-wp-ageing.html" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
+              <a href="/tech-support/ts-awg-sqmm" class="nav-company-item">AWG to Square mm Conversion</a>
+              <a href="/tech-support/ts-braid-shield-calc" class="nav-company-item">Braid Shield Calculation</a>
+              <a href="/tech-support/ts-cable-handling" class="nav-company-item">Cable Handling System</a>
+              <a href="/tech-support/ts-cable-installation" class="nav-company-item">Cable Installation Procedure</a>
+              <a href="/tech-support/ts-cable-life-calc" class="nav-company-item">Cable Life Calculation</a>
+              <a href="/tech-support/ts-cable-size-auto" class="nav-company-item">Cable Size Calculation for Automotive Cable</a>
+              <a href="/tech-support/ts-cable-size-solar" class="nav-company-item">Cable Size Selection for Solar PV Plants</a>
+              <a href="/tech-support/ts-capacitance-calc" class="nav-company-item">Capacitance Calculation</a>
+              <a href="/tech-support/ts-color-code" class="nav-company-item">Color Code Chart</a>
+              <a href="/tech-support/ts-ptfe-comparison" class="nav-company-item">Comparison Chart of PTFE, FEP, PFA, ETFE</a>
+              <a href="/tech-support/ts-conductor-resistance" class="nav-company-item">Conductor Resistance Calculation</a>
+              <a href="/tech-support/ts-current-carrying" class="nav-company-item">Current Carrying Capacity Calculation</a>
+              <a href="/tech-support/ts-derating-factors" class="nav-company-item">Derating Factors</a>
+              <a href="/tech-support/ts-electrical-losses" class="nav-company-item">Electrical Losses Calculation</a>
+              <a href="/tech-support/ts-impedance-calc" class="nav-company-item">Impedance Calculation</a>
+              <a href="/tech-support/ts-inductance-calc" class="nav-company-item">Inductance Calculation</a>
+              <a href="/tech-support/ts-insulation-resistance" class="nav-company-item">Insulation Resistance Calculation</a>
+              <a href="/tech-support/ts-nfpa" class="nav-company-item">NFPA Electrical Safety Standard</a>
+              <a href="/tech-support/ts-packaging" class="nav-company-item">Packaging of Wires and Cables</a>
+              <a href="/tech-support/ts-publication" class="nav-company-item">Publication</a>
+              <a href="/tech-support/ts-reactance-calc" class="nav-company-item">Reactance Calculation</a>
+              <a href="/tech-support/ts-short-circuit-calc" class="nav-company-item">Short Circuit Temperature Rating Calculation</a>
+              <a href="/tech-support/ts-toxicity-index" class="nav-company-item">Toxicity Index Calculation</a>
+              <a href="/tech-support/ts-voltage-drop" class="nav-company-item">Voltage Drop Calculation</a>
+              <a href="/tech-support/ts-wp-ebeam" class="nav-company-item">White Paper: Electron-Beam Crosslinking</a>
+              <a href="/tech-support/ts-wp-ageing" class="nav-company-item">White Paper: Accelerated Ageing &amp; Cable Life</a>
             </div>
           </div>
         </div>
         <div class="nav-company-dropdown">
-          <a href="/resources/res-5s.html" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+          <a href="/resources/res-5s" class="nav-link nav-company-trigger">Resources <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
           <div class="nav-company-menu">
             <div class="nav-company-grid">
-              <a href="/resources/res-5s.html" class="nav-company-item">5S</a>
-              <a href="/resources/res-awards.html" class="nav-company-item">Awards / Recognition</a>
-              <a href="/resources/res-capabilities.html" class="nav-company-item">Capabilities</a>
-              <a href="/resources/res-covid19.html" class="nav-company-item">COVID-19</a>
-              <a href="/resources/res-cricket-teams.html" class="nav-company-item">Cricket Teams</a>
-              <a href="/resources/res-customer-care.html" class="nav-company-item">Customer Care</a>
-              <a href="/resources/res-customer-comments.html" class="nav-company-item">Customer Comments</a>
-              <a href="/resources/res-green-technology.html" class="nav-company-item">Green Technology</a>
-              <a href="/resources/res-metal-trend.html" class="nav-company-item">Metal Trend</a>
-              <a href="/resources/res-part-number-index.html" class="nav-company-item">Part Number Index</a>
-              <a href="/resources/res-reach.html" class="nav-company-item">REACH</a>
-              <a href="/resources/res-rohs.html" class="nav-company-item">RoHS</a>
-              <a href="/resources/res-siechem-erp.html" class="nav-company-item">Siechem ERP</a>
-              <a href="/resources/res-un-global-compact.html" class="nav-company-item">UN Global Compact</a>
+              <a href="/resources/res-5s" class="nav-company-item">5S</a>
+              <a href="/resources/res-awards" class="nav-company-item">Awards / Recognition</a>
+              <a href="/resources/res-capabilities" class="nav-company-item">Capabilities</a>
+              <a href="/resources/res-covid19" class="nav-company-item">COVID-19</a>
+              <a href="/resources/res-cricket-teams" class="nav-company-item">Cricket Teams</a>
+              <a href="/resources/res-customer-care" class="nav-company-item">Customer Care</a>
+              <a href="/resources/res-customer-comments" class="nav-company-item">Customer Comments</a>
+              <a href="/resources/res-green-technology" class="nav-company-item">Green Technology</a>
+              <a href="/resources/res-metal-trend" class="nav-company-item">Metal Trend</a>
+              <a href="/resources/res-part-number-index" class="nav-company-item">Part Number Index</a>
+              <a href="/resources/res-reach" class="nav-company-item">REACH</a>
+              <a href="/resources/res-rohs" class="nav-company-item">RoHS</a>
+              <a href="/resources/res-siechem-erp" class="nav-company-item">Siechem ERP</a>
+              <a href="/resources/res-un-global-compact" class="nav-company-item">UN Global Compact</a>
             </div>
           </div>
         </div>
-        <a href="/company/contact.html" class="nav-link">Contact Us</a>
+        <a href="/company/contact" class="nav-link">Contact Us</a>
       </div>
       <div class="nav-actions">
-        <a href="/company/contact.html" class="nav-cta">Request Quote
+        <a href="/company/contact" class="nav-cta">Request Quote
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </a>
         <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Menu">
@@ -316,45 +316,45 @@
       <div>
       <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="mobile-company-links" id="mob-co-links">
-        <a href="/company/about.html">About Us</a>
-        <a href="/company/mds-message.html">MD's Message</a>
-        <a href="/company/key-persons.html">Key Persons</a>
-        <a href="/company/manufacturing-facility.html">Manufacturing Facility</a>
-        <a href="/company/testing-facilities.html">Testing Facilities</a>
-        <a href="/company/research-development.html">Research &amp; Development</a>
-        <a href="/company/ethical-values.html">Ethical Values</a>
-        <a href="/company/mission-vision.html">Mission &amp; Vision</a>
-        <a href="/company/ppt.html">PPT</a>
-        <a href="/company/policies.html">Policies</a>
-        <a href="/company/csr.html">CSR</a>
-        <a href="/company/careers.html">Careers</a>
-        <a href="/company/events.html">Events</a>
-        <a href="/company/privacy-policy.html">Privacy Policy</a>
+        <a href="/company/about">About Us</a>
+        <a href="/company/mds-message">MD's Message</a>
+        <a href="/company/key-persons">Key Persons</a>
+        <a href="/company/manufacturing-facility">Manufacturing Facility</a>
+        <a href="/company/testing-facilities">Testing Facilities</a>
+        <a href="/company/research-development">Research &amp; Development</a>
+        <a href="/company/ethical-values">Ethical Values</a>
+        <a href="/company/mission-vision">Mission &amp; Vision</a>
+        <a href="/company/ppt">PPT</a>
+        <a href="/company/policies">Policies</a>
+        <a href="/company/csr">CSR</a>
+        <a href="/company/careers">Careers</a>
+        <a href="/company/events">Events</a>
+        <a href="/company/privacy-policy">Privacy Policy</a>
       </div>
     </div>
-      <a href="/products/products.html">Products</a>
-      <a href="/company/catalogues.html">Catalogues</a>
-      <a href="/company/certifications.html">Certifications</a>
-      <a href="/company/customers.html">Customers</a>
+      <a href="/products/products">Products</a>
+      <a href="/company/catalogues">Catalogues</a>
+      <a href="/company/certifications">Certifications</a>
+      <a href="/company/customers">Customers</a>
       <div>
         <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-ts-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Tech Support <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <div class="mobile-techsup-links" id="mob-ts-links">
-          <a href="/tech-support/ts-awg-sqmm.html">AWG to Square mm Conversion</a><a href="/tech-support/ts-braid-shield-calc.html">Braid Shield Calculation</a><a href="/tech-support/ts-cable-handling.html">Cable Handling System</a><a href="/tech-support/ts-cable-installation.html">Cable Installation Procedure</a><a href="/tech-support/ts-cable-life-calc.html">Cable Life Calculation</a><a href="/tech-support/ts-cable-size-auto.html">Cable Size Calculation for Automotive</a><a href="/tech-support/ts-cable-size-solar.html">Cable Size for Solar PV Plants</a><a href="/tech-support/ts-capacitance-calc.html">Capacitance Calculation</a><a href="/tech-support/ts-color-code.html">Color Code Chart</a><a href="/tech-support/ts-ptfe-comparison.html">Comparison: PTFE, FEP, PFA, ETFE</a><a href="/tech-support/ts-conductor-resistance.html">Conductor Resistance Calculation</a><a href="/tech-support/ts-current-carrying.html">Current Carrying Capacity</a><a href="/tech-support/ts-derating-factors.html">Derating Factors</a><a href="/tech-support/ts-electrical-losses.html">Electrical Losses Calculation</a><a href="/tech-support/ts-impedance-calc.html">Impedance Calculation</a><a href="/tech-support/ts-inductance-calc.html">Inductance Calculation</a><a href="/tech-support/ts-insulation-resistance.html">Insulation Resistance Calculation</a><a href="/tech-support/ts-nfpa.html">NFPA Electrical Safety Standard</a><a href="/tech-support/ts-packaging.html">Packaging of Wires and Cables</a><a href="/tech-support/ts-publication.html">Publication</a><a href="/tech-support/ts-reactance-calc.html">Reactance Calculation</a><a href="/tech-support/ts-short-circuit-calc.html">Short Circuit Temp Rating</a><a href="/tech-support/ts-toxicity-index.html">Toxicity Index Calculation</a><a href="/tech-support/ts-voltage-drop.html">Voltage Drop Calculation</a><a href="/tech-support/ts-wp-ebeam.html">White Paper: E-Beam Crosslinking</a><a href="/tech-support/ts-wp-ageing.html">White Paper: Accelerated Ageing</a>
+          <a href="/tech-support/ts-awg-sqmm">AWG to Square mm Conversion</a><a href="/tech-support/ts-braid-shield-calc">Braid Shield Calculation</a><a href="/tech-support/ts-cable-handling">Cable Handling System</a><a href="/tech-support/ts-cable-installation">Cable Installation Procedure</a><a href="/tech-support/ts-cable-life-calc">Cable Life Calculation</a><a href="/tech-support/ts-cable-size-auto">Cable Size Calculation for Automotive</a><a href="/tech-support/ts-cable-size-solar">Cable Size for Solar PV Plants</a><a href="/tech-support/ts-capacitance-calc">Capacitance Calculation</a><a href="/tech-support/ts-color-code">Color Code Chart</a><a href="/tech-support/ts-ptfe-comparison">Comparison: PTFE, FEP, PFA, ETFE</a><a href="/tech-support/ts-conductor-resistance">Conductor Resistance Calculation</a><a href="/tech-support/ts-current-carrying">Current Carrying Capacity</a><a href="/tech-support/ts-derating-factors">Derating Factors</a><a href="/tech-support/ts-electrical-losses">Electrical Losses Calculation</a><a href="/tech-support/ts-impedance-calc">Impedance Calculation</a><a href="/tech-support/ts-inductance-calc">Inductance Calculation</a><a href="/tech-support/ts-insulation-resistance">Insulation Resistance Calculation</a><a href="/tech-support/ts-nfpa">NFPA Electrical Safety Standard</a><a href="/tech-support/ts-packaging">Packaging of Wires and Cables</a><a href="/tech-support/ts-publication">Publication</a><a href="/tech-support/ts-reactance-calc">Reactance Calculation</a><a href="/tech-support/ts-short-circuit-calc">Short Circuit Temp Rating</a><a href="/tech-support/ts-toxicity-index">Toxicity Index Calculation</a><a href="/tech-support/ts-voltage-drop">Voltage Drop Calculation</a><a href="/tech-support/ts-wp-ebeam">White Paper: E-Beam Crosslinking</a><a href="/tech-support/ts-wp-ageing">White Paper: Accelerated Ageing</a>
         </div>
       </div>
       <div>
         <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-res-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Resources <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <div class="mobile-resources-links" id="mob-res-links">
-          <a href="/resources/res-5s.html">5S</a><a href="/resources/res-awards.html">Awards / Recognition</a><a href="/resources/res-capabilities.html">Capabilities</a><a href="/resources/res-covid19.html">COVID-19</a><a href="/resources/res-cricket-teams.html">Cricket Teams</a><a href="/resources/res-customer-care.html">Customer Care</a><a href="/resources/res-customer-comments.html">Customer Comments</a><a href="/resources/res-green-technology.html">Green Technology</a><a href="/resources/res-metal-trend.html">Metal Trend</a><a href="/resources/res-part-number-index.html">Part Number Index</a><a href="/resources/res-reach.html">REACH</a><a href="/resources/res-rohs.html">RoHS</a><a href="/resources/res-siechem-erp.html">Siechem ERP</a><a href="/resources/res-un-global-compact.html">UN Global Compact</a>
+          <a href="/resources/res-5s">5S</a><a href="/resources/res-awards">Awards / Recognition</a><a href="/resources/res-capabilities">Capabilities</a><a href="/resources/res-covid19">COVID-19</a><a href="/resources/res-cricket-teams">Cricket Teams</a><a href="/resources/res-customer-care">Customer Care</a><a href="/resources/res-customer-comments">Customer Comments</a><a href="/resources/res-green-technology">Green Technology</a><a href="/resources/res-metal-trend">Metal Trend</a><a href="/resources/res-part-number-index">Part Number Index</a><a href="/resources/res-reach">REACH</a><a href="/resources/res-rohs">RoHS</a><a href="/resources/res-siechem-erp">Siechem ERP</a><a href="/resources/res-un-global-compact">UN Global Compact</a>
         </div>
       </div>
-      <a href="/company/contact.html">Contact Us</a>
+      <a href="/company/contact">Contact Us</a>
     </div>
   </div>
 
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="/siechem-redesign.html">Home</a><span class="breadcrumb-sep"></span><span>Catalogues</span></div>
+      <div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><span>Catalogues</span></div>
       <div class="page-hero-content">
         <div class="fade-up">
           <div class="eyebrow">Downloads</div>
@@ -398,31 +398,31 @@
         <p class="section-sub">Selection guides, installation procedures, white papers and reference data — everything you need to spec, install and maintain Siechem cables.</p>
       </div>
       <div class="grid grid-3">
-        <a href="/tech-support/tech-support.html" class="toolkit-link">
+        <a href="/tech-support/tech-support" class="toolkit-link">
           <div class="text"><h4>Cable Selection Guide</h4><p>Interactive selection tools &amp; calculators</p></div>
         </a>
-        <a href="/tech-support/ts-cable-installation.html" class="toolkit-link">
+        <a href="/tech-support/ts-cable-installation" class="toolkit-link">
           <div class="text"><h4>Installation Procedures</h4><p>Handling, bending radius &amp; pulling limits</p></div>
         </a>
-        <a href="/tech-support/ts-color-code.html" class="toolkit-link">
+        <a href="/tech-support/ts-color-code" class="toolkit-link">
           <div class="text"><h4>Color Code Reference</h4><p>Core identification &amp; colour standards</p></div>
         </a>
-        <a href="/tech-support/ts-derating-factors.html" class="toolkit-link">
+        <a href="/tech-support/ts-derating-factors" class="toolkit-link">
           <div class="text"><h4>Derating Factor Tables</h4><p>Ambient, grouping &amp; installation factors</p></div>
         </a>
-        <a href="/tech-support/ts-wp-ebeam.html" class="toolkit-link">
+        <a href="/tech-support/ts-wp-ebeam" class="toolkit-link">
           <div class="text"><h4>WP — E-Beam Crosslinking</h4><p>White paper · EBXL process</p></div>
         </a>
-        <a href="/tech-support/ts-wp-ageing.html" class="toolkit-link">
+        <a href="/tech-support/ts-wp-ageing" class="toolkit-link">
           <div class="text"><h4>WP — Accelerated Ageing</h4><p>White paper · thermal endurance</p></div>
         </a>
-        <a href="/tech-support/ts-packaging.html" class="toolkit-link">
+        <a href="/tech-support/ts-packaging" class="toolkit-link">
           <div class="text"><h4>Packaging &amp; Drum Sizes</h4><p>Drum dimensions &amp; standard lengths</p></div>
         </a>
-        <a href="/tech-support/ts-nfpa.html" class="toolkit-link">
+        <a href="/tech-support/ts-nfpa" class="toolkit-link">
           <div class="text"><h4>NFPA Safety Reference</h4><p>Fire safety codes &amp; cable classes</p></div>
         </a>
-        <a href="/company/contact.html" class="toolkit-link">
+        <a href="/company/contact" class="toolkit-link">
           <div class="text"><h4>3D CAD Models (STEP)</h4><p>Available on request — contact us</p></div>
         </a>
       </div>
@@ -449,24 +449,24 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><a href="/siechem-redesign.html" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a><p>India's leading specialty wires &amp; cables manufacturer since 2002.</p></div>
-        <div class="footer-col"><h4>Products</h4><ul><li><a href="/products/products.html">By Segment</a></li><li><a href="/products/products.html">By Standard</a></li><li><a href="/products/product-family.html#f=solar">Solar Cables</a></li></ul></div>
-        <div class="footer-col"><h4>Engineering</h4><ul><li><a href="/tech-support/tech-support.html">AWG Converter</a></li><li><a href="/tech-support/tech-support.html">Voltage Drop</a></li><li><a href="/tech-support/tech-support.html">All Tools</a></li></ul></div>
-        <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about.html">About</a></li><li><a href="/company/certifications.html">Certifications</a></li><li><a href="/company/customers.html">Customers</a></li><li><a href="/company/contact.html">Contact</a></li></ul></div>
+        <div class="footer-brand"><a href="/" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a><p>India's leading specialty wires &amp; cables manufacturer since 2002.</p></div>
+        <div class="footer-col"><h4>Products</h4><ul><li><a href="/products/products">By Segment</a></li><li><a href="/products/products">By Standard</a></li><li><a href="/products/product-family#f=solar">Solar Cables</a></li></ul></div>
+        <div class="footer-col"><h4>Engineering</h4><ul><li><a href="/tech-support/tech-support">AWG Converter</a></li><li><a href="/tech-support/tech-support">Voltage Drop</a></li><li><a href="/tech-support/tech-support">All Tools</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about">About</a></li><li><a href="/company/certifications">Certifications</a></li><li><a href="/company/customers">Customers</a></li><li><a href="/company/contact">Contact</a></li></ul></div>
         <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
       </div>
-      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd. | <a href="/company/privacy-policy.html">Privacy Policy</a></span><span>Established 2002 · 100,000 sq.ft</span></div>
+      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd. | <a href="/company/privacy-policy">Privacy Policy</a></span><span>Established 2002 · 100,000 sq.ft</span></div>
     </div>
   </footer>
 
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js" defer></script>
   <script>
     const GD = id => `/assets/cable-images/${id}.webp`;
-    // Catalogue cards open the full source PDF (/catalogues/catalogue-view.html)
+    // Catalogue cards open the full source PDF (/catalogues/catalogue-view)
     // instead of the Products variant-browser -- "Catalogues" and "Products"
     // are two different jobs (read the original document vs. browse/filter
     // part numbers), so they no longer funnel into the same page.
-    const CV = id => `/catalogues/catalogue-view.html?f=${id}`;
+    const CV = id => `/catalogues/catalogue-view?f=${id}`;
     const ALL_SEGS = [
       { name: "AERO 44 Aerospace Cables",           std: "MIL-DTL-16878 · AS22759",           url: CV("aero-44"),       img: GD("1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO") },
       { name: "AERO 55 Aerospace Cables",           std: "MIL-DTL-16878 · AS22759",           url: CV("aero-55"),       img: GD("1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO") },
@@ -549,7 +549,7 @@
     const dlIcon = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2 V11"/><path d="M4 8 L8 12 L12 8"/><path d="M2 14 H14"/></svg>`;
 
     document.getElementById('allSegGrid').innerHTML = ALL_SEGS.map(seg => `
-      <a href="${seg.url || '/company/contact.html'}" class="cat-card">
+      <a href="${seg.url || '/company/contact'}" class="cat-card">
         <div class="cat-cover" ${seg.img ? `style="background-image:linear-gradient(rgba(0,0,0,0.56),rgba(0,0,0,0.56)),url('${seg.img}');background-size:cover;background-position:center;"` : ''}>
           <div>
             <div class="cat-title">${seg.name}</div>
@@ -561,7 +561,7 @@
     `).join('');
 
     document.getElementById('allStdGrid').innerHTML = STANDARDS.map(std => `
-      <a href="/company/contact.html" class="standard-pill" style="display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;transition:all 0.15s;text-decoration:none;">
+      <a href="/company/contact" class="standard-pill" style="display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;transition:all 0.15s;text-decoration:none;">
         <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-2);">${std.code}</div>
         <div style="font-size:13px;color:var(--text-muted);">${std.desc}</div>
       </a>

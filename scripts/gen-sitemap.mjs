@@ -77,7 +77,8 @@ const pages = (await walk(ROOT))
 const today = new Date().toISOString().slice(0, 10);
 
 const urls = pages.map(rel => {
-  const loc = rel === HOME ? `${ORIGIN}/` : `${ORIGIN}/${rel}`;
+  // cleanUrls is enabled in vercel.json — public URLs have no .html extension
+  const loc = rel === HOME ? `${ORIGIN}/` : `${ORIGIN}/${rel.replace(/\.html$/, '')}`;
   return [
     '  <url>',
     `    <loc>${loc}</loc>`,

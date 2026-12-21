@@ -88,7 +88,7 @@
         const data = await resp.json();
         if (!resp.ok) throw new Error(data.error || 'Login failed');
         localStorage.setItem('siechem_admin_token', data.token);
-        window.location.href = '/admin/admin.html';
+        window.location.href = '/admin/admin';
       } catch (e2) {
         err.style.display = 'flex';
         btn.disabled = false;

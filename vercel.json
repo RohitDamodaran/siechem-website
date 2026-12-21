@@ -1,16 +1,17 @@
 {
   "buildCommand": "node scripts/minify.mjs",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "functions": {
     "api/admin-publish.js": { "maxDuration": 60 },
     "api/catalogue-pdf.js": { "maxDuration": 60 }
   },
   "rewrites": [
-    { "source": "/", "destination": "/siechem-redesign.html" },
-    { "source": "/admin", "destination": "/admin/admin-login.html" },
-    { "source": "/admin/", "destination": "/admin/admin-login.html" },
-    { "source": "/admin/dashboard", "destination": "/admin/admin.html" },
-    { "source": "/admin/family", "destination": "/admin/admin-family.html" }
+    { "source": "/", "destination": "/siechem-redesign" },
+    { "source": "/admin", "destination": "/admin/admin-login" },
+    { "source": "/admin/", "destination": "/admin/admin-login" },
+    { "source": "/admin/dashboard", "destination": "/admin/admin" },
+    { "source": "/admin/family", "destination": "/admin/admin-family" }
   ],
   "headers": [
     {
@@ -61,368 +62,363 @@
   ],
   "redirects": [
     {
-      "source": "/about.html",
-      "destination": "/company/about.html",
+      "source": "/about",
+      "destination": "/company/about",
       "permanent": true
     },
     {
-      "source": "/admin-family.html",
-      "destination": "/admin/admin-family.html",
+      "source": "/admin-family",
+      "destination": "/admin/admin-family",
       "permanent": true
     },
     {
-      "source": "/admin-login.html",
-      "destination": "/admin/admin-login.html",
+      "source": "/admin-login",
+      "destination": "/admin/admin-login",
       "permanent": true
     },
     {
-      "source": "/admin.html",
-      "destination": "/admin/admin.html",
+      "source": "/careers",
+      "destination": "/company/careers",
       "permanent": true
     },
     {
-      "source": "/careers.html",
-      "destination": "/company/careers.html",
+      "source": "/catalogues",
+      "destination": "/company/catalogues",
       "permanent": true
     },
     {
-      "source": "/catalogues.html",
-      "destination": "/company/catalogues.html",
+      "source": "/certifications",
+      "destination": "/company/certifications",
       "permanent": true
     },
     {
-      "source": "/certifications.html",
-      "destination": "/company/certifications.html",
+      "source": "/contact",
+      "destination": "/company/contact",
       "permanent": true
     },
     {
-      "source": "/contact.html",
-      "destination": "/company/contact.html",
+      "source": "/csr",
+      "destination": "/company/csr",
       "permanent": true
     },
     {
-      "source": "/csr.html",
-      "destination": "/company/csr.html",
+      "source": "/customers",
+      "destination": "/company/customers",
       "permanent": true
     },
     {
-      "source": "/customers.html",
-      "destination": "/company/customers.html",
+      "source": "/ethical-values",
+      "destination": "/company/ethical-values",
       "permanent": true
     },
     {
-      "source": "/ethical-values.html",
-      "destination": "/company/ethical-values.html",
+      "source": "/events",
+      "destination": "/company/events",
       "permanent": true
     },
     {
-      "source": "/events.html",
-      "destination": "/company/events.html",
+      "source": "/key-persons",
+      "destination": "/company/key-persons",
       "permanent": true
     },
     {
-      "source": "/key-persons.html",
-      "destination": "/company/key-persons.html",
+      "source": "/manufacturing-facility",
+      "destination": "/company/manufacturing-facility",
       "permanent": true
     },
     {
-      "source": "/manufacturing-facility.html",
-      "destination": "/company/manufacturing-facility.html",
+      "source": "/mds-message",
+      "destination": "/company/mds-message",
       "permanent": true
     },
     {
-      "source": "/mds-message.html",
-      "destination": "/company/mds-message.html",
+      "source": "/mission-vision",
+      "destination": "/company/mission-vision",
       "permanent": true
     },
     {
-      "source": "/mission-vision.html",
-      "destination": "/company/mission-vision.html",
+      "source": "/policies",
+      "destination": "/company/policies",
       "permanent": true
     },
     {
-      "source": "/policies.html",
-      "destination": "/company/policies.html",
+      "source": "/ppt",
+      "destination": "/company/ppt",
       "permanent": true
     },
     {
-      "source": "/ppt.html",
-      "destination": "/company/ppt.html",
+      "source": "/privacy-policy",
+      "destination": "/company/privacy-policy",
       "permanent": true
     },
     {
-      "source": "/privacy-policy.html",
-      "destination": "/company/privacy-policy.html",
+      "source": "/product-aero44-spec",
+      "destination": "/products/product-aero44-spec",
       "permanent": true
     },
     {
-      "source": "/product-aero44-spec.html",
-      "destination": "/products/product-aero44-spec.html",
+      "source": "/product-aero44",
+      "destination": "/products/product-aero44",
       "permanent": true
     },
     {
-      "source": "/product-aero44.html",
-      "destination": "/products/product-aero44.html",
+      "source": "/product-aero55-spec",
+      "destination": "/products/product-aero55-spec",
       "permanent": true
     },
     {
-      "source": "/product-aero55-spec.html",
-      "destination": "/products/product-aero55-spec.html",
+      "source": "/product-aero55",
+      "destination": "/products/product-aero55",
       "permanent": true
     },
     {
-      "source": "/product-aero55.html",
-      "destination": "/products/product-aero55.html",
+      "source": "/product-automotive-saej1128",
+      "destination": "/products/product-automotive-saej1128",
       "permanent": true
     },
     {
-      "source": "/product-automotive-saej1128.html",
-      "destination": "/products/product-automotive-saej1128.html",
+      "source": "/product-automotive",
+      "destination": "/products/product-automotive",
       "permanent": true
     },
     {
-      "source": "/product-automotive.html",
-      "destination": "/products/product-automotive.html",
+      "source": "/product-detail",
+      "destination": "/products/product-detail",
       "permanent": true
     },
     {
-      "source": "/product-detail.html",
-      "destination": "/products/product-detail.html",
+      "source": "/product-family",
+      "destination": "/products/product-family",
       "permanent": true
     },
     {
-      "source": "/product-family.html",
-      "destination": "/products/product-family.html",
+      "source": "/product-marine-spec",
+      "destination": "/products/product-marine-spec",
       "permanent": true
     },
     {
-      "source": "/product-marine-spec.html",
-      "destination": "/products/product-marine-spec.html",
+      "source": "/product-variant",
+      "destination": "/products/product-variant",
       "permanent": true
     },
     {
-      "source": "/product-variant.html",
-      "destination": "/products/product-variant.html",
+      "source": "/products",
+      "destination": "/products/products",
       "permanent": true
     },
     {
-      "source": "/products.html",
-      "destination": "/products/products.html",
+      "source": "/res-5s",
+      "destination": "/resources/res-5s",
       "permanent": true
     },
     {
-      "source": "/res-5s.html",
-      "destination": "/resources/res-5s.html",
+      "source": "/res-awards",
+      "destination": "/resources/res-awards",
       "permanent": true
     },
     {
-      "source": "/res-awards.html",
-      "destination": "/resources/res-awards.html",
+      "source": "/res-capabilities",
+      "destination": "/resources/res-capabilities",
       "permanent": true
     },
     {
-      "source": "/res-capabilities.html",
-      "destination": "/resources/res-capabilities.html",
+      "source": "/res-covid19",
+      "destination": "/resources/res-covid19",
       "permanent": true
     },
     {
-      "source": "/res-covid19.html",
-      "destination": "/resources/res-covid19.html",
+      "source": "/res-cricket-teams",
+      "destination": "/resources/res-cricket-teams",
       "permanent": true
     },
     {
-      "source": "/res-cricket-teams.html",
-      "destination": "/resources/res-cricket-teams.html",
+      "source": "/res-customer-care",
+      "destination": "/resources/res-customer-care",
       "permanent": true
     },
     {
-      "source": "/res-customer-care.html",
-      "destination": "/resources/res-customer-care.html",
+      "source": "/res-customer-comments",
+      "destination": "/resources/res-customer-comments",
       "permanent": true
     },
     {
-      "source": "/res-customer-comments.html",
-      "destination": "/resources/res-customer-comments.html",
+      "source": "/res-green-technology",
+      "destination": "/resources/res-green-technology",
       "permanent": true
     },
     {
-      "source": "/res-green-technology.html",
-      "destination": "/resources/res-green-technology.html",
+      "source": "/res-metal-trend",
+      "destination": "/resources/res-metal-trend",
       "permanent": true
     },
     {
-      "source": "/res-metal-trend.html",
-      "destination": "/resources/res-metal-trend.html",
+      "source": "/res-part-number-index",
+      "destination": "/resources/res-part-number-index",
       "permanent": true
     },
     {
-      "source": "/res-part-number-index.html",
-      "destination": "/resources/res-part-number-index.html",
+      "source": "/res-reach",
+      "destination": "/resources/res-reach",
       "permanent": true
     },
     {
-      "source": "/res-reach.html",
-      "destination": "/resources/res-reach.html",
+      "source": "/res-rohs",
+      "destination": "/resources/res-rohs",
       "permanent": true
     },
     {
-      "source": "/res-rohs.html",
-      "destination": "/resources/res-rohs.html",
+      "source": "/res-siechem-erp",
+      "destination": "/resources/res-siechem-erp",
       "permanent": true
     },
     {
-      "source": "/res-siechem-erp.html",
-      "destination": "/resources/res-siechem-erp.html",
+      "source": "/res-un-global-compact",
+      "destination": "/resources/res-un-global-compact",
       "permanent": true
     },
     {
-      "source": "/res-un-global-compact.html",
-      "destination": "/resources/res-un-global-compact.html",
+      "source": "/research-development",
+      "destination": "/company/research-development",
       "permanent": true
     },
     {
-      "source": "/research-development.html",
-      "destination": "/company/research-development.html",
+      "source": "/tech-support",
+      "destination": "/tech-support/tech-support",
       "permanent": true
     },
     {
-      "source": "/tech-support.html",
-      "destination": "/tech-support/tech-support.html",
+      "source": "/testing-facilities",
+      "destination": "/company/testing-facilities",
       "permanent": true
     },
     {
-      "source": "/testing-facilities.html",
-      "destination": "/company/testing-facilities.html",
+      "source": "/ts-awg-sqmm",
+      "destination": "/tech-support/ts-awg-sqmm",
       "permanent": true
     },
     {
-      "source": "/ts-awg-sqmm.html",
-      "destination": "/tech-support/ts-awg-sqmm.html",
+      "source": "/ts-braid-shield-calc",
+      "destination": "/tech-support/ts-braid-shield-calc",
       "permanent": true
     },
     {
-      "source": "/ts-braid-shield-calc.html",
-      "destination": "/tech-support/ts-braid-shield-calc.html",
+      "source": "/ts-cable-handling",
+      "destination": "/tech-support/ts-cable-handling",
       "permanent": true
     },
     {
-      "source": "/ts-cable-handling.html",
-      "destination": "/tech-support/ts-cable-handling.html",
+      "source": "/ts-cable-installation",
+      "destination": "/tech-support/ts-cable-installation",
       "permanent": true
     },
     {
-      "source": "/ts-cable-installation.html",
-      "destination": "/tech-support/ts-cable-installation.html",
+      "source": "/ts-cable-life-calc",
+      "destination": "/tech-support/ts-cable-life-calc",
       "permanent": true
     },
     {
-      "source": "/ts-cable-life-calc.html",
-      "destination": "/tech-support/ts-cable-life-calc.html",
+      "source": "/ts-cable-size-auto",
+      "destination": "/tech-support/ts-cable-size-auto",
       "permanent": true
     },
     {
-      "source": "/ts-cable-size-auto.html",
-      "destination": "/tech-support/ts-cable-size-auto.html",
+      "source": "/ts-cable-size-solar",
+      "destination": "/tech-support/ts-cable-size-solar",
       "permanent": true
     },
     {
-      "source": "/ts-cable-size-solar.html",
-      "destination": "/tech-support/ts-cable-size-solar.html",
+      "source": "/ts-capacitance-calc",
+      "destination": "/tech-support/ts-capacitance-calc",
       "permanent": true
     },
     {
-      "source": "/ts-capacitance-calc.html",
-      "destination": "/tech-support/ts-capacitance-calc.html",
+      "source": "/ts-color-code",
+      "destination": "/tech-support/ts-color-code",
       "permanent": true
     },
     {
-      "source": "/ts-color-code.html",
-      "destination": "/tech-support/ts-color-code.html",
+      "source": "/ts-conductor-resistance",
+      "destination": "/tech-support/ts-conductor-resistance",
       "permanent": true
     },
     {
-      "source": "/ts-conductor-resistance.html",
-      "destination": "/tech-support/ts-conductor-resistance.html",
+      "source": "/ts-current-carrying",
+      "destination": "/tech-support/ts-current-carrying",
       "permanent": true
     },
     {
-      "source": "/ts-current-carrying.html",
-      "destination": "/tech-support/ts-current-carrying.html",
+      "source": "/ts-derating-factors",
+      "destination": "/tech-support/ts-derating-factors",
       "permanent": true
     },
     {
-      "source": "/ts-derating-factors.html",
-      "destination": "/tech-support/ts-derating-factors.html",
+      "source": "/ts-electrical-losses",
+      "destination": "/tech-support/ts-electrical-losses",
       "permanent": true
     },
     {
-      "source": "/ts-electrical-losses.html",
-      "destination": "/tech-support/ts-electrical-losses.html",
+      "source": "/ts-impedance-calc",
+      "destination": "/tech-support/ts-impedance-calc",
       "permanent": true
     },
     {
-      "source": "/ts-impedance-calc.html",
-      "destination": "/tech-support/ts-impedance-calc.html",
+      "source": "/ts-inductance-calc",
+      "destination": "/tech-support/ts-inductance-calc",
       "permanent": true
     },
     {
-      "source": "/ts-inductance-calc.html",
-      "destination": "/tech-support/ts-inductance-calc.html",
+      "source": "/ts-insulation-resistance",
+      "destination": "/tech-support/ts-insulation-resistance",
       "permanent": true
     },
     {
-      "source": "/ts-insulation-resistance.html",
-      "destination": "/tech-support/ts-insulation-resistance.html",
+      "source": "/ts-nfpa",
+      "destination": "/tech-support/ts-nfpa",
       "permanent": true
     },
     {
-      "source": "/ts-nfpa.html",
-      "destination": "/tech-support/ts-nfpa.html",
+      "source": "/ts-packaging",
+      "destination": "/tech-support/ts-packaging",
       "permanent": true
     },
     {
-      "source": "/ts-packaging.html",
-      "destination": "/tech-support/ts-packaging.html",
+      "source": "/ts-ptfe-comparison",
+      "destination": "/tech-support/ts-ptfe-comparison",
       "permanent": true
     },
     {
-      "source": "/ts-ptfe-comparison.html",
-      "destination": "/tech-support/ts-ptfe-comparison.html",
+      "source": "/ts-publication",
+      "destination": "/tech-support/ts-publication",
       "permanent": true
     },
     {
-      "source": "/ts-publication.html",
-      "destination": "/tech-support/ts-publication.html",
+      "source": "/ts-reactance-calc",
+      "destination": "/tech-support/ts-reactance-calc",
       "permanent": true
     },
     {
-      "source": "/ts-reactance-calc.html",
-      "destination": "/tech-support/ts-reactance-calc.html",
+      "source": "/ts-short-circuit-calc",
+      "destination": "/tech-support/ts-short-circuit-calc",
       "permanent": true
     },
     {
-      "source": "/ts-short-circuit-calc.html",
-      "destination": "/tech-support/ts-short-circuit-calc.html",
+      "source": "/ts-toxicity-index",
+      "destination": "/tech-support/ts-toxicity-index",
       "permanent": true
     },
     {
-      "source": "/ts-toxicity-index.html",
-      "destination": "/tech-support/ts-toxicity-index.html",
+      "source": "/ts-voltage-drop",
+      "destination": "/tech-support/ts-voltage-drop",
       "permanent": true
     },
     {
-      "source": "/ts-voltage-drop.html",
-      "destination": "/tech-support/ts-voltage-drop.html",
+      "source": "/ts-wp-ageing",
+      "destination": "/tech-support/ts-wp-ageing",
       "permanent": true
     },
     {
-      "source": "/ts-wp-ageing.html",
-      "destination": "/tech-support/ts-wp-ageing.html",
-      "permanent": true
-    },
-    {
-      "source": "/ts-wp-ebeam.html",
-      "destination": "/tech-support/ts-wp-ebeam.html",
+      "source": "/ts-wp-ebeam",
+      "destination": "/tech-support/ts-wp-ebeam",
       "permanent": true
     }
   ]

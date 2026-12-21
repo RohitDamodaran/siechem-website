@@ -49,14 +49,14 @@ vercel.json               Routing, redirects, cache headers
 
 ## Running locally
 
-Pages use root-absolute paths (`/theme.css`), so serve from the repository root:
+Pages use root-absolute paths (`/theme.css`) and clean, extensionless URLs (`/company/about`), so serve from the repository root with the bundled server (it mirrors Vercel's `cleanUrls` behaviour):
 
 ```bash
-python -m http.server 8321
-# open http://localhost:8321/siechem-redesign.html
+node scripts/serve.mjs
+# open http://localhost:8321/
 ```
 
-`/` is only rewritten to the homepage on Vercel, so open `/siechem-redesign.html` directly. The `api/` functions and admin panel need `vercel dev` and the environment variables below.
+Plain `python -m http.server` cannot resolve extensionless paths, so internal links will 404 locally. The `api/` functions and admin panel need `vercel dev` and the environment variables below.
 
 ## Build and deploy
 
