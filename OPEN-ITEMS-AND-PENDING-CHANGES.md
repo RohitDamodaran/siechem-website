@@ -105,14 +105,14 @@ Checked: all 76 logo images referenced in `company/customers.html` exist on disk
 The old site is still served by the previous cPanel web host (DNS on Cloudflare). Decide whether it should redirect to `siechem.in` or remain separate. Keep the old host running for a few weeks as rollback while the new domain settles.
 
 ### 2.8 Code-health / maintenance items
-- **No automated tests.** `package.json` has no test script and there are no test files. Verification is manual: load site → log into `/admin` → Publish a small change → submit a test quote → open a catalogue PDF → open a product page with images.
-- **Admin errors shown raw.** `api/admin-families.js` lines 17 and 29 return `famErr.message` / `cntErr.message` directly, so an upstream failure can show a full HTML error page in the admin UI. Wrap it in a friendly message.
-- **Two oversized certificate logos.** `assets/partners/cer-5.png` (~202 KB) and `assets/partners/cer-18.png` (~207 KB) display at 44 px and delay the `load` event, especially on mobile. Resize them.
-- **Hardcoded repo path.** `const REPO = 'RohitDamodaran/siechem-website'` at `api/admin-publish.js` line 13. Moving the repo breaks Publish; consider an env var.
+- **Automated tests.** `scripts/check-links.mjs` (`npm run check-links`, 21 Dec 2026) checks every internal link/asset in all pages and the sitemap. The rest of verification is still manual: load site → log into `/admin` → Publish a small change → submit a test quote → open a catalogue PDF → open a product page with images.
+- **~~Admin errors shown raw.~~** Fixed in `api/admin-families.js` (21 Dec 2026): upstream errors are logged server-side and the admin UI gets a friendly message. Other admin endpoints (`admin-family-colors.js`, `admin-image.js`, `admin-publish.js`) still return raw error text — consider the same treatment.
+- **~~Two oversized certificate logos.~~** Fixed (21 Dec 2026): `cer-5.png` and `cer-18.png` resized from 1356×1356 (~200 KB each) to 256×256 (~30–34 KB each).
+- **~~Hardcoded repo path.~~** Fixed (21 Dec 2026): `REPO` in `api/admin-publish.js` now reads the `GITHUB_REPO` env var, defaulting to `RohitDamodaran/siechem-website`.
 - **Repo is public.** Source, history and handover docs are world-readable. No secrets committed, but making it private is advisable (then confirm Vercel's GitHub integration still has access).
 - **Catalogue PDFs are only on GitHub Releases.** `catalogue-pdfs/` (~1.9 GB) is gitignored and exceeds GitHub's file-size limit — keep a separate backup.
 - **`.gitignore` blanket-ignores `*.txt` and `*.json`** (with named exceptions). A new file of either type is silently skipped unless an exception is added — `git add` gives no warning.
-- **`EDITING-GUIDE.md` is partly outdated.** It still suggests editing JSON by hand and deploying with `vercel --prod`. Follow `ONBOARDING.md` instead.
+- **~~`EDITING-GUIDE.md` is partly outdated.~~** Rewritten (21 Dec 2026) around the admin-first workflow, clean URLs and local preview via `node scripts/serve.mjs`.
 - **Patched vendored file.** `assets/vendor/page-flip.browser.js` is hand-patched for high-DPI flipbook rendering. Do not overwrite it with the `node_modules` copy.
 
 ---
@@ -150,4 +150,4 @@ The old site is still served by the previous cPanel web host (DNS on Cloudflare)
 4. ~~Repoint the 30 PDF links (2.2)~~ — fixed in `families.json` and normalised in `admin-publish.js`; optional: update the URLs in Supabase `admin_families.data`.
 5. Ask the client to upgrade Supabase and Vercel plans (2.4) and supply the four logos (2.5).
 6. Once the domain fix is live and verified, decommission the legacy project (2.3).
-7. Quick code fixes: shrink `cer-5.png`/`cer-18.png`, sanitise admin error messages, env-var for `REPO`.
+7. ~~Quick code fixes (logo sizes, admin error messages, REPO env var, OG image, dead links, link checker, editing guide)~~ — done 21 Dec 2026. Still blocked on the client: upload real presentation PPTX + PDF and test-equipment-list PDF, then restore those buttons.

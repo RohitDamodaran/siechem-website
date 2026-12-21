@@ -10,7 +10,7 @@
 const { requireAdmin } = require('./_lib/adminAuth');
 const { supabaseAdmin } = require('./_lib/supabaseAdmin');
 
-const REPO = 'RohitDamodaran/siechem-website';
+const REPO = process.env.GITHUB_REPO || 'RohitDamodaran/siechem-website';
 const BRANCH = 'main';
 
 // Catalogue PDFs are GitHub Release assets. Older DB rows still point at the

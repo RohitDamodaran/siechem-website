@@ -14,7 +14,10 @@ module.exports = async function handler(req, res) {
     .from('admin_families')
     .select('id, name, segment, data')
     .order('name');
-  if (famErr) return res.status(500).json({ error: famErr.message });
+  if (famErr) {
+    console.error('admin-families: admin_families query failed:', famErr.message);
+    return res.status(500).json({ error: 'Could not load the catalogue right now. Please try again in a few minutes.' });
+  }
 
   // PostgREST caps unpaginated selects at 1000 rows -- there are 1015+
   // series total, so this must be paged or counts/timestamps silently
@@ -26,7 +29,10 @@ module.exports = async function handler(req, res) {
       .from('admin_series')
       .select('family_id, updated_at')
       .range(from, from + PAGE - 1);
-    if (cntErr) return res.status(500).json({ error: cntErr.message });
+    if (cntErr) {
+      console.error('admin-families: admin_series query failed:', cntErr.message);
+      return res.status(500).json({ error: 'Could not load the catalogue right now. Please try again in a few minutes.' });
+    }
     seriesMeta.push(...page);
     if (page.length < PAGE) break;
   }

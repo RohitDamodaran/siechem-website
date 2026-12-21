@@ -72,6 +72,12 @@ After adding or removing a page, regenerate the sitemap:
 node scripts/gen-sitemap.mjs
 ```
 
+Before pushing, check internal links and assets:
+
+```bash
+node scripts/check-links.mjs
+```
+
 ## Environment variables
 
 Set in **Vercel → Project → Settings → Environment Variables**. Never commit them.
@@ -81,6 +87,7 @@ Set in **Vercel → Project → Settings → Environment Variables**. Never comm
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-side database key (bypasses row-level security; server only) |
 | `GITHUB_TOKEN` | Fine-grained token, Contents read/write on this repo (used by Publish) |
+| `GITHUB_REPO` | *Optional.* GitHub repo Publish commits to; defaults to `RohitDamodaran/siechem-website` |
 | `VERCEL_DEPLOY_HOOK_URL` | Deploy hook that rebuilds the site after Publish |
 | `ADMIN_PASSWORD` | Admin panel login |
 | `ADMIN_SESSION_SECRET` | Signs admin session tokens (changing it logs everyone out) |
