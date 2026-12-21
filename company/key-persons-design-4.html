@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key Persons (Design 4: Interactive Spotlight &amp; Roster) — Siechem</title>
+  <meta name="description" content="Meet the experienced directors, engineers, and department heads leading Siechem's R&D, manufacturing, quality, and global customer operations.">
+  <link rel="stylesheet" href="/theme.css">
+  <style>
+    .kp4-shell {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .kp4-spotlight {
+      position: sticky;
+      top: 96px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-hover);
+    }
+    .kp4-spot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .kp4-spot-num {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .kp4-spot-nav {
+      display: flex;
+      gap: 6px;
+    }
+    .kp4-nav-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .kp4-nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .kp4-spot-photo-wrap {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .kp4-spot-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .kp4-spot-div {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+    .kp4-spot-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .kp4-spot-role {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .kp4-spot-focus {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .kp4-roster {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kp4-item {
+      appearance: none;
+      text-align: left;
+      font-family: var(--sans);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .kp4-item:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+    }
+    .kp4-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .kp4-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .kp4-item-name {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .kp4-item-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .kp4-item.active .kp4-item-role {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .kp4-shell { grid-template-columns: 1fr; }
+      .kp4-spotlight { position: static; }
+    }
+    @media (max-width: 560px) {
+      .kp4-roster { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <div class="nav-company-dropdown">
+        <a href="/company/about" class="nav-link nav-company-trigger active">Company <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <div class="nav-company-menu">
+          <div class="nav-company-grid">
+            <a href="/company/about" class="nav-company-item">About Us</a>
+            <a href="/company/mds-message" class="nav-company-item">MD's Message</a>
+            <a href="/company/key-persons" class="nav-company-item">Key Persons</a>
+            <a href="/company/manufacturing-facility" class="nav-company-item">Manufacturing Facility</a>
+            <a href="/company/testing-facilities" class="nav-company-item">Testing Facilities</a>
+            <a href="/company/research-development" class="nav-company-item">Research &amp; Development</a>
+            <a href="/company/ethical-values" class="nav-company-item">Ethical Values</a>
+            <a href="/company/mission-vision" class="nav-company-item">Mission &amp; Vision</a>
+            <a href="/company/ppt" class="nav-company-item">PPT</a>
+            <a href="/company/policies" class="nav-company-item">Policies</a>
+            <a href="/company/csr" class="nav-company-item">CSR</a>
+            <a href="/company/careers" class="nav-company-item">Careers</a>
+            <a href="/company/events" class="nav-company-item">Events</a>
+            <a href="/company/privacy-policy" class="nav-company-item">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+        <a href="/products/products" class="nav-link">Products</a>
+        <a href="/company/catalogues" class="nav-link">Catalogues</a>
+        <a href="/company/certifications" class="nav-link">Certifications</a>
+        <a href="/company/customers" class="nav-link">Customers</a>
+        <a href="/tech-support/tech-support" class="nav-link">Tech Support</a>
+        <a href="/tech-support/tech-support" class="nav-link">Resources</a>
+        <a href="/company/contact" class="nav-link">Contact Us</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/company/contact" class="nav-cta">Request Quote
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-links">
+      <div>
+      <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="mobile-company-links" id="mob-co-links">
+        <a href="/company/about">About Us</a>
+        <a href="/company/mds-message">MD's Message</a>
+        <a href="/company/key-persons">Key Persons</a>
+        <a href="/company/manufacturing-facility">Manufacturing Facility</a>
+        <a href="/company/testing-facilities">Testing Facilities</a>
+        <a href="/company/research-development">Research &amp; Development</a>
+        <a href="/company/ethical-values">Ethical Values</a>
+        <a href="/company/mission-vision">Mission &amp; Vision</a>
+        <a href="/company/ppt">PPT</a>
+        <a href="/company/policies">Policies</a>
+        <a href="/company/csr">CSR</a>
+        <a href="/company/careers">Careers</a>
+        <a href="/company/events">Events</a>
+        <a href="/company/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+      <a href="/products/products">Products</a>
+      <a href="/company/catalogues">Catalogues</a>
+      <a href="/company/certifications">Certifications</a>
+      <a href="/company/customers">Customers</a>
+      <a href="/tech-support/tech-support">Tech Support</a>
+      <a href="/tech-support/tech-support">Resources</a>
+      <a href="/company/contact">Contact Us</a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><a href="/company/about">Company</a><span class="breadcrumb-sep"></span><span>Key Persons</span></div>
+      <div class="page-hero-content single">
+        <div class="fade-up">
+          <div class="eyebrow">Leadership Directory</div>
+          <h1 class="page-title">Key Persons</h1>
+          <p class="page-lede">Select any leader from the roster to inspect their role and functional division across Siechem's global operations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="kp4-shell">
+        <aside class="kp4-spotlight" aria-live="polite">
+          <div class="kp4-spot-top">
+            <span class="kp4-spot-num" id="kp4-num">01 / 21</span>
+            <div class="kp4-spot-nav">
+              <button class="kp4-nav-btn" id="kp4-prev" aria-label="Previous person">&larr;</button>
+              <button class="kp4-nav-btn" id="kp4-next" aria-label="Next person">&rarr;</button>
+            </div>
+          </div>
+          <div class="kp4-spot-photo-wrap">
+            <img id="kp4-img" src="/assets/company/damodaren.jpg" alt="P. Damodaren" />
+          </div>
+          <span class="kp4-spot-div" id="kp4-div">Board of Directors</span>
+          <h2 class="kp4-spot-name" id="kp4-name">P. Damodaren</h2>
+          <div class="kp4-spot-role" id="kp4-role">Managing Director</div>
+          <p class="kp4-spot-focus" id="kp4-focus">Guides corporate strategy, global OEM partnerships, and specialty wire &amp; cable expansion across railway, solar, defence, and industrial sectors.</p>
+        </aside>
+
+        <div class="kp4-roster" id="kp4-roster"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a><p>India's leading specialty wires &amp; cables manufacturer since 2002.</p></div>
+        <div class="footer-col"><h4>Products</h4><ul><li><a href="/products/products">By Segment</a></li><li><a href="/products/products">By Standard</a></li><li><a href="/products/product-family#f=solar">Solar Cables</a></li></ul></div>
+        <div class="footer-col"><h4>Engineering</h4><ul><li><a href="/tech-support/tech-support">AWG Converter</a></li><li><a href="/tech-support/tech-support">Voltage Drop</a></li><li><a href="/tech-support/tech-support">All Tools</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about">About</a></li><li><a href="/company/certifications">Certifications</a></li><li><a href="/company/customers">Customers</a></li><li><a href="/company/contact">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
+      </div>
+      <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd. | <a href="/company/privacy-policy">Privacy Policy</a></span><span>Established 2002 · 100,000 sq.ft</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var people = [
+        { name: "P. Damodaren", role: "Managing Director", div: "Board of Directors", img: "/assets/company/damodaren.jpg", focus: "Guides corporate strategy, global OEM partnerships, and specialty wire & cable expansion across railway, solar, defence, and industrial sectors." },
+        { name: "D. Padma", role: "Director", div: "Board of Directors", img: "/assets/company/padma.jpg", focus: "Oversees corporate governance, organizational stewardship, and long-term institutional development." },
+        { name: "G.M. Arunkumar", role: "Executive Director", div: "Board of Directors", img: "/assets/company/arunkumar.jpg", focus: "Drives executive operations, cross-plant alignment, and strategic execution across Siechem business units." },
+        { name: "P. Patanjali", role: "Adviser (Engineering)", div: "Advisory", img: "/assets/company/patanjali.jpg", focus: "Advises on cable engineering standards, process optimization, and technical capability development." },
+        { name: "N. Samar Paul", role: "Head (R&D)", div: "R&D & Innovation", img: "/assets/company/paul.jpg", focus: "Leads polymer formulation, electron-beam cross-linking R&D, and new specialty cable qualification." },
+        { name: "A.K.S. Nair", role: "Advisor (Technical)", div: "Advisory", img: "/assets/company/nair.jpg", focus: "Provides technical counsel on international cable standards, compliance, and specialized customer specifications." },
+        { name: "D. Rohit", role: "Vice President (Projects)", div: "Executive Leadership", img: "/assets/company/rohit.jpg", focus: "Directs capital projects, capacity expansion, and turnkey infrastructure execution." },
+        { name: "D. Pooja", role: "Vice President (Business Development)", div: "Executive Leadership", img: "/assets/company/pooja.jpg", focus: "Expands domestic and export market presence, key account relationships, and strategic partnerships." },
+        { name: "L.S. Deepikaa", role: "Vice President (Finance)", div: "Executive Leadership", img: "/assets/company/deepikaa.jpg", focus: "Leads financial planning, treasury, compliance, and sustainable growth governance." },
+        { name: "V. Ganash", role: "General Manager (Sales & Marketing)", div: "Sales & Commercial", img: "/assets/company/ganash.jpg", focus: "Heads commercial sales operations, customer acquisition, and market coverage." },
+        { name: "Nataraj", role: "Manager (QC)", div: "Quality Control", img: "/assets/company/nataraj.jpg", focus: "Manages incoming, in-process, and final laboratory testing to ensure zero-defect cable delivery." },
+        { name: "A.S. Vasantha Kumar", role: "Plant Manager", div: "Manufacturing", img: "/assets/company/vasanth.jpg", focus: "Oversees daily plant production, equipment uptime, and shop-floor manufacturing excellence." },
+        { name: "Hrudananda Mahanta", role: "Plant Manager", div: "Manufacturing", img: "/assets/company/mahanta.jpg", focus: "Leads plant operations, production throughput, and manufacturing safety standards." },
+        { name: "J. Hemalatha", role: "Dy. Manager (Sourcing)", div: "Supply Chain", img: "/assets/company/hemalatha.jpg", focus: "Coordinates strategic raw material procurement and supplier quality partnerships." },
+        { name: "Arun Ramachandran", role: "Manager (QMS)", div: "Quality Systems", img: "/assets/company/arunram.jpg", focus: "Maintains ISO, IRIS, and international quality management certifications and audits." },
+        { name: "W. D. Hari Prasad", role: "Manager (Tender)", div: "Sales & Commercial", img: "/assets/company/hariprasad.jpg", focus: "Manages institutional, railway, defence, and EPC tender submissions and commercial compliance." },
+        { name: "B. Devipriya", role: "Manager (Tech Support)", div: "Customer Engineering", img: "/assets/company/devipriya.jpg", focus: "Supports engineers and buyers with cable selection, datasheet clarification, and application guidance." },
+        { name: "V. Dhivakar", role: "Manager (MRP)", div: "Planning", img: "/assets/company/dhivakar.jpg", focus: "Aligns material requirements planning, inventory readiness, and delivery scheduling." },
+        { name: "Anto Sujesh", role: "Manager (ERP)", div: "Enterprise Systems", img: "/assets/company/anto.jpg", focus: "Administers ERP workflows, digital operations, and cross-department data systems." },
+        { name: "K. Mangaiyarkarasi", role: "Asst. Manager (Tech Support)", div: "Customer Engineering", img: "/assets/company/mangai.jpg", focus: "Assists customers with technical specifications, standards matching, and enquiry support." },
+        { name: "M. Subramanian", role: "Regional Manager (Marketing)", div: "Sales & Commercial", img: "/assets/company/subramanian.jpg", focus: "Drives regional market development and customer engagement across key territories." }
+      ];
+
+      var roster = document.getElementById('kp4-roster');
+      var current = 0;
+
+      function renderSpotlight(idx) {
+        current = (idx + people.length) % people.length;
+        var p = people[current];
+        document.getElementById('kp4-num').textContent = (current + 1 < 10 ? '0' : '') + (current + 1) + ' / ' + people.length;
+        var img = document.getElementById('kp4-img');
+        img.src = p.img;
+        img.alt = p.name;
+        document.getElementById('kp4-div').textContent = p.div;
+        document.getElementById('kp4-name').textContent = p.name;
+        document.getElementById('kp4-role').textContent = p.role;
+        document.getElementById('kp4-focus').textContent = p.focus;
+
+        var items = roster.querySelectorAll('.kp4-item');
+        items.forEach(function (el, i) {
+          el.classList.toggle('active', i === current);
+        });
+      }
+
+      people.forEach(function (p, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'kp4-item' + (i === 0 ? ' active' : '');
+        btn.innerHTML = '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" /><div><div class="kp4-item-name">' + p.name + '</div><div class="kp4-item-role">' + p.role + '</div></div>';
+        btn.addEventListener('click', function () { renderSpotlight(i); });
+        roster.appendChild(btn);
+      });
+
+      document.getElementById('kp4-prev').addEventListener('click', function () { renderSpotlight(current - 1); });
+      document.getElementById('kp4-next').addEventListener('click', function () { renderSpotlight(current + 1); });
+    })();
+  </script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
+  <script src="/nav-mobile.js"></script>
+</body>
+</html>
