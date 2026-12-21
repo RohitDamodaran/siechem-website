@@ -34,7 +34,6 @@ const SKIP_PAGES = new Set([
   'products/product-family.html',
   'products/product-variant.html',
   'catalogues/catalogue-view.html',
-  'fgreview.html',
 ]);
 
 /* The homepage is served at / via a rewrite in vercel.json */

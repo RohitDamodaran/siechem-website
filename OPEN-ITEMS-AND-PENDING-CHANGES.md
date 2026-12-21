@@ -41,18 +41,16 @@ All public-facing domain references were switched from the legacy `https://siech
 
 - **Canonical and `og:url` tags**: the 12 pages that pointed at `siechem.vercel.app` were updated; `og:url` on 11 pages updated; a canonical tag was **added to 59 pages** that had none. All 71 public pages in the sitemap now carry a self-referencing canonical on `https://www.siechem.in`.
 - `robots.txt`: Sitemap line → `https://www.siechem.in/sitemap.xml`.
-- `scripts/gen-sitemap.mjs`: `ORIGIN` → `https://www.siechem.in`; skips the scratch `fgreview.html` so it never enters the sitemap.
+- `scripts/gen-sitemap.mjs`: `ORIGIN` → `https://www.siechem.in`.
 - `sitemap.xml`: regenerated — 69 URLs, all on `www.siechem.in`.
 - `api/quote.js`: "Submitted via www.siechem.in" and the footer link in the customer email updated.
 - `catalogue-view.html` deliberately has no canonical (query-param template, excluded from the sitemap).
 
 **Still to do for the cutover (deploy-side):** commit + push so Vercel rebuilds; confirm `siechem.in` / `www.siechem.in` show *Valid Configuration* + certificate in Vercel → Domains; verify the domain in Google Search Console and submit `/sitemap.xml`; add redirects for high-traffic URLs from the old `siechem.com` site.
 
-**Note on `fgreview.html`:** this untracked file in the repo root is a saved copy of FortiGuard's "Web Filter Classification Rating Request" page (scratch only — never commit it). `node scripts/minify.mjs` copies everything not in its `EXCLUDE` list into `dist/`, so anything committed and pushed is served publicly.
-
 ### ⚠️ Caution with untracked files
 - **Avoid `git add .`** — add files by name.
-- Keep scratch files like `fgreview.html` out of the repo, or delete them before committing.
+- Keep scratch/draft files out of the repo, or delete them before committing — `node scripts/minify.mjs` copies everything not in its `EXCLUDE` list into `dist/`, so anything committed and pushed is served publicly.
 
 ---
 
@@ -90,7 +88,7 @@ Cause: a FortiGate firewall on the user's network is intercepting HTTPS (SSL ins
 What to do:
 - Confirm the site loads on mobile data or another network.
 - Ask the network/college IT team to allow `siechem.in` / `www.siechem.in` or install the Fortinet root CA on managed machines.
-- If FortiGuard has miscategorised the domain, submit a rating request at `https://www.fortiguard.com/webfilter` (the saved `fgreview.html` in the repo root is that FortiGuard page — scratch only, do not commit).
+- If FortiGuard has miscategorised the domain, submit a rating request at `https://www.fortiguard.com/webfilter`.
 
 ### 2.4 Plan upgrades (account-level — manual, not code)
 - **Supabase Free** pauses after ~7 days idle and has **no automatic backups**. It caused an admin outage on 1 Oct 2026 (symptom: "Failed to load" / Cloudflare `521`, and images for `aero-44`, `aero-55`, `automotive` disappear). Upgrade to **Pro**; stopgap is opening `/admin` at least weekly.
