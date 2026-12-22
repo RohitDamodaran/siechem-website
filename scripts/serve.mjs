@@ -14,6 +14,15 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2] || process.env.PORT || 8321);
+
+// Mirrors the security headers in vercel.json — keep the two in sync.
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://dailymetalprice.com https://www.dailymetalprice.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fihlhaqxpiobwfotxsxs.supabase.co https://i.ytimg.com https://dailymetalprice.com https://www.dailymetalprice.com; font-src 'self' data:; media-src 'self' blob:; frame-src 'self' https://www.google.com https://www.youtube-nocookie.com https://dailymetalprice.com https://www.dailymetalprice.com; connect-src 'self' https://api.web3forms.com https://dailymetalprice.com https://www.dailymetalprice.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'self'",
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -52,9 +61,9 @@ http.createServer((req, res) => {
   }
   const file = resolveFile(pathname);
   if (!file) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
     return res.end('404 Not Found');
   }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', ...SECURITY_HEADERS });
   fs.createReadStream(file).pipe(res);
 }).listen(PORT, () => console.log(`Serving site at http://localhost:${PORT}/ (clean URLs enabled)`));

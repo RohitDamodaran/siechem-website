@@ -9,27 +9,10 @@
 // one clean commit instead of one per file.
 const { requireAdmin } = require('./_lib/adminAuth');
 const { supabaseAdmin } = require('./_lib/supabaseAdmin');
+const { normalizeDatasheetUrls } = require('./_lib/repoUrls');
 
 const REPO = process.env.GITHUB_REPO || 'RohitDamodaran/siechem-website';
 const BRANCH = 'main';
-
-// Catalogue PDFs are GitHub Release assets. Older DB rows still point at the
-// pre-transfer repo owner; rewrite those URLs to the current repo on publish so
-// the regenerated families.json never reintroduces the old owner.
-const LEGACY_REPO_URL = 'https://github.com/nareshh3105/siechem-website/';
-const CURRENT_REPO_URL = `https://github.com/${REPO}/`;
-
-function normalizeDatasheetUrls(data) {
-  if (!data || !Array.isArray(data.datasheets)) return data;
-  return {
-    ...data,
-    datasheets: data.datasheets.map(d =>
-      typeof d.url === 'string' && d.url.startsWith(LEGACY_REPO_URL)
-        ? { ...d, url: CURRENT_REPO_URL + d.url.slice(LEGACY_REPO_URL.length) }
-        : d
-    )
-  };
-}
 
 async function gh(path, opts = {}) {
   const token = process.env.GITHUB_TOKEN;
@@ -135,7 +118,7 @@ module.exports = async function handler(req, res) {
     // live seriesCount recomputed from the DB.
     const familiesJson = {
       families: families.map(f => ({
-        ...normalizeDatasheetUrls(f.data),
+        ...normalizeDatasheetUrls(f.data, REPO),
         id: f.id,
         name: f.name,
         segment: f.segment,
@@ -163,7 +146,8 @@ module.exports = async function handler(req, res) {
     });
     return res.status(200).json({ success: true, families: families.length, series: allSeries.length, publishedAt: snapshotAt });
   } catch (err) {
+    console.error('[admin-publish] failed:', err.message);
     await db.from('admin_publish_log').insert({ status: 'failed', snapshot_at: snapshotAt, detail: err.message });
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: 'Publish failed. Nothing was published — please try again, and contact the developer if it keeps happening.' });
   }
 };

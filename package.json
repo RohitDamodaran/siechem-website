@@ -19,6 +19,7 @@
   },
   "scripts": {
     "serve": "node scripts/serve.mjs",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "test": "node --test"
   }
 }

@@ -72,11 +72,14 @@ After adding or removing a page, regenerate the sitemap:
 node scripts/gen-sitemap.mjs
 ```
 
-Before pushing, check internal links and assets:
+Before pushing, check internal links and assets, and run the tests:
 
 ```bash
 node scripts/check-links.mjs
+npm test
 ```
+
+CI runs the same checks on every push (`.github/workflows/ci.yml`), and a scheduled workflow (`.github/workflows/uptime.yml`) smoke-checks the live site every 30 minutes via `node scripts/check-uptime.mjs`.
 
 ## Environment variables
 

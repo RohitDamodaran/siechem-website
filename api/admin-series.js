@@ -20,12 +20,18 @@ module.exports = async function handler(req, res) {
 
     const { data: family, error: famErr } = await db
       .from('admin_families').select('*').eq('id', familyId).maybeSingle();
-    if (famErr) return res.status(500).json({ error: famErr.message });
+    if (famErr) {
+      console.error('admin-series: family query failed:', famErr.message);
+      return res.status(500).json({ error: 'Could not load the catalogue right now. Please try again in a few minutes.' });
+    }
     if (!family) return res.status(404).json({ error: 'Family not found' });
 
     const { data: series, error: serErr } = await db
       .from('admin_series').select('*').eq('family_id', familyId).order('order_index');
-    if (serErr) return res.status(500).json({ error: serErr.message });
+    if (serErr) {
+      console.error('admin-series: series query failed:', serErr.message);
+      return res.status(500).json({ error: 'Could not load the catalogue right now. Please try again in a few minutes.' });
+    }
 
     return res.status(200).json({ family, series });
   }
@@ -66,7 +72,10 @@ module.exports = async function handler(req, res) {
       row.color_note = n || null;
     }
     const { error } = await db.from('admin_series').upsert(row, { onConflict: 'family_id,id' });
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) {
+      console.error('admin-series: save failed:', error.message);
+      return res.status(500).json({ error: 'Could not save this cable type right now. Please try again.' });
+    }
 
     await logAudit(db, req.method === 'POST' ? 'create_series' : 'update_series', family, id, { name });
     return res.status(200).json({ success: true });
@@ -77,7 +86,10 @@ module.exports = async function handler(req, res) {
     if (!family || !id) return res.status(400).json({ error: 'family and id are required' });
 
     const { error } = await db.from('admin_series').delete().eq('family_id', family).eq('id', id);
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) {
+      console.error('admin-series: delete failed:', error.message);
+      return res.status(500).json({ error: 'Could not delete this cable type right now. Please try again.' });
+    }
 
     await logAudit(db, 'delete_series', family, id, null);
     return res.status(200).json({ success: true });

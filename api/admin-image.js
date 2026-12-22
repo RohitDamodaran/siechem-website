@@ -59,7 +59,10 @@ module.exports = async function handler(req, res) {
     const { error: upErr } = await db.storage.from(BUCKET).upload(path, buf, {
       contentType: mime, upsert: true
     });
-    if (upErr) return res.status(500).json({ error: upErr.message });
+    if (upErr) {
+      console.error('admin-image: storage upload failed:', upErr.message);
+      return res.status(500).json({ error: 'Could not upload the image right now. Please try again.' });
+    }
 
     // Clean up a stale file from a previous upload under a different extension
     // (e.g. re-uploading a JPG over an existing PNG) so orphans don't accumulate.
@@ -73,7 +76,10 @@ module.exports = async function handler(req, res) {
     const { error: dbErr } = await db.from('admin_series')
       .update({ [spec.column]: url, updated_at: new Date().toISOString() })
       .eq('family_id', family).eq('id', id);
-    if (dbErr) return res.status(500).json({ error: dbErr.message });
+    if (dbErr) {
+      console.error('admin-image: saving image URL failed:', dbErr.message);
+      return res.status(500).json({ error: 'The image was uploaded but could not be saved. Please try again.' });
+    }
 
     await logAudit(db, 'upload_image', family, id, { path, kind });
     return res.status(200).json({ success: true, url, kind });
@@ -92,7 +98,10 @@ module.exports = async function handler(req, res) {
     const { error: dbErr } = await db.from('admin_series')
       .update({ [spec.column]: null, updated_at: new Date().toISOString() })
       .eq('family_id', family).eq('id', id);
-    if (dbErr) return res.status(500).json({ error: dbErr.message });
+    if (dbErr) {
+      console.error('admin-image: clearing image URL failed:', dbErr.message);
+      return res.status(500).json({ error: 'Could not remove the image right now. Please try again.' });
+    }
 
     await logAudit(db, 'remove_image', family, id, { kind });
     return res.status(200).json({ success: true, kind });

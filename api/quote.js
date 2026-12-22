@@ -63,6 +63,9 @@
 // See the ENVIRONMENT VARIABLES block above for configuration.
 
 const nodemailer = require('nodemailer');
+const { esc, cleanQuoteBody, validateQuote, createRateLimiter } = require('./_lib/quoteGuard');
+
+const quoteLimiter = createRateLimiter();
 
 /**
  * Resolves the outgoing mail settings.
@@ -80,19 +83,6 @@ function mailConfig() {
   const salesInbox = (process.env.SALES_EMAIL || user).trim();
   // Port 465 is implicit TLS; 587 upgrades via STARTTLS after connecting.
   return { host, port, secure: port === 465, user, pass, salesInbox };
-}
-
-// Every field below comes straight from the public POST body with no
-// server-side validation, and gets interpolated into HTML emails sent to
-// Siechem's real sales inbox (and back to the submitter). Unescaped, an
-// attacker could inject arbitrary HTML/links into a notification that looks
-// like a legitimate internal email -- escape before every interpolation.
-function esc(t) {
-  return String(t == null ? '' : t)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 // ─── Company notification email (plain summary) ─────────────────────────────
@@ -232,23 +222,30 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, phone, company, email, part_number, quantity, delivery, message, cable_type, cable_spec, subject, hp_website } = req.body || {};
+  const raw = req.body || {};
 
   // Honeypot: hp_website is a hidden field no real visitor can see or reach
   // by tab order, so anything filling it is a bot. Return success without
   // sending mail -- a 4xx here would tell the bot which field to drop.
-  if (hp_website) {
+  if (raw.hp_website) {
     return res.status(200).json({ success: true });
   }
-  // Basic shape check on the two fields every legitimate submission has --
-  // rejects obviously-scripted junk before it ever reaches Gmail, without
-  // being strict enough to bounce a real customer's odd-but-valid input.
-  if (!name || typeof name !== 'string' || !name.trim()) {
-    return res.status(400).json({ error: 'Name is required' });
+
+  // Best-effort burst protection per client IP (in-memory per instance).
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || (req.socket && req.socket.remoteAddress) || 'unknown';
+  if (!quoteLimiter.check(ip)) {
+    return res.status(429).json({ error: 'Too many requests. Please try again in a few minutes.' });
   }
-  if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-    return res.status(400).json({ error: 'A valid email address is required' });
+
+  // Trim/clip every field and validate the two required ones before they
+  // reach the mailer (a real customer's odd-but-valid input still passes).
+  const quote = cleanQuoteBody(raw);
+  const invalid = validateQuote(quote);
+  if (invalid) {
+    return res.status(400).json({ error: invalid });
   }
+  const { name, phone, company, email, part_number, quantity, delivery, message, cable_type, cable_spec } = quote;
 
   const { host, port, secure, user, pass, salesInbox } = mailConfig();
   const transporter = nodemailer.createTransport({
@@ -292,7 +289,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (errors.length === 2) {
-    return res.status(500).json({ success: false, message: errors.join(' | ') });
+    return res.status(500).json({ success: false, message: 'We could not send your request right now. Please try again or email sales@siechem.com.' });
   }
-  return res.status(200).json({ success: true, warnings: errors.length ? errors : undefined });
+  return res.status(200).json({ success: true });
 };

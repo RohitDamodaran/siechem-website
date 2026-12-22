@@ -33,7 +33,10 @@ module.exports = async function handler(req, res) {
   const { error } = await db.from('admin_families')
     .update(patch)
     .eq('id', family);
-  if (error) return res.status(500).json({ error: error.message });
+  if (error) {
+    console.error('admin-family-colors: update failed:', error.message);
+    return res.status(500).json({ error: 'Could not save the colour codes right now. Please try again.' });
+  }
 
   await db.from('admin_audit_log').insert({ action: 'update_color_code', family_id: family, series_id: null, detail: { count: clean.length, noteUpdated: 'note' in body } });
   return res.status(200).json({ success: true, colors: clean, note: patch.color_note });
