@@ -1158,7 +1158,8 @@ html.nav-open body {
 }
 
 .footer-col h3,
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-col-title {
   font-family: var(--mono);
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -2002,5 +2003,17 @@ a:focus-visible {
 
   body {
     font-size: 12pt;
+  }
+}
+
+/* ─────────── Reduced motion (accessibility) ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

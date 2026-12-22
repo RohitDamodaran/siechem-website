@@ -549,7 +549,7 @@
         <div class="controls-grid">
           <div class="control-group">
             <label>Specification Standard</label>
-            <select class="filter-select" id="sel-spec" onchange="onSpecChange()">
+            <select class="filter-select" id="sel-spec" onchange="onSpecChange() aria-label="Specification standard" />
               <option value="">— Select Spec —</option>
               <option value="JIS C3406">JIS C3406</option>
               <option value="JASO D611">JASO D611</option>
@@ -563,19 +563,19 @@
           </div>
           <div class="control-group">
             <label>Cable Type</label>
-            <select class="filter-select" id="sel-type" onchange="onTypeChange()">
+            <select class="filter-select" id="sel-type" onchange="onTypeChange() aria-label="Cable type" />
               <option value="">— Select Type —</option>
             </select>
           </div>
           <div class="control-group">
             <label>Size</label>
-            <select class="filter-select" id="sel-size" onchange="renderTable()">
+            <select class="filter-select" id="sel-size" onchange="renderTable() aria-label="Size" />
               <option value="">All Sizes</option>
             </select>
           </div>
           <div class="control-group">
             <label>Insulation Colour</label>
-            <select class="filter-select" id="sel-colour" onchange="renderTable()">
+            <select class="filter-select" id="sel-colour" onchange="renderTable() aria-label="Insulation colour" />
               <option value="">— No colour —</option>
               <option value="01">Red (01)</option>
               <option value="02">Yellow (02)</option>
@@ -649,7 +649,7 @@
           <div class="builder-grid">
             <div class="control-group">
               <label>Specification</label>
-              <select class="filter-select" id="b-spec" onchange="bOnSpec()">
+              <select class="filter-select" id="b-spec" onchange="bOnSpec() aria-label="Specification" />
                 <option value="">— Select —</option>
                 <option value="JIS C3406">JIS C3406</option>
                 <option value="JASO D611">JASO D611</option>
@@ -663,13 +663,13 @@
             </div>
             <div class="control-group">
               <label>Cable Type</label>
-              <select class="filter-select" id="b-type" onchange="bOnType()">
+              <select class="filter-select" id="b-type" onchange="bOnType() aria-label="Cable type" />
                 <option value="">— Select Type —</option>
               </select>
             </div>
             <div class="control-group" style="grid-column:1/-1">
               <label>Size</label>
-              <select class="filter-select" id="b-size" onchange="bUpdate()">
+              <select class="filter-select" id="b-size" onchange="bUpdate() aria-label="Size" />
                 <option value="">— Select Size —</option>
               </select>
             </div>
@@ -836,7 +836,7 @@
   <!-- Quote Modal -->
   <div class="modal" id="quote-modal">
     <div class="modal-content" style="max-width:520px;max-height:90vh;overflow-y:auto;">
-      <button class="modal-close" onclick="closeModal()">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
@@ -878,38 +878,38 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
             <div class="control-group">
               <label>Your Name *</label>
-              <input type="text" name="name" class="filter-select" placeholder="Full name" required>
+              <input type="text" name="name" class="filter-select" placeholder="Full name" require aria-label="Full name" />
             </div>
             <div class="control-group">
               <label>Phone *</label>
-              <input type="tel" name="phone" class="filter-select" placeholder="+91 98765 43210" required>
+              <input type="tel" name="phone" class="filter-select" placeholder="+91 98765 43210" require aria-label="Phone" />
             </div>
           </div>
           <!-- Row: Company + Email -->
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
             <div class="control-group">
               <label>Company *</label>
-              <input type="text" name="company" class="filter-select" placeholder="Organisation name" required>
+              <input type="text" name="company" class="filter-select" placeholder="Organisation name" require aria-label="Company" />
             </div>
             <div class="control-group">
               <label>Email *</label>
-              <input type="email" name="email" class="filter-select" placeholder="you@company.com" required>
+              <input type="email" name="email" class="filter-select" placeholder="you@company.com" require aria-label="Email address" />
             </div>
           </div>
           <!-- Part Number -->
           <div class="control-group">
             <label>Part Number / Requirement</label>
-            <input type="text" name="part_number" class="filter-select" placeholder="e.g. 80304 04 (AVS, 0.3mm², Black)" id="modal-part-field">
+            <input type="text" name="part_number" class="filter-select" placeholder="e.g. 80304 04 (AVS, 0.3mm², Black)" id="modal-part-field aria-label="Part number" />
           </div>
           <!-- Quantity -->
           <div class="control-group">
             <label>Quantity Required *</label>
-            <input type="text" name="quantity" class="filter-select" placeholder="e.g. 5,000 metres / 10 reels" required>
+            <input type="text" name="quantity" class="filter-select" placeholder="e.g. 5,000 metres / 10 reels" require aria-label="Quantity" />
           </div>
           <!-- Delivery -->
           <div class="control-group">
             <label>Delivery Timeline</label>
-            <select name="delivery" class="filter-select">
+            <select name="delivery" class="filter-select aria-label="Delivery requirement" />
               <option value="">— Select —</option>
               <option>Urgent (within 1 week)</option>
               <option>Standard (2–4 weeks)</option>
@@ -920,7 +920,7 @@
           <!-- Message -->
           <div class="control-group">
             <label>Additional Notes</label>
-            <textarea name="message" class="filter-select" rows="2" placeholder="Any specific requirements, grades, or certifications needed…"></textarea>
+            <textarea name="message" class="filter-select" rows="2" placeholder="Any specific requirements, grades, or certifications needed… aria-label="Message" /></textarea>
           </div>
         </div>
 

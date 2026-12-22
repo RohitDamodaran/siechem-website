@@ -430,7 +430,7 @@
         <span class="s-ico">
           <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M15 15l3 3"/></svg>
         </span>
-        <input id="searchBox" type="text" placeholder="Direct lookup — type part no. or catalogue no. (e.g. 55G440, 55G44085, 55P510…)" autocomplete="off" />
+        <input id="searchBox" type="text" placeholder="Direct lookup — type part no. or catalogue no. (e.g. 55G440, 55G44085, 55P510…)" autocomplete="off" aria-label="Search part number" />
         <div class="search-drop" id="searchDrop"></div>
       </div>
 
@@ -594,11 +594,11 @@
       <h3>Request Quote</h3>
       <p class="modal-sub">We respond within 1 business day with pricing and lead time.</p>
       <div class="modal-pn" id="modalPn">—</div>
-      <div class="fr"><label>Full Name *</label><input type="text" placeholder="Your name"></div>
-      <div class="fr"><label>Company</label><input type="text" placeholder="Company name"></div>
-      <div class="fr"><label>Email *</label><input type="email" placeholder="you@company.com"></div>
-      <div class="fr"><label>Quantity (metres)</label><input type="text" placeholder="e.g. 500 m"></div>
-      <div class="fr"><label>Notes</label><textarea placeholder="Special requirements, delivery date…"></textarea></div>
+      <div class="fr"><label>Full Name *</label><input type="text" placeholder="Your name aria-label="Your name" /></div>
+      <div class="fr"><label>Company</label><input type="text" placeholder="Company name aria-label="Company name" /></div>
+      <div class="fr"><label>Email *</label><input type="email" placeholder="you@company.com aria-label="Email address" /></div>
+      <div class="fr"><label>Quantity (metres)</label><input type="text" placeholder="e.g. 500 m aria-label="Quantity" /></div>
+      <div class="fr"><label>Notes</label><textarea placeholder="Special requirements, delivery date… aria-label="Requirements" /></textarea></div>
       <div class="modal-acts">
         <button class="btn-q" onclick="submitQuote()">Send Request</button>
         <button class="btn-cancel" onclick="closeModal()">Cancel</button>

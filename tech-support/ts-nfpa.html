@@ -14,7 +14,7 @@
       background: var(--bg-card); border: 1px solid var(--border); border-radius:0;
       padding: 10px; max-height: calc(100vh - 120px); overflow-y: auto;
     }
-    .ts-doc-sidebar h3 {
+    .ts-doc-sidebar h2 {
       font-family: var(--mono); font-size: 10.5px; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint);
       padding: 8px 12px 6px;
@@ -61,7 +61,7 @@
       .ts-doc-sidebar { position: static; max-height: none; }
       .ts-doc-sidebar .ts-doc-topics { display: none; }
       .ts-doc-sidebar.open .ts-doc-topics { display: block; }
-      .ts-doc-sidebar h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; margin: 0; }
+      .ts-doc-sidebar h2 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; margin: 0; }
     }
   </style>
   <link rel="canonical" href="https://www.siechem.in/tech-support/ts-nfpa">
@@ -237,7 +237,7 @@
     <div class="container">
       <div class="ts-doc-layout">
         <aside class="ts-doc-sidebar" id="tsDocSidebar">
-        <h3 onclick="if(window.innerWidth<=980)document.getElementById('tsDocSidebar').classList.toggle('open')">Tech Support Topics <span style="font-size:13px;">☰</span></h3>
+        <h2 onclick="if(window.innerWidth<=980)document.getElementById('tsDocSidebar').classList.toggle('open')">Tech Support Topics <span style="font-size:13px;">☰</span></h2>
         <div class="ts-doc-topics">
         <a href="/tech-support/ts-awg-sqmm">AWG to Square mm Conversion</a>
         <a href="/tech-support/ts-braid-shield-calc">Braid Shield Calculation</a>
@@ -278,11 +278,11 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><a href="/" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a><p>India's leading specialty wires &amp; cables manufacturer since 2002.</p></div>
-        <div class="footer-col"><h4>Products</h4><ul><li><a href="/products/products">By Segment</a></li><li><a href="/products/products">By Standard</a></li><li><a href="/products/product-family#f=solar">Solar Cables</a></li></ul></div>
-        <div class="footer-col"><h4>Engineering</h4><ul><li><a href="/tech-support/tech-support">AWG Converter</a></li><li><a href="/tech-support/tech-support">Voltage Drop</a></li><li><a href="/tech-support/tech-support">All Tools</a></li></ul></div>
-        <div class="footer-col"><h4>Company</h4><ul><li><a href="/company/about">About</a></li><li><a href="/company/certifications">Certifications</a></li><li><a href="/company/customers">Customers</a></li><li><a href="/company/contact">Contact</a></li></ul></div>
-        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
+        <div class="footer-brand"><a href="/" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" loading="lazy" /></a><p>India's leading specialty wires &amp; cables manufacturer since 2002.</p></div>
+        <div class="footer-col"><p class="footer-col-title">Products</p><ul><li><a href="/products/products">By Segment</a></li><li><a href="/products/products">By Standard</a></li><li><a href="/products/product-family#f=solar">Solar Cables</a></li></ul></div>
+        <div class="footer-col"><p class="footer-col-title">Engineering</p><ul><li><a href="/tech-support/tech-support">AWG Converter</a></li><li><a href="/tech-support/tech-support">Voltage Drop</a></li><li><a href="/tech-support/tech-support">All Tools</a></li></ul></div>
+        <div class="footer-col"><p class="footer-col-title">Company</p><ul><li><a href="/company/about">About</a></li><li><a href="/company/certifications">Certifications</a></li><li><a href="/company/customers">Customers</a></li><li><a href="/company/contact">Contact</a></li></ul></div>
+        <div class="footer-col"><p class="footer-col-title">Contact</p><ul><li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li><li><a href="tel:+914425220859">+91 44 2522 0859</a></li><li>Chennai · Pondicherry</li></ul></div>
       </div>
       <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000 sq.ft</span></div>
     </div>

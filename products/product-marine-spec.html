@@ -348,7 +348,7 @@
 
       <div class="search-top">
         <span class="s-ico"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M15 15l3 3"/></svg></span>
-        <input id="searchBox" type="text" placeholder="Direct lookup — type cable name or catalogue no. (e.g. MGCH, 301, LKM-HF, EED 50-13, NES 525…)" autocomplete="off"/>
+        <input id="searchBox" type="text" placeholder="Direct lookup — type cable name or catalogue no. (e.g. MGCH, 301, LKM-HF, EED 50-13, NES 525…)" autocomplete="off" aria-label="Search part number" />
         <div class="search-drop" id="searchDrop"></div>
       </div>
 
@@ -597,11 +597,11 @@
       <h3>Request Quote</h3>
       <p class="modal-sub">Marine cable specialists respond within 1 business day.</p>
       <div class="modal-pn" id="modalPn">—</div>
-      <div class="fr"><label>Full Name *</label><input type="text" placeholder="Your name"></div>
-      <div class="fr"><label>Company / Vessel</label><input type="text" placeholder="Company or vessel name"></div>
-      <div class="fr"><label>Email *</label><input type="email" placeholder="you@company.com"></div>
-      <div class="fr"><label>Quantity (metres)</label><input type="text" placeholder="e.g. 200 m"></div>
-      <div class="fr"><label>Notes</label><textarea placeholder="Approval required, delivery, installation location…"></textarea></div>
+      <div class="fr"><label>Full Name *</label><input type="text" placeholder="Your name aria-label="Your name" /></div>
+      <div class="fr"><label>Company / Vessel</label><input type="text" placeholder="Company or vessel name aria-label="Company or vessel name" /></div>
+      <div class="fr"><label>Email *</label><input type="email" placeholder="you@company.com aria-label="Email address" /></div>
+      <div class="fr"><label>Quantity (metres)</label><input type="text" placeholder="e.g. 200 m aria-label="Quantity" /></div>
+      <div class="fr"><label>Notes</label><textarea placeholder="Approval required, delivery, installation location… aria-label="Requirements" /></textarea></div>
       <div class="modal-acts">
         <button class="btn-q" onclick="submitQuote()">Send Request</button>
         <button class="btn-cancel" onclick="closeModal()">Cancel</button>

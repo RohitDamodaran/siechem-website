@@ -451,40 +451,40 @@
         <div class="form-row" style="margin-bottom:14px;">
           <div class="field">
             <label>Full Name *</label>
-            <input type="text" name="name" required placeholder="Your name">
+            <input type="text" name="name" required placeholder="Your name aria-label="Full name" />
           </div>
           <div class="field">
             <label>Company</label>
-            <input type="text" name="company" placeholder="Company name">
+            <input type="text" name="company" placeholder="Company name aria-label="Company" />
           </div>
         </div>
         <div class="form-row" style="margin-bottom:14px;">
           <div class="field">
             <label>Email *</label>
-            <input type="email" name="email" required placeholder="you@company.com">
+            <input type="email" name="email" required placeholder="you@company.com aria-label="Email address" />
           </div>
           <div class="field">
             <label>Phone</label>
-            <input type="tel" name="phone" placeholder="+91 …">
+            <input type="tel" name="phone" placeholder="+91 … aria-label="Phone" />
           </div>
         </div>
         <div class="form-row" style="margin-bottom:14px;">
           <div class="field">
             <label>Part Number</label>
-            <input type="text" id="qPartDisplay" name="part_number_display" readonly style="background:var(--bg-soft);color:var(--text-muted);">
+            <input type="text" id="qPartDisplay" name="part_number_display" readonly style="background:var(--bg-soft);color:var(--text-muted); aria-label="Part number" />
           </div>
           <div class="field">
             <label>Quantity (metres)</label>
-            <input type="text" name="quantity" placeholder="e.g. 500 m">
+            <input type="text" name="quantity" placeholder="e.g. 500 m aria-label="Quantity" />
           </div>
         </div>
         <div class="field" style="margin-bottom:14px;">
           <label>Required Delivery</label>
-          <input type="text" name="delivery" placeholder="e.g. 4 weeks, urgent, flexible">
+          <input type="text" name="delivery" placeholder="e.g. 4 weeks, urgent, flexible aria-label="Delivery requirement" />
         </div>
         <div class="field" style="margin-bottom:4px;">
           <label>Additional Notes</label>
-          <textarea name="message" placeholder="Conductor coating preference, colour, special requirements…"></textarea>
+          <textarea name="message" placeholder="Conductor coating preference, colour, special requirements… aria-label="Message" /></textarea>
         </div>
         <div class="quote-actions">
           <button type="submit" class="btn btn-primary" id="qSubmitBtn">
@@ -502,27 +502,27 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="nav-logo">
-            <img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" />
+            <img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" loading="lazy" />
           </a>
           <p>India's leading specialty wires &amp; cables manufacturer since 2002.</p>
         </div>
-        <div class="footer-col"><h4>Products</h4><ul>
+        <div class="footer-col"><p class="footer-col-title">Products</p><ul>
           <li><a href="/products/products">All Products</a></li>
           <li><a href="/products/product-aero44">Aero 44</a></li>
           <li><a href="/products/product-automotive">Automotive</a></li>
         </ul></div>
-        <div class="footer-col"><h4>Engineering</h4><ul>
+        <div class="footer-col"><p class="footer-col-title">Engineering</p><ul>
           <li><a href="/tech-support/tech-support">AWG Converter</a></li>
           <li><a href="/tech-support/tech-support">Voltage Drop</a></li>
           <li><a href="/tech-support/tech-support">All Tools</a></li>
         </ul></div>
-        <div class="footer-col"><h4>Company</h4><ul>
+        <div class="footer-col"><p class="footer-col-title">Company</p><ul>
           <li><a href="/company/about">About</a></li>
           <li><a href="/company/certifications">Certifications</a></li>
           <li><a href="/company/customers">Customers</a></li>
           <li><a href="/company/contact">Contact</a></li>
         </ul></div>
-        <div class="footer-col"><h4>Contact</h4><ul>
+        <div class="footer-col"><p class="footer-col-title">Contact</p><ul>
           <li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li>
           <li><a href="tel:+914425220859">+91 44 2522 0859</a></li>
           <li>Chennai · Pondicherry</li>
@@ -908,7 +908,7 @@
           <h4>Complete Size Range</h4>
           <div class="spec-search-wrap">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <input class="spec-search-input" id="specSearchInput" type="text" placeholder="Search by part no., AWG, mm²…" oninput="filterSpecTable(this.value)" autocomplete="off" spellcheck="false">
+            <input class="spec-search-input" id="specSearchInput" type="text" placeholder="Search by part no., AWG, mm²…" oninput="filterSpecTable(this.value)" autocomplete="off" spellcheck="false aria-label="Search specifications" />
             <span class="spec-search-count" id="specSearchCount">${t.sizes.length} parts</span>
           </div>
         </div>

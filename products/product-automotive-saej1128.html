@@ -746,7 +746,7 @@
             <div class="builder-grid">
               <div class="control-group" style="margin-bottom:20px;">
                 <label>1. Cable Type</label>
-                <select id="buildType" class="filter-select" onchange="updatePartNumber()">
+                <select id="buildType" class="filter-select" onchange="updatePartNumber() aria-label="Cable type" />
                   <option value="GXL-Bare">GXL — General Purpose, Bare</option>
                   <option value="GXL-Tinned">GXL — General Purpose, Tinned</option>
                   <option value="SXL-mm2">SXL — Special Purpose, mm²</option>
@@ -755,7 +755,7 @@
               </div>
               <div class="control-group" style="margin-bottom:20px;">
                 <label>2. Size</label>
-                <select id="buildSize" class="filter-select" onchange="updatePartNumber()">
+                <select id="buildSize" class="filter-select" onchange="updatePartNumber() aria-label="Size" />
                   <!-- Populated by JS -->
                 </select>
               </div>
@@ -946,7 +946,7 @@
   <!-- Quote Modal -->
   <div class="modal" id="quoteModal">
     <div class="modal-content">
-      <button class="modal-close" onclick="closeQuoteModal()">
+      <button class="modal-close" onclick="closeQuoteModal()" aria-label="Close">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div style="margin-bottom:24px;">
@@ -968,7 +968,7 @@
         </div>
         <div class="control-group" style="margin-bottom:16px;">
           <label for="formQty">Required Quantity (Meters)</label>
-          <input type="number" id="formQty" class="filter-select" placeholder="e.g. 1000" required>
+          <input type="number" id="formQty" class="filter-select" placeholder="e.g. 1000" require aria-label="Quantity" />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:12px;">Submit Request</button>
       </form>
@@ -980,11 +980,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" /></a>
+          <a href="/" class="nav-logo"><img src="/assets/logo-light.png" alt="Siechem Wires &amp; Cables" class="logo-img" width="180" height="58" loading="lazy" /></a>
           <p>India's leading specialty wires &amp; cables manufacturer. Engineering precision for the world's most critical systems since 2002.</p>
         </div>
         <div class="footer-col">
-          <h4>Products</h4>
+          <p class="footer-col-title">Products</p>
           <ul>
             <li><a href="/products/products">By Segment</a></li>
             <li><a href="/products/products">By Standard</a></li>
@@ -993,7 +993,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Engineering</h4>
+          <p class="footer-col-title">Engineering</p>
           <ul>
             <li><a href="/tech-support/tech-support">AWG Converter</a></li>
             <li><a href="/tech-support/tech-support">Voltage Drop</a></li>
@@ -1001,7 +1001,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company</h4>
+          <p class="footer-col-title">Company</p>
           <ul>
             <li><a href="/company/about">About</a></li>
             <li><a href="/company/certifications">Certifications</a></li>
@@ -1010,7 +1010,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <p class="footer-col-title">Contact</p>
           <ul>
             <li><a href="mailto:sales@siechem.com">sales@siechem.com</a></li>
             <li><a href="tel:+914425220859">+91 44 2522 0859</a></li>
