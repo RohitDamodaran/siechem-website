@@ -679,6 +679,109 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxu0y4e3-3d.png?v=1797661043739"
     },
     {
+      "id": "new-mxx45ald",
+      "family": "ev",
+      "name": "Siechem 3C x 2.5 + 1C x 1.0Sq.mm H05BZ5-F 300/500V EV Cable",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Min. / Max.",
+        "Current Rating at 30°C",
+        "Max. Insulation Resistance at 20°C Min / Max",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "kg/km",
+          "mm",
+          "Ω/km"
+        ],
+        [
+          "A9721303XE",
+          "(3C x 1.5) + 1.0",
+          "30",
+          "0.26",
+          "0.6",
+          "1.0",
+          "7.9 / 10.1",
+          "14",
+          "9.4 / 0.0094",
+          "13.3"
+        ],
+        [
+          "A9721603XE",
+          "(3C x 2.5) + 1.0",
+          "50",
+          "0.26",
+          "0.6",
+          "1.0",
+          "9.1 / 11.5",
+          "20",
+          "7.6 /0.0076",
+          "7.98"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environments",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant",
+          "Thermal stress resistant",
+          "Halogen free",
+          "Flame resistant",
+          "Cable is constructed to prevent injury and leakage",
+          "Low corrosive gas emission",
+          "Flexible construction",
+          "Oil resistant",
+          "Crush and impact resistant",
+          "Low temperature materials"
+        ],
+        "technical": [
+          "Rated temperature :",
+          "Static : -40°C to +90°C",
+          "Dynamic : -35°C to +90°C",
+          "Rated Voltage ; 300 / 500V",
+          "Test Voltage : 2.5kV AC (1 hour in water both)",
+          "Bending Radius :",
+          "Static : 5 x Cable OD",
+          "Dynamic : 15 x Cable OD",
+          "Specification : EN 50620 : 2017"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places",
+          "Suitability for installation with possibility of water immersino",
+          "EV charging cables, designed for residential or commercial charging applications electic vehicle power transfer system"
+        ],
+        "construction": [
+          "Conductor : Annealed plain flexible copper conductor",
+          "(optional : Tinned)",
+          "According to 60228",
+          "Insulation : EVl-2",
+          "Control cable : CP/CC (Control pilot / Control core)",
+          "as per customer request",
+          "Conductor : Annealed Plain copper conductor",
+          "Insulation : EVl-2",
+          "Sheath : EVM-1",
+          "Sheath Color : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxx45ald.png?v=1797847870611",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxx45ald-3d.png?v=1797847880484"
+    },
+    {
       "id": "new-mxwztqot",
       "family": "ev",
       "name": "Siechem Multi core Screened with foil, Flexible Class D (Thick) 1000V AC EV 150 Cable",
@@ -3832,6 +3935,1536 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/1ebea7ef1e-3d.png?v=1797659007907"
     },
     {
+      "id": "new-mxylwn2y",
+      "family": "ev",
+      "name": "Siechem Multicore Screened EBXL 150Deg.C ISO 6722",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Core Diameter Max",
+        "Screen Wire Diameter (Nom)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Nom.",
+        "Weight Approx",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Kg/Km",
+          "Ω/km"
+        ],
+        [
+          "A5170602",
+          "2 x 0.5",
+          "30",
+          "0.26",
+          "1.8",
+          "2.40",
+          "0.10",
+          "0.4",
+          "4.0",
+          "33",
+          "12.70"
+        ],
+        [
+          "A5170802",
+          "2 x 0.75",
+          "50",
+          "0.26",
+          "2.2",
+          "3.00",
+          "0.10",
+          "0.8",
+          "5.0",
+          "56",
+          "7.60"
+        ],
+        [
+          "A5171302",
+          "2 x 1.5",
+          "56",
+          "0.31",
+          "2.8",
+          "3.70",
+          "0.10",
+          "0.8",
+          "5.8",
+          "75",
+          "4.71"
+        ],
+        [
+          "A5171602",
+          "2 x 2.5",
+          "84",
+          "0.31",
+          "3.4",
+          "4.30",
+          "0.10",
+          "0.8",
+          "6.6",
+          "100",
+          "3.14"
+        ],
+        [
+          "A5172302",
+          "2 x 6",
+          "80",
+          "0.41",
+          "4.5",
+          "6.00",
+          "0.10",
+          "0.8",
+          "8.0",
+          "155",
+          "1.82"
+        ],
+        [
+          "A5172702",
+          "2 x 10",
+          "126",
+          "0.41",
+          "5.8",
+          "7.20",
+          "0.10",
+          "0.8",
+          "9.5",
+          "230",
+          "1.16"
+        ],
+        [
+          "A5170603",
+          "3 x 0.75",
+          "196",
+          "0.41",
+          "7.2",
+          "8.80",
+          "0.20",
+          "0.9",
+          "11.5",
+          "350",
+          "0.743"
+        ],
+        [
+          "A5170803",
+          "3 x 1.5",
+          "276",
+          "0.41",
+          "8.5",
+          "10.50",
+          "0.20",
+          "1.0",
+          "13.0",
+          "475",
+          "0.527"
+        ],
+        [
+          "A5171303",
+          "3 x 2.5",
+          "396",
+          "0.41",
+          "10.5",
+          "12.20",
+          "0.20",
+          "1.1",
+          "14.9",
+          "640",
+          "0.368"
+        ],
+        [
+          "A5171603",
+          "3 x 6",
+          "360",
+          "0.51",
+          "12.5",
+          "15.50",
+          "0.20",
+          "1.1",
+          "17.0",
+          "810",
+          "0.259"
+        ],
+        [
+          "A5172303",
+          "3 x 10",
+          "475",
+          "0.51",
+          "14.8",
+          "16.70",
+          "0.26",
+          "1.1",
+          "19.9",
+          "1140",
+          "0.196"
+        ],
+        [
+          "A5172703",
+          "4 x 0.5",
+          "608",
+          "0.51",
+          "16.5",
+          "19.70",
+          "0.26",
+          "1.1",
+          "21.0",
+          "1310",
+          "0.153"
+        ],
+        [
+          "A5170604",
+          "4 x 0.75",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5170804",
+          "4 x 1.5",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5171304",
+          "4 x 2.5",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5171604",
+          "4 x 4",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5171904",
+          "4 x 6",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5172304",
+          "4 x 10",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5172704",
+          "5 x 0.5",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5170605",
+          "5 x 0.75",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5170805",
+          "5 x 1.5",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5171305",
+          "5 x 2.5",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A5171605",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environments",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant",
+          "Thermal stress resistant",
+          "Halogen free",
+          "Flame resistant",
+          "High flexibility and easy to use",
+          "Light weight, thin diameter",
+          "Cable is constructed to prevent injury and leakage",
+          "Low corrosive gas emission",
+          "Excellent high and low temperature resistance",
+          "Enhanced cable flexibility",
+          "Easy and low-effort cable routing",
+          "Resistance against humidity, petrol and brake fluids"
+        ],
+        "technical": [
+          "Rated Temperature : -40°C to +150°C (3000Hours)",
+          "Max. Rated Voltage : 600/V AC",
+          "Standard : ISO 6722-1, Class D",
+          "Min. Bending Radius (fixed) : 4 x Cable Dia",
+          "Core color :",
+          "2 Core : White, Black",
+          "3 Core : Red, White & Black",
+          "4 Core : Brown, Red, White & Black"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks,, companies & other places",
+          "Designed to be installed in public access environment likes urban spaces, shopping center, car park, airport etc.",
+          "Suitability for installation with possibility of water immersion",
+          "Screened cable for hybrid and electrical vehicles"
+        ],
+        "construction": [
+          "Conductor : Soft-Annealed Electrolytic Plain Flexible Copper Conductor",
+          "Insulation : EBXL - XLPO",
+          "Braiding : Annealed Tinned Copper",
+          "Tape : Polyester Tape",
+          "Outer Sheath : EBXL-XLPO",
+          "Sheath Color : Orange"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxylwn2y.png?v=1797938185012",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxylwn2y-3d.png?v=1797938194327"
+    },
+    {
+      "id": "new-mxyibxd1",
+      "family": "ev",
+      "name": "Siechem 1000V AC/1500V DC FHLR13XC13X-B RoHS",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Core Diameter Max",
+        "Screen Wire Diameter (Nom)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Nom.",
+        "Weight Approx",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Kg/Km",
+          "Ω/km"
+        ],
+        [
+          "MB586S13XX10",
+          "1.5",
+          "30",
+          "0.26",
+          "1.8",
+          "2.40",
+          "0.10",
+          "0.4",
+          "4.0",
+          "33",
+          "12.70"
+        ],
+        [
+          "MB586S16XX10",
+          "2.5",
+          "50",
+          "0.26",
+          "2.2",
+          "3.00",
+          "0.10",
+          "0.8",
+          "5.0",
+          "56",
+          "7.60"
+        ],
+        [
+          "MB586S19XX10",
+          "4.0",
+          "56",
+          "0.31",
+          "2.8",
+          "3.70",
+          "0.10",
+          "0.8",
+          "5.8",
+          "75",
+          "4.71"
+        ],
+        [
+          "MB586S23XX10",
+          "6.0",
+          "84",
+          "0.31",
+          "3.4",
+          "4.30",
+          "0.10",
+          "0.8",
+          "6.6",
+          "100",
+          "3.14"
+        ],
+        [
+          "MB586S27XX10",
+          "10",
+          "80",
+          "0.41",
+          "4.5",
+          "6.00",
+          "0.10",
+          "0.8",
+          "8.0",
+          "155",
+          "1.82"
+        ],
+        [
+          "MB586S28XX10",
+          "16",
+          "126",
+          "0.41",
+          "5.8",
+          "7.20",
+          "0.10",
+          "0.8",
+          "9.5",
+          "230",
+          "1.16"
+        ],
+        [
+          "MB586S30XX",
+          "25",
+          "196",
+          "0.41",
+          "7.2",
+          "8.80",
+          "0.20",
+          "0.9",
+          "11.5",
+          "350",
+          "0.743"
+        ],
+        [
+          "MB586S32XX",
+          "35",
+          "276",
+          "0.41",
+          "8.5",
+          "10.50",
+          "0.20",
+          "1.0",
+          "13.0",
+          "475",
+          "0.527"
+        ],
+        [
+          "MB58634XX10",
+          "50",
+          "396",
+          "0.41",
+          "10.5",
+          "12.20",
+          "0.20",
+          "1.1",
+          "14.9",
+          "640",
+          "0.368"
+        ],
+        [
+          "MB586S37XX10",
+          "70",
+          "360",
+          "0.51",
+          "12.5",
+          "15.50",
+          "0.20",
+          "1.1",
+          "17.0",
+          "810",
+          "0.259"
+        ],
+        [
+          "MB586S38XX10",
+          "95",
+          "475",
+          "0.51",
+          "14.8",
+          "16.70",
+          "0.26",
+          "1.1",
+          "19.9",
+          "1140",
+          "0.196"
+        ],
+        [
+          "MB586S41XX10",
+          "120",
+          "608",
+          "0.51",
+          "16.5",
+          "19.70",
+          "0.26",
+          "1.1",
+          "21.0",
+          "1310",
+          "0.153"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environments",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant",
+          "Thermal stress resistant",
+          "Halogen free",
+          "Flame resistant",
+          "High flexibility and easy to use",
+          "Light weight, thin diameter",
+          "Cable is constructued to prevent injury and leakage",
+          "Low corrosive gas emission"
+        ],
+        "technical": [
+          "Rated Temperature : -40°C to +150°C (3000Hours)",
+          "Max. Rated Voltage : 600/1000V AC",
+          "(900V AC / 1500V DC)",
+          "Spark test : 8kV AC",
+          "Specification : ISO 19642-5, ISO 6722",
+          "Dielectric withstand test : 5kV AC for 5minutes"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places",
+          "Enhanced DC power power rating makes it ideal for high powered charging stations",
+          "Designed to be installed in public access environment like urban spaces, shopping centre, car park, airport etc",
+          "Suitability for installation with possibility of water immersion"
+        ],
+        "construction": [
+          "Conductor : Annealed Plain Copper Conductor According to ISO 19642 (Stranded)",
+          "Insulation : Electron Beam Cross Linked Polyolefin Class D (Thick wall)",
+          "Insulation Color : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxyibxd1.png?v=1797932078221",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxyibxd1-3d.png?v=1797932089822"
+    },
+    {
+      "id": "new-mxyf5z33",
+      "family": "ev",
+      "name": "Siechem Single Core, Stranded Class D 1000V AC EV 150 Cable",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Min. / Max.",
+        "Weight Approx",
+        "Current Carrying Capacity",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Kg/Km",
+          "Amps",
+          "Ω/km"
+        ],
+        [
+          "B6661610",
+          "2.5",
+          "140",
+          "0.15 ± 0.008",
+          "0.56",
+          "1.5",
+          "3.30 / 3.60",
+          "34",
+          "49",
+          "7.60"
+        ],
+        [
+          "B6661910",
+          "4",
+          "126",
+          "0.20 ± 0.008",
+          "0.62",
+          "1.6",
+          "4.45 / 4.73",
+          "52",
+          "64",
+          "4.71"
+        ],
+        [
+          "B6662310",
+          "6",
+          "189",
+          "0.20 ± 0.008",
+          "0.62",
+          "1.7",
+          "4.90 / 4.90",
+          "72",
+          "82",
+          "3.14"
+        ],
+        [
+          "A9783205XE",
+          "(5C x 35) + 1.0",
+          "276",
+          "0.41",
+          "0.9",
+          "3.9",
+          "35.6 / 45.5",
+          "0.554"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environments",
+          "Chemical and abrasion resistant",
+          "Hydrolyese resistant",
+          "Thermal stress resistant",
+          "Halogen free",
+          "Flame resistant",
+          "High flexibility and easy to use",
+          "Light weight, thin diameter",
+          "Cable is constructued to prevent injury and leakage",
+          "Low corrosive gas emission"
+        ],
+        "technical": [
+          "Rated Temperature : -40°C to +150°C (3000Hours)",
+          "Max. Rated Voltage : 600/1000V AC",
+          "(900V AC / 1500V DC)",
+          "Spark test : 8kV AC",
+          "Specification : ISO 19642-5, ISO 6722",
+          "Dielectric withstand test : 5kV AC for 5minutes"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places",
+          "Enhanced DC power rating makes it ideal for high powered charging stations",
+          "Designed to be installed in public access environment llikes urban spaces, shopping centre, car park, airport etc",
+          "Suitability for installation with possibility of water immersion"
+        ],
+        "construction": [
+          "Conductor : Annealed Plain Copper Conductor According to ISO 19642 (Stranded)",
+          "Insulation : Electron Beam Cross Linked Polyolefin Class D (Thick wall)",
+          "Insulation Color : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxyf5z33.png?v=1797926765819",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxyf5z33-3d.png?v=1797926777460"
+    },
+    {
+      "id": "new-mxydajs0",
+      "family": "ev",
+      "name": "Siechem 3C x 25 + 1C x 1.0 Sq.mm H07BZ6-F 450/750V EV Cable",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Min. / Max.",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Ω/km"
+        ],
+        [
+          "A9781303XE",
+          "(3C x 1.5) + 1.0",
+          "30",
+          "0.26",
+          "0.7",
+          "1.5",
+          "9.2 / 11.8",
+          "13.3"
+        ],
+        [
+          "A9781603XE",
+          "(3C x 2.5) + 1.0",
+          "50",
+          "0.26",
+          "0.7",
+          "1.6",
+          "10.5 / 13.5",
+          "7.98"
+        ],
+        [
+          "A9781903XE",
+          "(3C x 4) + 1.0",
+          "56",
+          "0.31",
+          "0.7",
+          "1.7",
+          "12.1 / 15.5",
+          "4.95"
+        ],
+        [
+          "A9782303XE",
+          "(3C x 6) + 1.0",
+          "84",
+          "0.31",
+          "0.7",
+          "1.9",
+          "13.7 / 17.5",
+          "3.30"
+        ],
+        [
+          "A9782703XE",
+          "(3C x 10) + 1.0",
+          "80",
+          "0.41",
+          "0.7",
+          "2.1",
+          "16.3 / 20.8",
+          "1.91"
+        ],
+        [
+          "A9782803XE",
+          "(3C x 16) + 1.0",
+          "126",
+          "0.41",
+          "0.7",
+          "2.4",
+          "19.4 / 24.9",
+          "1.21"
+        ],
+        [
+          "A9783003XE",
+          "(3C x 25) + 1.0",
+          "196",
+          "0.41",
+          "0.9",
+          "2.8",
+          "24.2 / 30.9",
+          "0.780"
+        ],
+        [
+          "A9783203XE",
+          "(3C x 35) + 1.0",
+          "276",
+          "0.41",
+          "0.9",
+          "3.2",
+          "28.4 / 36.3",
+          "0.554"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A9781604XE",
+          "(4C x 2.5) + 1.0",
+          "50",
+          "0.26",
+          "0.7",
+          "1.7",
+          "11.6 / 14.9",
+          "7.98"
+        ],
+        [
+          "A9781904XE",
+          "(4C x 4) + 1.0",
+          "56",
+          "0.31",
+          "0.7",
+          "1.9",
+          "13.4 / 17.2",
+          "4.95"
+        ],
+        [
+          "A9782304XE",
+          "(4C x 6) + 1.0",
+          "84",
+          "0.31",
+          "0.7",
+          "2.0",
+          "15.2 / 19.4",
+          "3.30"
+        ],
+        [
+          "A9782704XE",
+          "(4C x 10) + 1.0",
+          "80",
+          "0.41",
+          "0.7",
+          "2.3",
+          "18.1 / 23.2",
+          "1.91"
+        ],
+        [
+          "A9782804XE",
+          "(4C x 16) + 1.0",
+          "126",
+          "0.41",
+          "0.7",
+          "2.6",
+          "21.7 / 27.7",
+          "1.21"
+        ],
+        [
+          "A9783004XE",
+          "(4C x 25) + 1.0",
+          "196",
+          "0.41",
+          "0.9",
+          "3.1",
+          "27.0 / 34.5",
+          "0.780"
+        ],
+        [
+          "A9783204XE",
+          "(4C x 35) + 1.0",
+          "276",
+          "0.41",
+          "0.9",
+          "3.5",
+          "31.7 / 40.6",
+          "0.554"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A9781605XE",
+          "(5C x 2.5) + 1.0",
+          "50",
+          "0.26",
+          "0.7",
+          "1.8",
+          "12..9 / 16.5",
+          "7.98"
+        ],
+        [
+          "A9781905XE",
+          "(5C x 4) + 1.0",
+          "56",
+          "0.31",
+          "0.7",
+          "2.0",
+          "14.9 / 19.1",
+          "4.95"
+        ],
+        [
+          "A9782305XE",
+          "(5C x 6) + 1.0",
+          "84",
+          "0.31",
+          "0.7",
+          "2.2",
+          "16.9 / 21.7",
+          "3.30"
+        ],
+        [
+          "A9782705XE",
+          "(5C x 10) + 1.0",
+          "80",
+          "0.41",
+          "0.7",
+          "2.5",
+          "20.3 / 25.9",
+          "1.91"
+        ],
+        [
+          "A9782805XE",
+          "(5C x 16) + 1.0",
+          "126",
+          "0.41",
+          "0.7",
+          "2.8",
+          "24.2 / 31.0",
+          "1.21"
+        ],
+        [
+          "A9783005XE",
+          "(5C x 25) + 1.0",
+          "196",
+          "0.41",
+          "0.9",
+          "3.4",
+          "30.2 / 38.7",
+          "0.780"
+        ],
+        [
+          "A9783205XE",
+          "(5C x 35) + 1.0",
+          "276",
+          "0.41",
+          "0.9",
+          "3.9",
+          "35.6 / 45.5",
+          "0.554"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environemtns",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant, thermal stress resistant",
+          "Halogen free, flame resistant",
+          "Cable is constructed to prevent injury and leakage",
+          "Low corrosive gas emission",
+          "Installation and handling temperature down to -40°C Impact resistant compatiblt with all kinds of charging applications extreme reliable control cores inside superior mechanical properties"
+        ],
+        "technical": [
+          "Rated Temperature :",
+          "Static : -40°C to +90°C",
+          "Dynamic : -35°C to +90°C",
+          "Rated voltage : 450/750V",
+          "Test voltage : 3.5kV AC (1 Hour in water both)",
+          "Bending Radius :",
+          "Static : 5 x Cable OD",
+          "Dynamic : 15 x Cable OD",
+          "Specification : EN 50620 : 2017"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cable for hybrid & electric vehicles",
+          "EV cables can supply power to all electric and hybrid vehicles on the market and are compatible with all commercial and residential charging applications",
+          "More importantly it provides a full range of performance characteristics, including long-term durability in the harshest environments and the most heavy-uesd applications"
+        ],
+        "construction": [
+          "Conductor : Annealed Plain Copper Conductor (Optional : Tinned)",
+          "According to 60228",
+          "Insulation : EVl-2",
+          "Control Cable : CP/CC (Control Pilot / Control Core)",
+          "As per customer request",
+          "Conductor : Annealed Plain Copper Conductor",
+          "Insulation : EVl-2",
+          "Sheath : EVM-2",
+          "Sheath COlor : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxybj5nl.png?v=1797920661698",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxybj5nl-3d.png?v=1797920666910"
+    },
+    {
+      "id": "new-mxybj5nl",
+      "family": "ev",
+      "name": "Siechem 3C x 2.5 + 1C x 0.5Sq.mm H07BZ6-F 450/750V EV Cable",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Min. / Max.",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Ω/km"
+        ],
+        [
+          "A9771303XE",
+          "(3C x 1.5) + 0.5",
+          "30",
+          "0.26",
+          "0.7",
+          "1.5",
+          "9.2 / 11.8",
+          "13.3"
+        ],
+        [
+          "A9771603XE",
+          "(3C x 2.5) + 0.5",
+          "50",
+          "0.26",
+          "0.7",
+          "1.6",
+          "10.5 / 13.5",
+          "7.98"
+        ],
+        [
+          "A9771903XE",
+          "(3C x 4) + 0.5",
+          "56",
+          "0.31",
+          "0.7",
+          "1.7",
+          "12.1 / 15.5",
+          "4.95"
+        ],
+        [
+          "A9772303XE",
+          "(3C x 6) + 0.5",
+          "84",
+          "0.31",
+          "0.7",
+          "1.9",
+          "13.7 / 17.5",
+          "3.30"
+        ],
+        [
+          "A9772703XE",
+          "(3C x 10) + 0.5",
+          "80",
+          "0.41",
+          "0.7",
+          "2.1",
+          "16.3 / 20.8",
+          "1.91"
+        ],
+        [
+          "A9772803XE",
+          "(3C x 16) + 0.5",
+          "126",
+          "0.41",
+          "0.7",
+          "2.4",
+          "19.4 / 24.9",
+          "1.21"
+        ],
+        [
+          "A9773003XE",
+          "(3C x 25) + 0.5",
+          "196",
+          "0.41",
+          "0.9",
+          "2.8",
+          "24.2 / 30.9",
+          "0.780"
+        ],
+        [
+          "A9773203XE",
+          "(3C x 35) + 0.5",
+          "276",
+          "0.41",
+          "0.9",
+          "3.2",
+          "28.4 / 36.3",
+          "0.554"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A9771604XE",
+          "(4C x 2.5) + 0.5",
+          "50",
+          "0.26",
+          "0.7",
+          "1.7",
+          "11.6 / 14.9",
+          "7.98"
+        ],
+        [
+          "A9771904XE",
+          "(4C x 4) + 0.5",
+          "56",
+          "0.31",
+          "0.7",
+          "1.9",
+          "13.4 / 17.2",
+          "4.95"
+        ],
+        [
+          "A9772304XE",
+          "(4C x 6) + 0.5",
+          "84",
+          "0.31",
+          "0.7",
+          "2.0",
+          "15.2 / 19.4",
+          "3.30"
+        ],
+        [
+          "A9772704XE",
+          "(4C x 10) + 0.5",
+          "80",
+          "0.41",
+          "0.7",
+          "2.3",
+          "18.1 / 23.2",
+          "1.91"
+        ],
+        [
+          "A9772804XE",
+          "(4C x 16) + 0.5",
+          "126",
+          "0.41",
+          "0.7",
+          "2.6",
+          "21.7 / 27.7",
+          "1.21"
+        ],
+        [
+          "A9773004XE",
+          "(4C x 25) + 0.5",
+          "196",
+          "0.41",
+          "0.9",
+          "3.1",
+          "27.0 / 34.5",
+          "0.780"
+        ],
+        [
+          "A9773204XE",
+          "(4C x 35) + 0.5",
+          "276",
+          "0.41",
+          "0.9",
+          "3.5",
+          "31.7 / 40.6",
+          "0.554"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "A9771605XE",
+          "(5C x 2.5) + 0.5",
+          "50",
+          "0.26",
+          "0.7",
+          "1.8",
+          "12..9 / 16.5",
+          "7.98"
+        ],
+        [
+          "A9771905XE",
+          "(5C x 4) + 0.5",
+          "56",
+          "0.31",
+          "0.7",
+          "2.0",
+          "14.9 / 19.1",
+          "4.95"
+        ],
+        [
+          "A9772305XE",
+          "(5C x 6) + 0.5",
+          "84",
+          "0.31",
+          "0.7",
+          "2.2",
+          "16.9 / 21.7",
+          "3.30"
+        ],
+        [
+          "A9772705XE",
+          "(5C x 10) + 0.5",
+          "80",
+          "0.41",
+          "0.7",
+          "2.5",
+          "20.3 / 25.9",
+          "1.91"
+        ],
+        [
+          "A9772805XE",
+          "(5C x 16) + 0.5",
+          "126",
+          "0.41",
+          "0.7",
+          "2.8",
+          "24.2 / 31.0",
+          "1.21"
+        ],
+        [
+          "A9773005XE",
+          "(5C x 25) + 0.5",
+          "196",
+          "0.41",
+          "0.9",
+          "3.4",
+          "30.2 / 38.7",
+          "0.780"
+        ],
+        [
+          "A9773205XE",
+          "(5C x 35) + 0.5",
+          "276",
+          "0.41",
+          "0.9",
+          "3.9",
+          "35.6 / 45.5",
+          "0.554"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environemtns",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant, thermal stress resistant",
+          "Halogen free, flame resistant",
+          "Cable is constructed to prevent injury and leakage",
+          "Low corrosive gas emission",
+          "Installation and handling temperature down to -40°C Impact resistant compatiblt with all kinds of charging applications extreme reliable control cores inside superior mechanical properties"
+        ],
+        "technical": [
+          "Rated Temperature :",
+          "Static : -40°C to +90°C",
+          "Dynamic : -35°C to +90°C",
+          "Rated voltage : 450/750V",
+          "Test voltage : 3.5kV AC (1 Hour in water both)",
+          "Bending Radius :",
+          "Static : 5 x Cable OD",
+          "Dynamic : 15 x Cable OD",
+          "Specification : EN 50620 : 2017"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cable for hybrid & electric vehicles",
+          "EV cables can supply power to all electric and hybrid vehicles on the market and are compatible with all commercial and residential charging applications",
+          "More importantly it provides a full range of performance characteristics, including long-term durability in the harshest environments and the most heavy-uesd applications"
+        ],
+        "construction": [
+          "Conductor : Annealed Plain Copper Conductor (Optional : Tinned)",
+          "According to 60228",
+          "Insulation : EVl-2",
+          "Control Cable : CP/CC (Control Pilot / Control Core)",
+          "As per customer request",
+          "Conductor : Annealed Plain Copper Conductor",
+          "Insulation : EVl-2",
+          "Sheath : EVM-2",
+          "Sheath COlor : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxybj5nl.png?v=1797920661698",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxybj5nl-3d.png?v=1797920666910"
+    },
+    {
+      "id": "new-mxyavbde",
+      "family": "ev",
+      "name": "Siechem H05BZ6-F 3C x 1.5Sq.mm+ 1C x1.0Sq.mm 300/500V EV Cable",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Min. / Max.",
+        "Current Rating at 30°C",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Amps",
+          "Ω/km"
+        ],
+        [
+          "A9761303XE",
+          "(3C x 1.5) + 1.0",
+          "30",
+          "0.26",
+          "0.6",
+          "1.5",
+          "8.9 / 11.6",
+          "14",
+          "13.3"
+        ],
+        [
+          "A9761603XE",
+          "(3C x 2.5) + 1.0",
+          "50",
+          "0.26",
+          "0.6",
+          "1.6",
+          "10.1 / 13.2",
+          "20",
+          "7.98"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environments",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant",
+          "Thermal stress resistant",
+          "Halogen free",
+          "Flame resistant",
+          "Cable is constructed to prevent injury and leakage",
+          "Low corrosive gas emission",
+          "Flexible construction",
+          "Oil resistant",
+          "Crush and impact resistant",
+          "Low temperature materials"
+        ],
+        "technical": [
+          "Rated Temperature :",
+          "Static : -40°C to +90°C",
+          "Dynamic : -35°C to +90°C",
+          "Rated voltage : 300/500V",
+          "Test voltage : 2.5kV AC (1 Hour in water both)",
+          "Bending Radius :",
+          "Static : 5 x Cable OD",
+          "Dynamic : 15 x Cable OD",
+          "Specification : EN 50620 : 2017"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places",
+          "Suitability for installation with possibility of water immersion",
+          "EV charging cables, designed for residential or commercial charging applications electric vehicle power power transfer system"
+        ],
+        "construction": [
+          "Conductor : Annealed Plain Copper Conductor (Optional : Tinned)",
+          "According to 60228",
+          "Insulation : EVl-2",
+          "Control Cable : CP / CC (Control pilot / Control core)",
+          "As per customer request",
+          "Conductor : Annealed Plain Copper Conductor",
+          "Insulation : EVl-2",
+          "Sheath : EVM-2",
+          "Sheath color : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxyavbde.png?v=1797919555784",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxyavbde-3d.png?v=1797919560329"
+    },
+    {
+      "id": "new-mxy9cqbv",
+      "family": "ev",
+      "name": "Siechem H05BZ6-F 3C x 2.5Sq.mm+ 1C x 05Sq.mm 300/500V EV Cable",
+      "headers": [
+        "Part Number",
+        "Conductor Construction - Nominal Cross - Section",
+        "No. of Strands",
+        "Diameter of Single wire (Max.)",
+        "Insulation Thickness (Min.)",
+        "Sheath Thickness (Nom)",
+        "Cable — Overall Diameter Min. / Max.",
+        "Current Rating at 30°C",
+        "Max. Conductor Resistance at 20°C"
+      ],
+      "rows": [
+        [
+          "",
+          "mm²",
+          "nos.",
+          "mm",
+          "mm",
+          "mm",
+          "mm",
+          "Amps",
+          "Ω/km"
+        ],
+        [
+          "A9751303XE",
+          "(3C x 1.5) + 0.5",
+          "30",
+          "0.25",
+          "0.6",
+          "1.5",
+          "8.9 / 11.6",
+          "14",
+          "13.3"
+        ],
+        [
+          "A9751603XE",
+          "(3C x 2.5) + 0.5",
+          "50",
+          "0.25",
+          "0.6",
+          "1.6",
+          "10.1 / 13.2",
+          "20",
+          "7.98"
+        ]
+      ],
+      "info": {
+        "features": [
+          "Designed for harsh mechanical environments",
+          "Chemical and abrasion resistant",
+          "Hydrolyse resistant",
+          "Thermal stress resistant",
+          "Halogen free",
+          "Flame resistant",
+          "Cable is constructed to prevent injury and leakage",
+          "Low corrosive gas emission",
+          "Flexible construction",
+          "Oil resistant",
+          "Crush and impact resistant",
+          "Low temperature materials"
+        ],
+        "technical": [
+          "Rated Temperature :",
+          "Static : -40°C to +90°C",
+          "Dynamic : -35°C to +90°C",
+          "Rated Voltage : 300/500V",
+          "Test Voltage : 3.5kV AC (1 hour in water both)",
+          "Bending Radius :",
+          "Static : 5 x Cable OD",
+          "Dynamic : 15 x Cable OD",
+          "Specification : EN 50620 : 2017"
+        ],
+        "application": [
+          "Electrical vehicle charging station",
+          "Portable cables for hybrid & electric vehicles",
+          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places",
+          "Suitability for installation with possibility of water immersion",
+          "EV charging cables, designed for residential or commercial charging applications electric vehicle powr transfer system"
+        ],
+        "construction": [
+          "Conductor : Annealed Plain Flexible Copper Conductor",
+          "(Optional : Tinned) According to 60228",
+          "Insulation : EVl-2",
+          "Control Cable : CP / CC (Control Pilot / Control core)",
+          "As per customer request",
+          "Conductor : Annealed Plain Copper Conductor",
+          "Insulatino : EV-2",
+          "Sheath : EVM-2",
+          "Sheath colour : Orange (or) As per customer request"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxy9cqbv.png?v=1797917009558",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxy9cqbv-3d.png?v=1797917013264"
+    },
+    {
       "id": "261170e875",
       "family": "ev",
       "name": "Single Core Screened EBXL 150 deg.C Cable",
@@ -4383,109 +6016,6 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxx74960.png?v=1797855390045",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxx74960-3d.png?v=1797855396631"
-    },
-    {
-      "id": "new-mxx45ald",
-      "family": "ev",
-      "name": "Siechem 3C x 2.5 + 1C x 1.0Sq.mm H05BZ5-F 300/500V EV Cable",
-      "headers": [
-        "Part Number",
-        "Conductor Construction - Nominal Cross - Section",
-        "No. of Strands",
-        "Diameter of Single wire (Max.)",
-        "Insulation Thickness (Min.)",
-        "Sheath Thickness (Nom)",
-        "Cable — Overall Diameter Min. / Max.",
-        "Current Rating at 30°C",
-        "Max. Insulation Resistance at 20°C Min / Max",
-        "Max. Conductor Resistance at 20°C"
-      ],
-      "rows": [
-        [
-          "",
-          "mm²",
-          "nos.",
-          "mm",
-          "mm",
-          "mm",
-          "mm",
-          "kg/km",
-          "mm",
-          "Ω/km"
-        ],
-        [
-          "A9721303XE",
-          "(3C x 1.5) + 1.0",
-          "30",
-          "0.26",
-          "0.6",
-          "1.0",
-          "7.9 / 10.1",
-          "14",
-          "9.4 / 0.0094",
-          "13.3"
-        ],
-        [
-          "A9721603XE",
-          "(3C x 2.5) + 1.0",
-          "50",
-          "0.26",
-          "0.6",
-          "1.0",
-          "9.1 / 11.5",
-          "20",
-          "7.6 /0.0076",
-          "7.98"
-        ]
-      ],
-      "info": {
-        "features": [
-          "Designed for harsh mechanical environments",
-          "Chemical and abrasion resistant",
-          "Hydrolyse resistant",
-          "Thermal stress resistant",
-          "Halogen free",
-          "Flame resistant",
-          "Cable is constructed to prevent injury and leakage",
-          "Low corrosive gas emission",
-          "Flexible construction",
-          "Oil resistant",
-          "Crush and impact resistant",
-          "Low temperature materials"
-        ],
-        "technical": [
-          "Rated temperature :",
-          "Static : -40°C to +90°C",
-          "Dynamic : -35°C to +90°C",
-          "Rated Voltage ; 300 / 500V",
-          "Test Voltage : 2.5kV AC (1 hour in water both)",
-          "Bending Radius :",
-          "Static : 5 x Cable OD",
-          "Dynamic : 15 x Cable OD",
-          "Specification : EN 50620 : 2017"
-        ],
-        "application": [
-          "Electrical vehicle charging station",
-          "Portable cables for hybrid & electric vehicles",
-          "Designed to be installed (both indoors and outdoors) at private homes, communal blocks, companies & other places",
-          "Suitability for installation with possibility of water immersino",
-          "EV charging cables, designed for residential or commercial charging applications electic vehicle power transfer system"
-        ],
-        "construction": [
-          "Conductor : Annealed plain flexible copper conductor",
-          "(optional : Tinned)",
-          "According to 60228",
-          "Insulation : EVl-2",
-          "Control cable : CP/CC (Control pilot / Control core)",
-          "as per customer request",
-          "Conductor : Annealed Plain copper conductor",
-          "Insulation : EVl-2",
-          "Sheath : EVM-1",
-          "Sheath Color : Orange (or) As per customer request"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxx45ald.png?v=1797847870611",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/ev/new-mxx45ald-3d.png?v=1797847880484"
     },
     {
       "id": "02a4827677",
