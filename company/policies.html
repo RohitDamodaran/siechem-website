@@ -20,7 +20,7 @@
     }
 
     .policy-list-panel {
-      max-width: 680px;
+      max-width: 1120px;
       margin: 0 auto;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -61,8 +61,31 @@
     }
 
     .policy-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .policy-row:nth-child(odd) {
+      border-right: 1px solid var(--border);
+    }
+
+    .policy-row:nth-last-child(-n + 2):nth-child(odd),
+    .policy-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 760px) {
+      .policy-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .policy-row:nth-child(odd) {
+        border-right: none;
+      }
+
+      .policy-row:nth-last-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
     }
 
     .policy-row {

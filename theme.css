@@ -2017,3 +2017,324 @@ a:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ─────────── Resources pages: composed, full-width layout ───────────
+   Scoped to body.res-page. Uses only existing tokens: no new colours or
+   fonts, and no added content. It re-arranges what each page already has
+   (text, lists, images) so the page fills its width in the same visual
+   language as the company pages: grey hero band with a red edge, white card
+   with a red top rule, diamond bullets and hairline dividers. */
+body.res-page .container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1320px;
+}
+
+body.res-page .stub-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 0 36px;
+  background: #FAFAFA;
+  border-bottom: 1px solid var(--border);
+}
+
+body.res-page .stub-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+body.res-page .stub-hero .container > div[style*="max-width:720px"] {
+  max-width: none !important;
+  margin-top: 14px !important;
+}
+
+body.res-page .stub-hero + .section-padding {
+  padding: 48px 0 88px;
+}
+
+body.res-page .res-card,
+body.res-page .stub-coming {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 44px 52px;
+}
+
+/* Text: readable size, comfortable measure, lead-in paragraph. */
+body.res-page .res-card p {
+  font-size: var(--fs-lede) !important;
+  line-height: 1.85 !important;
+  color: var(--text-muted) !important;
+  margin: 0 0 18px !important;
+  max-width: none !important;
+}
+
+body.res-page .res-card > p:first-child {
+  color: var(--text) !important;
+}
+
+/* Text-only pages read as two balanced columns with a hairline between. */
+body.res-page .res-card:not(:has(> img, > ul, > h3, > div, > a)) {
+  column-count: 2;
+  column-gap: 64px;
+  column-rule: 1px solid var(--border);
+}
+
+body.res-page .res-card:not(:has(> img, > ul, > h3, > div, > a)) p {
+  break-inside: avoid-column;
+}
+
+body.res-page .res-card > p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Pages with headings or lists: paragraphs sit side by side in two columns,
+   while headings and lists run the full width of the card. */
+body.res-page .res-card:has(> ul),
+body.res-page .res-card:has(> h3) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  align-items: start;
+}
+
+body.res-page .res-card > ul,
+body.res-page .res-card > h3 {
+  grid-column: 1 / -1;
+}
+
+/* Lists become a grid of quiet tiles with diamond markers. */
+body.res-page .res-card ul {
+  list-style: none !important;
+  margin: 0 0 8px !important;
+  padding: 0;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px 20px !important;
+}
+
+body.res-page .res-card li {
+  position: relative;
+  padding: 16px 18px 16px 44px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: var(--fs-base) !important;
+  line-height: 1.6 !important;
+  color: var(--text) !important;
+}
+
+body.res-page .res-card li::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 23px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* Section headings: spaced capitals over a hairline. */
+body.res-page .res-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 38px 0 18px !important;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-h3) !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+body.res-page .res-card h3:first-child {
+  margin-top: 0 !important;
+}
+
+body.res-page .res-card h3::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Pages with a picture: words on the left, framed picture on the right. */
+body.res-page .res-card:has(> img) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px 56px;
+  align-items: center;
+}
+
+body.res-page .res-card:has(> img) > img {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 12px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+body.res-page .res-card > img {
+  border: 1px solid var(--border);
+}
+
+/* Picture galleries sit beside the text instead of below it. */
+body.res-page .res-card:has(> div[style*="grid-template-columns"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  align-items: start;
+}
+
+body.res-page .res-card:has(> div[style*="grid-template-columns"]) > p {
+  grid-column: 1;
+}
+
+body.res-page .res-card > div[style*="grid-template-columns"] {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  margin: 0 !important;
+  gap: 18px !important;
+}
+
+body.res-page .res-card:has(> div[style*="grid-template-columns"]) > p:last-of-type,
+body.res-page .res-card:has(> div[style*="grid-template-columns"]) > a {
+  grid-column: 1 / -1;
+}
+
+body.res-page .res-card:has(> div[style*="grid-template-columns"]) > a {
+  justify-self: start;
+}
+
+body.res-page .res-card > div[style*="grid-template-columns"] img {
+  padding: 8px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* The two live charts sit side by side. */
+body.res-page .res-card > div[style*="flex-direction:column"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px !important;
+}
+
+body.res-page .res-card h3 + div {
+  min-height: 120px;
+}
+
+/* "Content coming soon" page: a centred, framed card. */
+body.res-page .stub-coming {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 52px;
+}
+
+@media (max-width: 900px) {
+  body.res-page .res-card,
+  body.res-page .stub-coming {
+    padding: 28px 22px;
+  }
+
+  body.res-page .res-card:not(:has(> img, > ul, > h3, > div, > a)) {
+    column-count: 1;
+  }
+
+  body.res-page .res-card:has(> img),
+  body.res-page .res-card:has(> ul),
+  body.res-page .res-card:has(> h3),
+  body.res-page .res-card:has(> div[style*="grid-template-columns"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.res-page .res-card > div[style*="grid-template-columns"],
+  body.res-page .res-card:has(> div[style*="grid-template-columns"]) > p {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  body.res-page .res-card > div[style*="flex-direction:column"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─────────── Tech Support pages: framed reading panel ───────────
+   Scoped to body.ts-page. Same hero treatment as the Resources pages, and the
+   scanned document sits on a soft panel at a larger, more readable size
+   instead of floating in an empty column. Existing tokens only. */
+body.ts-page .stub-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 0 36px;
+  background: #FAFAFA;
+  border-bottom: 1px solid var(--border);
+}
+
+body.ts-page .stub-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+body.ts-page .stub-hero .container > div[style*="max-width:820px"],
+body.ts-page .stub-hero .container > div[style*="max-width:720px"] {
+  max-width: none !important;
+  margin-top: 14px !important;
+}
+
+body.ts-page .stub-hero + .section-padding {
+  padding: 44px 0 80px;
+}
+
+body.ts-page .ts-doc-layout {
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+}
+
+body.ts-page .ts-doc-layout > .ts-doc-main {
+  max-width: none;
+  padding: 32px 32px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+body.ts-page .ts-doc-layout > .ts-doc-main .ts-doc-page {
+  width: 100%;
+  max-width: 880px;
+  max-height: none;
+}
+
+body.ts-page .ts-doc-layout > .ts-doc-main .ts-doc-pdf {
+  height: 86vh;
+}
+
+@media (max-width: 980px) {
+  body.ts-page .ts-doc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.ts-page .ts-doc-layout > .ts-doc-main {
+    padding: 18px 14px 8px;
+  }
+}
