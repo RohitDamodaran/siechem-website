@@ -1,0 +1,33 @@
+/* "Where Our Cables Live" industry tabs. Shared by the home and Customers pages; scoped to .wocl. */
+.wocl .wocl-layout { display: grid; grid-template-columns: clamp(218px, 20%, 260px) minmax(0, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+.wocl nav { display: grid; grid-template-rows: repeat(8, 1fr); border-right: 1px solid var(--border); }
+.wocl nav button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 0 16px; min-height: 50px; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-muted); border: 0; background: var(--bg); cursor: pointer; transition: background .2s, color .2s; }
+.wocl nav button + button { border-top: 1px solid var(--border); }
+.wocl nav button:hover { color: var(--accent); background: var(--bg-soft); }
+.wocl nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.wocl nav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-2); box-shadow: inset 3px 0 var(--accent); }
+.wocl nav button[aria-selected="true"]::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin-left: auto; }
+.wocl nav svg { width: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.wocl article { min-width: 0; display: grid; grid-template-rows: 1fr auto; }
+.wocl .wocl-main { position: relative; display: flex; align-items: center; isolation: isolate; min-height: 285px; }
+.wocl .wocl-photo { position: absolute; inset: 0 0 0 49%; background-size: cover; background-position: center; z-index: -1; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.07) 14%, #000 43%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.07) 14%, #000 43%); }
+.wocl .wocl-copy { width: 56%; padding: 27px 0 27px clamp(24px, 3vw, 44px); }
+.wocl .wocl-metric { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 14px; font-weight: 600; }
+.wocl .wocl-metric strong { font-size: 44px; line-height: 1; letter-spacing: -2px; color: var(--accent); font-weight: 800; }
+.wocl h3 { font-size: 25px; letter-spacing: -.7px; margin: 17px 0 8px; color: var(--text); }
+.wocl .wocl-copy p { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 0 20px; max-width: 470px; }
+.wocl .wocl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.wocl .wocl-tags span { font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 8px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 3px; }
+.wocl footer { padding: 19px clamp(20px, 3vw, 44px) 22px; border-top: 1px solid var(--border); background: var(--bg); }
+.wocl footer small { display: flex; align-items: center; gap: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 1.6px; font-size: 9.5px; color: var(--text-muted); margin-bottom: 16px; }
+.wocl footer small::after { content: ""; height: 1px; background: var(--border); flex: 1; }
+.wocl .wocl-logos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; justify-items: center; }
+.wocl .wocl-brand { display: grid; place-items: center; width: 100%; height: 38px; text-align: center; color: var(--text-muted); font-size: 15px; font-weight: 800; }
+.wocl .wocl-brand + .wocl-brand { border-left: 1px solid var(--border); }
+/* Logos are always shown in their own colours. */
+.wocl .wocl-brand img { display: block; width: 75%; max-width: 110px; height: 36px; object-fit: contain; filter: none; opacity: 1; transition: transform .25s; }
+.wocl .wocl-brand:hover img { transform: scale(1.05); }
+.wocl .wocl-brand img[alt="Mahindra"] { width: 40px; object-fit: cover; object-position: right; height: 26px; max-width: 90%; }
+@media (max-width: 960px) { .wocl .wocl-copy { width: 61%; } .wocl .wocl-photo { left: 54%; } .wocl .wocl-brand { font-size: 12px; } .wocl nav button { font-size: 12px; } }
+@media (max-width: 800px) { .wocl .wocl-layout { display: block; } .wocl nav { display: flex; overflow: auto; border: 0; border-bottom: 1px solid var(--border); scrollbar-width: thin; } .wocl nav button { white-space: nowrap; flex: none; } .wocl nav button + button { border: 0; } .wocl nav button[aria-selected="true"] { box-shadow: inset 0 -3px var(--accent); } .wocl nav button[aria-selected="true"]::after { display: none; } }
+@media (max-width: 620px) { .wocl .wocl-main { flex-direction: column; } .wocl .wocl-photo { position: static; width: 100%; height: clamp(175px, 52vw, 280px); -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); background-position: center 57%; } .wocl .wocl-copy { width: 100%; padding: 0 19px 20px; margin-top: -14px; } .wocl .wocl-logos { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); row-gap: 15px; } .wocl .wocl-brand:nth-child(4) { border: 0; } .wocl .wocl-brand img { height: 30px; } .wocl h3 { margin-top: 12px; font-size: 23px; } .wocl .wocl-metric strong { font-size: 38px; } }
