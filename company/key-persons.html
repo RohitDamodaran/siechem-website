@@ -37,6 +37,44 @@
     }
     .stub-coming h2 { font-size: var(--fs-h2); font-weight: 700; margin-bottom: 8px; }
     .stub-coming p { font-size: var(--fs-base); color: var(--text-muted); max-width: 480px; line-height: 1.65; }
+
+    /* Key Persons: photo directory with a profile pop-up. Scoped to .kp / .kp-dialog. */
+    .kp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .kp-card { position: relative; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+    .kp-photo { aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-soft); }
+    .kp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .kp-name { margin: 0; padding: 20px 48px 4px 22px; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; color: var(--text); overflow-wrap: anywhere; }
+    .kp-role { margin: 0; padding: 0 22px 24px; font-size: 15px; line-height: 1.45; color: var(--text-muted); max-width: none; }
+    .kp-card::after { content: "+"; position: absolute; right: 20px; top: calc(100% - 78px); font-size: 26px; line-height: 1; font-weight: 300; color: var(--accent); pointer-events: none; transition: color .25s; }
+    .kp-open { all: unset; cursor: pointer; }
+    .kp-open::after { content: ""; position: absolute; inset: 0; }
+    .kp-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
+    .kp-card.kp-hover { background: var(--accent); border-color: var(--accent); }
+    .kp-card.kp-hover .kp-name, .kp-card.kp-hover .kp-role, .kp-card.kp-hover::after { color: #fff; }
+    .kp-card.kp-hover img { transform: scale(1.035); }
+    .kp-dialog { margin: auto; padding: 0; border: 0; width: min(780px, 92vw); max-height: 90vh; border-radius: var(--radius); color: var(--text); background: var(--bg); box-shadow: 0 18px 70px rgba(0,0,0,.2); }
+    .kp-dialog::backdrop { background: rgba(0,0,0,.68); }
+    .kp-dialog[open], .kp-dialog[open]::backdrop { animation: kp-appear .38s ease both; }
+    @keyframes kp-appear { from { opacity: 0; } to { opacity: 1; } }
+    html:has(.kp-dialog[open]) { overflow: hidden; }
+    .kp-sheet { display: grid; grid-template-columns: 45% 55%; min-height: 345px; }
+    .kp-portrait { display: grid; place-items: center; background: var(--bg-soft); }
+    .kp-portrait img { width: 100%; height: 100%; max-height: 430px; object-fit: cover; }
+    .kp-details { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 28px 36px; }
+    .kp-tools, .kp-pager { display: flex; align-items: center; justify-content: space-between; color: var(--text-muted); font-size: 14px; }
+    .kp-tools button, .kp-pager button { display: grid; place-items: center; width: 40px; height: 40px; background: none; border: 0; color: var(--text); cursor: pointer; transition: background-color .25s, color .25s; }
+    .kp-pager button { border: 1px solid var(--border-strong); }
+    .kp-pager div { display: flex; gap: 8px; }
+    .kp-tools svg, .kp-pager svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .kp-tools button:hover, .kp-pager button:hover { background: var(--accent); color: #fff; }
+    .kp-details h2 { margin: 0 0 12px; font-size: 34px; line-height: 1.12; font-weight: 700; overflow-wrap: anywhere; }
+    .kp-details p { margin: 0; color: var(--text-muted); font-size: 16px; max-width: none; }
+    .kp-details .kp-message { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--accent); }
+    .kp-details .kp-message:hover { text-decoration: underline; }
+    .kp-dialog [hidden] { display: none !important; }
+    @media (max-width: 990px) { .kp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .kp-grid { grid-template-columns: minmax(0, 1fr); } .kp-sheet { grid-template-columns: minmax(0, 1fr); } .kp-portrait img { height: 32vh; } .kp-details { padding: 22px; gap: 22px; } .kp-details h2 { font-size: 28px; } .kp-tools { position: absolute; top: 12px; right: 12px; } .kp-tools span { display: none; } .kp-tools button { background: #fff; } }
+    @media (prefers-reduced-motion: reduce) { .kp-dialog[open], .kp-dialog[open]::backdrop { animation: none; } .kp-card, .kp-photo img { transition: none; } }
   </style>
   <link rel="canonical" href="https://www.siechem.in/company/key-persons">
   <meta property="og:title" content="Key Persons — Siechem">
@@ -169,118 +207,138 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section kp">
     <div class="container">
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/damodaren.jpg" alt="P. Damodaren" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">P. Damodaren</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Managing Director</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/padma.jpg" alt="D. Padma" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">D. Padma</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Director</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/arunkumar.jpg" alt="G.M. Arunkumar" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">G.M. Arunkumar</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Executive Director</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/patanjali.jpg" alt="P. Patanjali" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">P. Patanjali</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Adviser (Engineering)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/paul.jpg" alt="N. Samar Paul" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">N. Samar Paul</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Head (R&amp;D)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/nair.jpg" alt="A.K.S. Nair" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">A.K.S. Nair</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Advisor (Technical)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/rohit.jpg" alt="D. Rohit" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">D. Rohit</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Vice President (Projects)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/pooja.jpg" alt="D. Pooja" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">D. Pooja</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Vice President (Business Development)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/deepikaa.jpg" alt="L.S. Deepikaa" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">L.S. Deepikaa</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Vice President (Finance)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/ganash.jpg" alt="V. Ganash" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">V. Ganash</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">General Manager (Sales &amp; Marketing)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/nataraj.jpg" alt="Nataraj" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">Nataraj</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Manager (QC)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/vasanth.jpg" alt="A.S. Vasantha Kumar" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">A.S. Vasantha Kumar</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Plant Manager</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/mahanta.jpg" alt="Hrudananda Mahanta" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">Hrudananda Mahanta</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Plant Manager</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/hemalatha.jpg" alt="J. Hemalatha" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">J. Hemalatha</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Dy. Manager (Sourcing)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/arunram.jpg" alt="Arun Ramachandran" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">Arun Ramachandran</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Manager (QMS)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/hariprasad.jpg" alt="W. D. Hari Prasad" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">W. D. Hari Prasad</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Manager (Tender)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/devipriya.jpg" alt="B. Devipriya" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">B. Devipriya</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Manager (Tech Support)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/dhivakar.jpg" alt="V. Dhivakar" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">V. Dhivakar</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Manager (MRP)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/anto.jpg" alt="Anto Sujesh" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">Anto Sujesh</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Manager (ERP)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/mangai.jpg" alt="K. Mangaiyarkarasi" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">K. Mangaiyarkarasi</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Asst. Manager (Tech Support)</div>
-        </div>
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:0;padding:18px 20px;">
-          <img src="/assets/company/subramanian.jpg" alt="M. Subramanian" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--border);margin-bottom:12px;" />
-          <div style="font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:4px;">M. Subramanian</div>
-          <div style="font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:0.06em;text-transform:uppercase;">Regional Manager (Marketing)</div>
-        </div>
+      <div class="kp-grid" id="people">
+        <article class="kp-card" id="damodaren">
+          <div class="kp-photo"><img src="/assets/company/people/damodaren.webp" alt="P. Damodaren" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">P. Damodaren</h2>
+          <p class="kp-role">Managing Director</p>
+        </article>
+        <article class="kp-card" id="padma">
+          <div class="kp-photo"><img src="/assets/company/people/padma.webp" alt="D. Padma" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">D. Padma</h2>
+          <p class="kp-role">Director</p>
+        </article>
+        <article class="kp-card" id="arunkumar">
+          <div class="kp-photo"><img src="/assets/company/people/arunkumar.webp" alt="G.M. Arunkumar" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">G.M. Arunkumar</h2>
+          <p class="kp-role">Executive Director</p>
+        </article>
+        <article class="kp-card" id="patanjali">
+          <div class="kp-photo"><img src="/assets/company/people/patanjali.webp" alt="P. Patanjali" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">P. Patanjali</h2>
+          <p class="kp-role">Adviser (Engineering)</p>
+        </article>
+        <article class="kp-card" id="paul">
+          <div class="kp-photo"><img src="/assets/company/people/paul.webp" alt="N. Samar Paul" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">N. Samar Paul</h2>
+          <p class="kp-role">Head (R&amp;D)</p>
+        </article>
+        <article class="kp-card" id="nair">
+          <div class="kp-photo"><img src="/assets/company/people/nair.webp" alt="A.K.S. Nair" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">A.K.S. Nair</h2>
+          <p class="kp-role">Advisor (Technical)</p>
+        </article>
+        <article class="kp-card" id="rohit">
+          <div class="kp-photo"><img src="/assets/company/people/rohit.webp" alt="D. Rohit" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">D. Rohit</h2>
+          <p class="kp-role">Vice President (Projects)</p>
+        </article>
+        <article class="kp-card" id="pooja">
+          <div class="kp-photo"><img src="/assets/company/people/pooja.webp" alt="D. Pooja" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">D. Pooja</h2>
+          <p class="kp-role">Vice President (Business Development)</p>
+        </article>
+        <article class="kp-card" id="deepikaa">
+          <div class="kp-photo"><img src="/assets/company/people/deepikaa.webp" alt="L.S. Deepikaa" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">L.S. Deepikaa</h2>
+          <p class="kp-role">Vice President (Finance)</p>
+        </article>
+        <article class="kp-card" id="ganash">
+          <div class="kp-photo"><img src="/assets/company/people/ganash.webp" alt="V. Ganash" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">V. Ganash</h2>
+          <p class="kp-role">General Manager (Sales &amp; Marketing)</p>
+        </article>
+        <article class="kp-card" id="nataraj">
+          <div class="kp-photo"><img src="/assets/company/people/nataraj.webp" alt="Nataraj" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">Nataraj</h2>
+          <p class="kp-role">Manager (QC)</p>
+        </article>
+        <article class="kp-card" id="vasanth">
+          <div class="kp-photo"><img src="/assets/company/people/vasanth.webp" alt="A.S. Vasantha Kumar" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">A.S. Vasantha Kumar</h2>
+          <p class="kp-role">Plant Manager</p>
+        </article>
+        <article class="kp-card" id="mahanta">
+          <div class="kp-photo"><img src="/assets/company/people/mahanta.webp" alt="Hrudananda Mahanta" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">Hrudananda Mahanta</h2>
+          <p class="kp-role">Plant Manager</p>
+        </article>
+        <article class="kp-card" id="hemalatha">
+          <div class="kp-photo"><img src="/assets/company/people/hemalatha.webp" alt="J. Hemalatha" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">J. Hemalatha</h2>
+          <p class="kp-role">Dy. Manager (Sourcing)</p>
+        </article>
+        <article class="kp-card" id="arunram">
+          <div class="kp-photo"><img src="/assets/company/people/arunram.webp" alt="Arun Ramachandran" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">Arun Ramachandran</h2>
+          <p class="kp-role">Manager (QMS)</p>
+        </article>
+        <article class="kp-card" id="hariprasad">
+          <div class="kp-photo"><img src="/assets/company/people/hariprasad.webp" alt="W. D. Hari Prasad" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">W. D. Hari Prasad</h2>
+          <p class="kp-role">Manager (Tender)</p>
+        </article>
+        <article class="kp-card" id="devipriya">
+          <div class="kp-photo"><img src="/assets/company/people/devipriya.webp" alt="B. Devipriya" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">B. Devipriya</h2>
+          <p class="kp-role">Manager (Tech Support)</p>
+        </article>
+        <article class="kp-card" id="dhivakar">
+          <div class="kp-photo"><img src="/assets/company/people/dhivakar.webp" alt="V. Dhivakar" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">V. Dhivakar</h2>
+          <p class="kp-role">Manager (MRP)</p>
+        </article>
+        <article class="kp-card" id="anto">
+          <div class="kp-photo"><img src="/assets/company/people/anto.webp" alt="Anto Sujesh" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">Anto Sujesh</h2>
+          <p class="kp-role">Manager (ERP)</p>
+        </article>
+        <article class="kp-card" id="mangai">
+          <div class="kp-photo"><img src="/assets/company/people/mangai.webp" alt="K. Mangaiyarkarasi" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">K. Mangaiyarkarasi</h2>
+          <p class="kp-role">Asst. Manager (Tech Support)</p>
+        </article>
+        <article class="kp-card" id="subramanian">
+          <div class="kp-photo"><img src="/assets/company/people/subramanian.webp" alt="M. Subramanian" width="720" height="720" loading="lazy" decoding="async"></div>
+          <h2 class="kp-name">M. Subramanian</h2>
+          <p class="kp-role">Regional Manager (Marketing)</p>
+        </article>
       </div>
     </div>
   </section>
+
+  <dialog class="kp-dialog" aria-labelledby="kp-name" aria-describedby="kp-role">
+    <div class="kp-sheet">
+      <div class="kp-portrait"><img alt="" id="kp-photo"></div>
+      <div class="kp-details">
+        <div class="kp-tools"><span>Key Persons</span><button id="kp-close" type="button" autofocus aria-label="Close profile"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></button></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="kp-name"></h2>
+          <p id="kp-role"></p>
+          <a class="kp-message" href="/company/mds-message">Read MD’s Message <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="kp-pager">
+          <span id="kp-count"></span>
+          <div>
+            <button id="kp-prev" type="button" aria-label="Previous person"><svg viewBox="0 0 24 24"><path d="M3 12h18M11 4l-8 8 8 8"/></svg></button>
+            <button id="kp-next" type="button" aria-label="Next person"><svg viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="footer">
     <div class="container">
@@ -297,5 +355,51 @@
 
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
   <script src="/nav-mobile.js"></script>
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.kp-card'));
+      var dialog = document.querySelector('.kp-dialog'), portrait = document.getElementById('kp-photo');
+      var current = 0;
+      function clearHover() { cards.forEach(function (c) { c.classList.remove('kp-hover'); }); }
+      window.addEventListener('pageshow', clearHover);
+      window.addEventListener('blur', clearHover);
+      dialog.addEventListener('close', clearHover);
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove', function (e) { if (!dialog.open && e.pointerType === 'mouse' && !e.buttons) card.classList.add('kp-hover'); });
+        card.addEventListener('pointerleave', function () { card.classList.remove('kp-hover'); });
+        card.addEventListener('pointercancel', function () { card.classList.remove('kp-hover'); });
+      });
+      function show(index) {
+        clearHover();
+        current = (index + cards.length) % cards.length;
+        var card = cards[current];
+        portrait.src = card.querySelector('img').src;
+        document.getElementById('kp-name').textContent = card.querySelector('.kp-name').textContent;
+        document.getElementById('kp-role').textContent = card.querySelector('.kp-role').textContent;
+        dialog.querySelector('.kp-message').hidden = current !== 0;
+        document.getElementById('kp-count').textContent = (current + 1) + ' / ' + cards.length;
+        if (!dialog.open) dialog.showModal();
+        else if (!matchMedia('(prefers-reduced-motion: reduce)').matches && portrait.animate) {
+          portrait.getAnimations().forEach(function (a) { a.cancel(); });
+          portrait.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+        }
+      }
+      cards.forEach(function (card, i) {
+        var h = card.querySelector('.kp-name'), b = document.createElement('button');
+        b.type = 'button'; b.className = 'kp-open'; b.setAttribute('aria-haspopup', 'dialog'); b.textContent = h.textContent;
+        b.onclick = function () { show(i); };
+        h.replaceChildren(b);
+      });
+      document.getElementById('kp-prev').onclick = function () { show(current - 1); };
+      document.getElementById('kp-next').onclick = function () { show(current + 1); };
+      document.getElementById('kp-close').onclick = function () { dialog.close(); };
+      dialog.onclick = function (e) { if (e.target === dialog) dialog.close(); };
+      document.addEventListener('keydown', function (e) {
+        if (!dialog.open) return;
+        if (e.key === 'ArrowRight') show(current + 1);
+        if (e.key === 'ArrowLeft') show(current - 1);
+      });
+    })();
+  </script>
 </body>
 </html>
