@@ -8,7 +8,7 @@
     var s = sectors[i], name = s[0], count = s[1], photo = s[2], desc = s[3], tags = s[4], brands = s[5];
     Array.prototype.forEach.call(nav.children, function (b, j) { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
     panel.setAttribute('aria-labelledby', 'wocl-tab' + i);
-    panel.innerHTML = '<div class="wocl-main"><div class="wocl-photo" style="background-image:url(' + photo + ')"></div><div class="wocl-copy"><div class="wocl-metric"><strong>' + count + '</strong> Customers</div><h3>' + name + '</h3><p>' + desc + '</p><div class="wocl-tags">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div></div><footer><small>Selected customers</small><div class="wocl-logos">' + brands.map(function (b) { return '<div class="wocl-brand" title="' + b[0] + '">' + (b[1] ? '<img alt="' + b[0] + '" src="' + b[1] + '" loading="lazy">' : b[0]) + '</div>'; }).join('') + '</div></footer>';
+    panel.innerHTML = '<div class="wocl-main"><div class="wocl-photo" style="background-image:url(' + photo + ')"></div><div class="wocl-copy"><div class="wocl-metric"><strong>' + count + '</strong> Customers</div><h3>' + name + '</h3><p>' + desc + '</p><div class="wocl-tags">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div></div><footer><small>Selected customers</small><div class="wocl-logos">' + brands.map(function (b) { return '<div class="wocl-brand" title="' + b[0] + '">' + (b[1] ? '<img alt="' + b[0] + '" src="' + b[1] + '">' : b[0]) + '</div>'; }).join('') + '</div></footer>';
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && panel.animate) panel.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 400 });
     if (mobile.matches) { var b = nav.children[i]; nav.scrollLeft = i < 2 ? 0 : nav.scrollLeft + b.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - b.offsetWidth) / 2; }
   }
@@ -16,9 +16,17 @@
     var b = document.createElement('button');
     b.id = 'wocl-tab' + i; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'wocl-panel');
     b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + s[6] + '"/></svg>' + s[0];
-    b.onclick = function () { choose(i); };
+    b.onclick = function () { started = true; choose(i); };
     b.onkeydown = function (e) { var j = ({ ArrowUp: i - 1, ArrowLeft: i - 1, ArrowDown: i + 1, ArrowRight: i + 1, Home: 0, End: sectors.length - 1 })[e.key]; if (j == null) return; e.preventDefault(); j = (j + sectors.length) % sectors.length; nav.children[j].focus(); choose(j); };
     nav.appendChild(b);
   });
-  choose(1);
+  // Fill the panel just before it scrolls into view, so its photo and logos are not
+  // competing with the hero video for bandwidth while the page is still loading.
+  var started = false;
+  function start() { if (started) return; started = true; choose(1); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      if (entries[0].isIntersecting) { obs.disconnect(); start(); }
+    }, { rootMargin: '900px 0px' }).observe(panel);
+  } else { start(); }
 })();
