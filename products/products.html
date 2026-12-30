@@ -1,37 +1,12 @@
 ﻿<!--
   FILE: /products/products
 
-  PURPOSE:
-    The main product catalogue / browse page. Lists all 40+ Siechem product segments
-    (Aerospace, Automotive, Marine, Solar, Railway, etc.) with two view modes:
-      - "By Segment" — product cards grouped by application industry
-      - "By Standard" — filterable chips of every compliance standard (IEC, MIL, BS, UL…)
-    Acts as the primary navigation hub for engineers looking for a specific cable type.
-
-  PAGE SECTIONS (in order):
-    1. Nav + breadcrumb     — "Home → Products"
-    2. Page hero            — headline + product overview image
-    3. Filter bar           — "By Segment" / "By Standard" toggle buttons
-    4. Segment grid         — responsive card grid, each card = one product family,
-                               links to the detailed product page where available
-                               (e.g. /products/product-aero44, /products/product-automotive)
-    5. Standard pills       — compact clickable chips for each standard code,
-                               clicking → /company/contact to request the specific catalogue
-    6. CTA band             — "Can't find what you need? Contact our engineers"
-
-  WHY TWO VIEWS:
-    Procurement engineers often search by standard (e.g. "MIL-DTL-16878") rather than
-    by application segment. The "By Standard" view lets them find the right product
-    family without having to know what Siechem calls it internally.
-
-  JS LOGIC (inline <script> at bottom):
-    ALL_SEGS and STANDARDS arrays define the full product/standard lists. The filter
-    bar buttons toggle display between #view-segment and #view-standard divs.
-    Both grids are generated entirely by JS (innerHTML) so adding a new product or
-    standard only requires editing the array — no HTML to touch.
-
-  SHARED DEPENDENCIES:
-    - theme.css, animations.js, nav-mobile.js
+  Product directory: hero, stats strip, then a searchable list of cable segments
+  (photo cards) and standards (expandable groups). Markup is static.
+  Behaviour (tabs, search, Ctrl+K, ?view=standard): /assets/products/products.js
+  Part-number search data: /assets/products/search-index.json (one entry per
+  segment card, same order), loaded only when the search box is used.
+  Styles: /assets/products/products.css
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -53,174 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.siechem.in/products/products">
   <link rel="stylesheet" href="/theme.css">
-  <style>
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      padding: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      width: fit-content;
-      margin-bottom: 24px;
-    }
-    .filter-bar button {
-      padding: 10px 22px;
-      border-radius:0;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: background 0.15s, color 0.15s;
-    }
-    .filter-bar button.active {
-      background: rgba(255,255,255,0.08);
-      color: var(--text);
-    }
-    .search-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      max-width: 540px;
-      margin-bottom: 32px;
-    }
-    .search-bar input {
-      flex: 1;
-      min-width: 0;
-      background: none;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14.5px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .search-bar input::placeholder { color: var(--text-faint); }
-
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      overflow: hidden;
-      transition: all 0.18s;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.18); border-color: var(--border-strong);}
-
-    .product-cover {
-      aspect-ratio: 3 / 2;
-      background: #141926;
-      position: relative;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-    }
-    .product-cover::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 4px;
-      background: var(--accent);
-    }
-    .product-cover .seg-badge {
-      display: flex; align-items: center; gap: 7px;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.45);
-      font-weight: 600;
-    }
-    .product-cover .seg-badge .logo-sq {
-      width: 18px; height: 18px;
-      border-radius:0;
-      background: #E00000;
-      flex-shrink: 0;
-    }
-    .product-cover .seg-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      line-height: 1.15;
-      color: #fff;
-      margin-top: 12px;
-    }
-    .product-cover .seg-std {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--accent-2);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
-
-    .product-meta {
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .product-meta .view-lbl {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .product-card:hover .view-lbl {color: var(--accent);}
-    .product-meta .arrow-ico {
-      color: var(--accent);
-      transition: transform 0.18s;
-    }
-    .product-card:hover .arrow-ico { transform: translateX(4px); }
-
-    .standard-pill {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 16px 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      transition: all 0.15s;
-      cursor: pointer;
-    }
-    .standard-pill:hover { background: var(--bg-card-hover); border-color: var(--accent-border); }
-    .standard-pill .code {
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.2px;
-      color: var(--accent-2);
-    }
-    .standard-pill .desc {
-      font-size: 12px;
-      color: var(--text-faint);
-    }
-    @media (max-width: 768px) {
-      .search-bar input { font-size: 16px; }
-    }
-    @media (max-width: 640px) {
-      .filter-bar { width: 100%; overflow-x: auto; scrollbar-width: none; }
-      .filter-bar::-webkit-scrollbar { display: none; }
-      .filter-bar button { padding: 9px 14px; font-size: 13px; flex-shrink: 0; min-height: 40px; }
-      .search-bar { max-width: 100%; padding: 10px 14px; margin-bottom: 18px; }
-      .product-cover .seg-title { font-size: 17px; }
-      .standard-pill { padding: 13px 14px; }
-      .standard-pill .code { font-size: 13px; }
-    }
-    @media (max-width: 480px) {
-      .product-cover { padding: 16px; }
-      .product-meta { padding: 12px 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/products/products.css">
   <meta name="twitter:image" content="https://www.siechem.in/assets/og-home.jpg">
   <script type="application/ld+json">
   {
@@ -397,57 +205,85 @@
   </div>
 
   <!-- Page hero -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="/">Home</a>
-        <span class="breadcrumb-sep"></span>
-        <span>Products</span>
-      </div>
-      <div class="page-hero-content">
-        <div class="fade-up">
-          <div class="eyebrow">Catalogue</div>
-          <h1 class="page-title">22 Million<br/><em>Configurations.</em></h1>
-          <p class="page-lede">From aerospace MIL-Spec to solar TUV, from automotive ISO to railway EN. Every cable Siechem builds, organised by segment and by standard. Filter what you need.</p>
-        </div>
-        <div class="fade-up fade-up-2">
-          <img class="hero-img" src="/assets/ppt-images/slide-09-1.jpg" alt="Siechem Vision 2030 — specialty cables for energy, solar and industrial sectors" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Search & Filter -->
-  <section class="section section-tight">
-    <div class="container">
-      <div class="search-bar">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text-faint)">
-          <circle cx="8" cy="8" r="5.5"/><line x1="12.5" y1="12.5" x2="16" y2="16"/>
-        </svg>
-        <input id="searchInput" placeholder="Search part number, cable type, standard (e.g. TUV, AWG, MIL...)" aria-label="Search products" />
-        <span class="tag" style="font-size:10px;">⌘K</span>
-      </div>
-
-      <div class="filter-bar">
-        <button class="active" data-view="segment">By Segment</button>
-        <button data-view="standard">By Standard</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products by segment -->
-  <section class="section" id="view-segment">
-    <div class="container">
-      <div class="grid grid-auto" id="segmentGrid"></div>
-    </div>
-  </section>
-
-  <!-- Standards (hidden by default) -->
-  <section class="section" id="view-standard" style="display:none;">
-    <div class="container">
-      <div class="grid grid-auto" id="standardGrid"></div>
-    </div>
-  </section>
+  <div class="pr">
+<div class="container"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><span>Products</span></div>
+<section class="intro"><div class="copy"><div class="eyebrow">Products</div><h1>Specialty wires<br>&amp; <span>cables.</span></h1>
+<p>Find cables for aircraft, electric vehicles, solar plants and more. Browse by application or search by standard or part number.</p>
+<div class="actions"><a href="#browse">Explore products <span>↓</span></a><a href="/company/catalogues">View catalogues</a></div></div>
+<img class="visual" fetchpriority="high" width="1400" height="780" alt="Illustrative cross-sections of insulated wires and multicore cables with exposed copper conductors" src="/assets/products/hero.jpg"></section>
+<div class="stats">
+<div><svg viewBox="0 0 32 32"><path d="M4 5h9v9H4zM19 5h9v9h-9zM4 19h9v9H4zM19 19h9v9h-9z"/></svg><p><b>27</b>Product segments</p></div>
+<div><svg viewBox="0 0 32 32"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg><p><b>1,210</b>Product series</p></div>
+<div><svg viewBox="0 0 32 32"><path d="M6 2h13l7 7v21H6zM19 2v8h7M11 19l4 4 7-8"/></svg><p><b>36</b>Standard groups</p></div>
+<div><svg viewBox="0 0 32 32"><path d="M3 8V4h5M24 4h5v4M29 24v4h-5M8 28H3v-4M6 10v12M10 10v12M13 10v12M18 10v12M21 10v12M26 10v12"/></svg><p><b>22M+</b>Part numbers</p></div></div></div>
+  <section id="browse"><div class="container"><div class="top"><h2>Explore products</h2>
+<label class="lookup"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input type="search" aria-label="Search cable types, standards or part numbers" placeholder="Search cables, standards or parts" id="query"></label></div>
+<div class="tools"><div class="switch"><button aria-pressed="true" data-mode="0">By Segment</button><button aria-pressed="false" data-mode="1">By Standard</button></div><span id="qty" aria-live="polite">27 segments</span></div>
+<div class="listing" id="segments"><a class="product-card" href="/products/product-aero44"><div class="product-cover"><img src="/assets/products/aerospace-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Aerospace Cables</div><div class="seg-std">MIL-W-81044 · AS9100</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=ul-appliance"><div class="product-cover"><img src="/assets/products/appliance-wires-and-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Appliance Wires &amp; Cables</div><div class="seg-std">UL 758 · IS 694</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=automotive"><div class="product-cover"><img src="/assets/products/automotive-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Automotive Cables</div><div class="seg-std">JASO D611 · ISO 6722 · LV216</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=battery"><div class="product-cover"><img src="/assets/products/battery-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Battery Cables</div><div class="seg-std">UL 1283 · SAE J1127</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=antenna"><div class="product-cover"><img src="/assets/products/coaxial-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Coaxial Cables</div><div class="seg-std">RG Series · MIL-C-17 · IEC 61196</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=is1554-control"><div class="product-cover"><img src="/assets/products/control-and-switchboard-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Control &amp; Switchboard Cables</div><div class="seg-std">BS 6231 · IS 1554</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=fire-resistant"><div class="product-cover"><img src="/assets/products/fire-resistant-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Fire Resistant Cables</div><div class="seg-std">BS 6387 · IEC 60331</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=sflex"><div class="product-cover"><img src="/assets/products/flexible-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Flexible Cables</div><div class="seg-std">IEC 60245 · IS 9968</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=sietherm-155"><div class="product-cover"><img src="/assets/products/high-temperature-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">High Temperature Cables</div><div class="seg-std">PW 125 · Sietherm 155 · Fluoro 200</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=irrigation-comm"><div class="product-cover"><img src="/assets/products/irrigation-communication.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Irrigation Communication</div><div class="seg-std">Custom · IEC 60332</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=nuclear"><div class="product-cover"><img src="/assets/products/nuclear-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Nuclear Cables</div><div class="seg-std">IEEE 383 · IS 16504</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=marine"><div class="product-cover"><img src="/assets/products/offshore-marine-shipboard.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Offshore, Marine, Shipboard</div><div class="seg-std">IEC 60092 · NEK 606 · Lloyd&#x27;s</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=is7098-power"><div class="product-cover"><img src="/assets/products/power-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Power Cables</div><div class="seg-std">IEC 60502 · IS 7098</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=pw-125"><div class="product-cover"><img src="/assets/products/pw-125-wires-high-rise.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">PW 125 Wires (High-Rise)</div><div class="seg-std">Sietherm 125</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=indian-railway"><div class="product-cover"><img src="/assets/products/railway-quad-and-signalling.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Railway Quad &amp; Signalling</div><div class="seg-std">IRS S-23 · RDSO</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=rolling-stock"><div class="product-cover"><img src="/assets/products/rolling-stock-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Rolling Stock Cables</div><div class="seg-std">EN 50264 · EN 50306</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=rubber"><div class="product-cover"><img src="/assets/products/rubber-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Rubber Cables</div><div class="seg-std">IS 9968 · IEC 60245</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=silicone"><div class="product-cover"><img src="/assets/products/silicone-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Silicone Cables</div><div class="seg-std">VDE 0250 · BS 7919</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=solar"><div class="product-cover"><img src="/assets/products/solar-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Solar Cables</div><div class="seg-std">TUV 2PfG 1169 · EN 50618</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=welding"><div class="product-cover"><img src="/assets/products/welding-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Welding Cables</div><div class="seg-std">IEC 60245-6 · IS 9857</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=wind"><div class="product-cover"><img src="/assets/products/wind-energy-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Wind Energy Cables</div><div class="seg-std">DNV-GL · IEC 60228</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=ev"><div class="product-cover"><img src="/assets/products/ev-and-charging-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">EV &amp; Charging Cables</div><div class="seg-std">LV 216 · EBXL 150°C · 1000V AC</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=emd-locomotive"><div class="product-cover"><img src="/assets/products/diesel-locomotive-cables-emd.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Diesel Locomotive Cables (EMD)</div><div class="seg-std">EMD/EL/PT/505 · ATC 125°C</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=bs5467-power"><div class="product-cover"><img src="/assets/products/bs-5467-power-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">BS 5467 Power Cables</div><div class="seg-std">BS 5467 · 600/1000V · XLPE</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=conduits"><div class="product-cover"><img src="/assets/products/cable-conduits-and-fittings.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Cable Conduits &amp; Fittings</div><div class="seg-std">RDSO/PE/SPEC/0138</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=sietherm-125"><div class="product-cover"><img src="/assets/products/sietherm-125-wires.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Sietherm 125 Wires</div><div class="seg-std">EBXL 125°C · Single &amp; Multicore</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a>
+<a class="product-card" href="/products/product-family#f=fluoroelastomer"><div class="product-cover"><img src="/assets/products/fluoroelastomer-cables.webp" alt="" loading="lazy" decoding="async"><div><div class="seg-title">Fluoroelastomer Cables</div><div class="seg-std">200°C · Diesel Locomotive</div></div></div><div class="product-meta"><span class="view-lbl">View specs</span><span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div></a></div><div class="listing" id="standards" hidden><details><summary><strong>AS/NZS</strong><small>Australian &amp; NZ Standards</small></summary><div><a href="/products/product-family#f=solar">Solar Cables →</a></div></details>
+<details><summary><strong>BS EN</strong><small>British / European</small></summary><div><a href="/products/product-family#f=sflex">Flexible Cables →</a><a href="/products/product-family#f=rolling-stock">Rolling Stock Cables →</a><a href="/products/product-family#f=rubber">Rubber Cables →</a><a href="/products/product-family#f=silicone">Silicone Cables →</a><a href="/products/product-family#f=welding">Welding Cables →</a></div></details>
+<details><summary><strong>BS</strong><small>British Standard</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a><a href="/products/product-family#f=is1554-control">Control &amp; Switchboard Cables →</a><a href="/products/product-family#f=fire-resistant">Fire Resistant Cables →</a><a href="/products/product-family#f=sflex">Flexible Cables →</a><a href="/products/product-family#f=rolling-stock">Rolling Stock Cables →</a><a href="/products/product-family#f=rubber">Rubber Cables →</a><a href="/products/product-family#f=silicone">Silicone Cables →</a><a href="/products/product-family#f=welding">Welding Cables →</a><a href="/products/product-family#f=bs5467-power">BS 5467 Power Cables →</a></div></details>
+<details><summary><strong>CLW</strong><small>Chittaranjan Locomotive Works</small></summary><div><a href="/products/product-family#f=indian-railway">Railway Quad &amp; Signalling →</a></div></details>
+<details><summary><strong>DEF</strong><small>UK Defence Standard</small></summary><div><a href="/company/contact">Request specifications →</a></div></details>
+<details><summary><strong>DIN 72551-6</strong><small>German Auto</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>EDPS 179/304</strong><small>Engineering Spec</small></summary><div><a href="/company/contact">Request specifications →</a></div></details>
+<details><summary><strong>EDTS 132</strong><small>Engineering Spec</small></summary><div><a href="/products/product-family#f=indian-railway">Railway Quad &amp; Signalling →</a></div></details>
+<details><summary><strong>EED</strong><small>Engineering &amp; Equipment</small></summary><div><a href="/products/product-family#f=marine">Offshore, Marine, Shipboard →</a></div></details>
+<details><summary><strong>ELRS/SPEC</strong><small>ELRS / ELC / 0019</small></summary><div><a href="/products/product-family#f=indian-railway">Railway Quad &amp; Signalling →</a></div></details>
+<details><summary><strong>ES-AU5T</strong><small>Ford Aerospace</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>ES91110-05</strong><small>Engineering</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>ESF-M1L59-A</strong><small>Engineering Spec</small></summary><div><a href="/company/contact">Request specifications →</a></div></details>
+<details><summary><strong>GKW</strong><small>Russian Standard</small></summary><div><a href="/products/product-family#f=rolling-stock">Rolling Stock Cables →</a></div></details>
+<details><summary><strong>GR/CUG</strong><small>01/03 Standard</small></summary><div><a href="/company/contact">Request specifications →</a></div></details>
+<details><summary><strong>GS 95007-1</strong><small>BMW Group</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>IEC</strong><small>International Electrotech</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a><a href="/products/product-family#f=antenna">Coaxial Cables →</a><a href="/products/product-family#f=fire-resistant">Fire Resistant Cables →</a><a href="/products/product-family#f=sflex">Flexible Cables →</a><a href="/products/product-family#f=irrigation-comm">Irrigation Communication →</a><a href="/products/product-family#f=marine">Offshore, Marine, Shipboard →</a><a href="/products/product-family#f=is7098-power">Power Cables →</a><a href="/products/product-family#f=indian-railway">Railway Quad &amp; Signalling →</a><a href="/products/product-family#f=rubber">Rubber Cables →</a><a href="/products/product-family#f=solar">Solar Cables →</a><a href="/products/product-family#f=welding">Welding Cables →</a><a href="/products/product-family#f=wind">Wind Energy Cables →</a><a href="/products/product-family#f=ev">EV &amp; Charging Cables →</a><a href="/products/product-family#f=fluoroelastomer">Fluoroelastomer Cables →</a></div></details>
+<details><summary><strong>IRS</strong><small>Indian Railway Standard</small></summary><div><a href="/products/product-family#f=marine">Offshore, Marine, Shipboard →</a><a href="/products/product-family#f=indian-railway">Railway Quad &amp; Signalling →</a></div></details>
+<details><summary><strong>IS</strong><small>Indian Standard / BIS</small></summary><div><a href="/products/product-family#f=ul-appliance">Appliance Wires &amp; Cables →</a><a href="/products/product-family#f=automotive">Automotive Cables →</a><a href="/products/product-family#f=battery">Battery Cables →</a><a href="/products/product-family#f=is1554-control">Control &amp; Switchboard Cables →</a><a href="/products/product-family#f=sflex">Flexible Cables →</a><a href="/products/product-family#f=nuclear">Nuclear Cables →</a><a href="/products/product-family#f=is7098-power">Power Cables →</a><a href="/products/product-family#f=rubber">Rubber Cables →</a><a href="/products/product-family#f=welding">Welding Cables →</a></div></details>
+<details><summary><strong>ISO 6722</strong><small>Auto LV / ISO 19642</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a><a href="/products/product-family#f=ev">EV &amp; Charging Cables →</a></div></details>
+<details><summary><strong>JASO</strong><small>Japan Auto Standards</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>JIS C 3406</strong><small>Japan Industrial</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>MIL</strong><small>US Military Spec</small></summary><div><a href="/products/product-aero44">Aerospace Cables →</a><a href="/products/product-family#f=antenna">Coaxial Cables →</a></div></details>
+<details><summary><strong>NES</strong><small>Naval Engineering Std</small></summary><div><a href="/company/contact">Request specifications →</a></div></details>
+<details><summary><strong>PW 125</strong><small>Siechem Proprietary</small></summary><div><a href="/products/product-family#f=sietherm-155">High Temperature Cables →</a></div></details>
+<details><summary><strong>SAE</strong><small>Society of Auto Engineers</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a><a href="/products/product-family#f=battery">Battery Cables →</a></div></details>
+<details><summary><strong>Sietherm 125</strong><small>Siechem Proprietary</small></summary><div><a href="/products/product-family#f=pw-125">PW 125 Wires (High-Rise) →</a></div></details>
+<details><summary><strong>Sietherm 155</strong><small>Siechem Proprietary</small></summary><div><a href="/products/product-family#f=sietherm-155">High Temperature Cables →</a></div></details>
+<details><summary><strong>TUV 2PfG 1169</strong><small>Solar / EN 50618</small></summary><div><a href="/products/product-family#f=solar">Solar Cables →</a></div></details>
+<details><summary><strong>TW</strong><small>Thermoplastic Wire</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a><a href="/products/product-family#f=rolling-stock">Rolling Stock Cables →</a></div></details>
+<details><summary><strong>UL &amp; CSA</strong><small>US &amp; Canada Listed</small></summary><div><a href="/products/product-family#f=ul-appliance">Appliance Wires &amp; Cables →</a><a href="/products/product-family#f=battery">Battery Cables →</a><a href="/products/product-family#f=irrigation-comm">Irrigation Communication →</a><a href="/products/product-family#f=nuclear">Nuclear Cables →</a><a href="/products/product-family#f=silicone">Silicone Cables →</a><a href="/products/product-family#f=solar">Solar Cables →</a><a href="/products/product-family#f=wind">Wind Energy Cables →</a></div></details>
+<details><summary><strong>VDE</strong><small>German VDE</small></summary><div><a href="/products/product-family#f=sflex">Flexible Cables →</a><a href="/products/product-family#f=rubber">Rubber Cables →</a><a href="/products/product-family#f=silicone">Silicone Cables →</a><a href="/products/product-family#f=welding">Welding Cables →</a><a href="/products/product-family#f=wind">Wind Energy Cables →</a></div></details>
+<details><summary><strong>VG</strong><small>German Verbandsnorm</small></summary><div><a href="/company/contact">Request specifications →</a></div></details>
+<details><summary><strong>Volvo</strong><small>Volvo Group Spec</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>VW 603 06</strong><small>Volkswagen Group</small></summary><div><a href="/products/product-family#f=automotive">Automotive Cables →</a></div></details>
+<details><summary><strong>YPES</strong><small>Yokohama Cable</small></summary><div><a href="/company/contact">Request specifications →</a></div></details></div>
+<div id="empty" hidden><p id="message"></p><button class="reset">Clear search</button></div>
+</div></section>
+  </div>
 
   <!-- CTA strip -->
   <section class="section section-divider">
@@ -517,185 +353,7 @@
     </div>
   </footer>
 
-  <script>
-    const GD = id => `/assets/cable-images/${id}.webp`;
-    const SEGMENTS = [
-      { name: "Aerospace Cables", std: "MIL-W-81044 · AS9100", icon: "plane", url: "/products/product-aero44", img: GD("1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO") },
-      { name: "Appliance Wires & Cables", std: "UL 758 · IS 694", icon: "appliance", url: "/products/product-family#f=ul-appliance", img: GD("1xguTBAXPBU6N1ShHehZ3yHVY4mg7bK4Y") },
-      { name: "Automotive Cables", std: "JASO D611 · ISO 6722 · LV216", icon: "car", url: "/products/product-family#f=automotive", img: GD("1YcTrAW5QxLtbBdhjuwScwH7SX67Nw79n") },
-      { name: "Battery Cables", std: "UL 1283 · SAE J1127", icon: "battery", url: "/products/product-family#f=battery", img: GD("1GLkmZige7CATzMa-jiiphOtQu0SlhJDU") },
-      { name: "Coaxial Cables", std: "RG Series · MIL-C-17 · IEC 61196", icon: "coaxial", url: "/products/product-family#f=antenna", img: GD("1ivlQPQ_uXknxhMy12Y152zVNCSxFvct-") },
-      { name: "Control & Switchboard Cables", std: "BS 6231 · IS 1554", icon: "control", url: "/products/product-family#f=is1554-control", img: GD("1dputTfg7BwkuujRqAUMFTQHw-35VV9Pi") },
-      { name: "Fire Resistant Cables", std: "BS 6387 · IEC 60331", icon: "fire", url: "/products/product-family#f=fire-resistant", img: GD("1Mm2yJQBJu0xCvbeiG3W3sFgYudtiGW89") },
-      { name: "Flexible Cables", std: "IEC 60245 · IS 9968", icon: "flex", url: "/products/product-family#f=sflex", img: GD("1XGt-nXIuzpFLyQVo778yB3yw29D-lD2x") },
-      { name: "High Temperature Cables", std: "PW 125 · Sietherm 155 · Fluoro 200", icon: "heat", url: "/products/product-family#f=sietherm-155", img: GD("17g0F4km0FmzAFO5ga0ArTWMoQSzdk1J5") },
-      { name: "Irrigation Communication", std: "Custom · IEC 60332", icon: "irrigation", url: "/products/product-family#f=irrigation-comm", img: GD("1A3HQwZZaOwzRmV7RjA1XdFrhEaWoVjt9") },
-      { name: "Nuclear Cables", std: "IEEE 383 · IS 16504", icon: "nuclear", url: "/products/product-family#f=nuclear", img: GD("1DnnJFWY7wmKIhRJ2Zg2V_Hm2-1rxHmnz") },
-      { name: "Offshore, Marine, Shipboard", std: "IEC 60092 · NEK 606 · Lloyd's", icon: "marine", url: "/products/product-family#f=marine", img: GD("1kZJfoHzA5DU94B_biqFL_utRDQzHY401") },
-      { name: "Power Cables", std: "IEC 60502 · IS 7098", icon: "power", url: "/products/product-family#f=is7098-power", img: GD("1gLp94H5x5fW1x4FzFUzHVjQbVjvXgPm0") },
-      { name: "PW 125 Wires (High-Rise)", std: "Sietherm 125", icon: "wire", url: "/products/product-family#f=pw-125", img: GD("1BftiDl6-vMcBerUhkCrU4JA0QBLQcXvM") },
-      { name: "Railway Quad & Signalling", std: "IRS S-23 · RDSO", icon: "signal", url: "/products/product-family#f=indian-railway", img: GD("1ae6Wq6uQFmKcNz2e5tG2uzrUVTNI-LZN") },
-      { name: "Rolling Stock Cables", std: "EN 50264 · EN 50306", icon: "train", url: "/products/product-family#f=rolling-stock", img: GD("1n337Fh4mQvz939KNYsR1HvrjOjo5pKAm") },
-      { name: "Rubber Cables", std: "IS 9968 · IEC 60245", icon: "rubber", url: "/products/product-family#f=rubber", img: GD("1tgvYsgvugxZtyoYPdL4iYsVo0EhszND-") },
-      { name: "Silicone Cables", std: "VDE 0250 · BS 7919", icon: "silicone", url: "/products/product-family#f=silicone", img: GD("17g0F4km0FmzAFO5ga0ArTWMoQSzdk1J5") },
-      { name: "Solar Cables", std: "TUV 2PfG 1169 · EN 50618", icon: "solar", url: "/products/product-family#f=solar", img: GD("1CUFs8DPlcldhRvYle78trTIu-HDoCgya") },
-      { name: "Welding Cables", std: "IEC 60245-6 · IS 9857", icon: "weld", url: "/products/product-family#f=welding", img: GD("1zApJUtj0n5HxxYUYTgoxVLdAzaI_uDJD") },
-      { name: "Wind Energy Cables", std: "DNV-GL · IEC 60228", icon: "wind", url: "/products/product-family#f=wind", img: GD("15L1L1WkHXzl6ao4r6b5V-SEIjDfR6z0O") },
-      { name: "EV & Charging Cables", std: "LV 216 · EBXL 150°C · 1000V AC", icon: "battery", url: "/products/product-family#f=ev", img: GD("1GLkmZige7CATzMa-jiiphOtQu0SlhJDU") },
-      { name: "Diesel Locomotive Cables (EMD)", std: "EMD/EL/PT/505 · ATC 125°C", icon: "train", url: "/products/product-family#f=emd-locomotive", img: GD("1n337Fh4mQvz939KNYsR1HvrjOjo5pKAm") },
-      { name: "BS 5467 Power Cables", std: "BS 5467 · 600/1000V · XLPE", icon: "power", url: "/products/product-family#f=bs5467-power", img: GD("1gLp94H5x5fW1x4FzFUzHVjQbVjvXgPm0") },
-      { name: "Cable Conduits & Fittings", std: "RDSO/PE/SPEC/0138", icon: "hybrid", url: "/products/product-family#f=conduits", img: GD("1qxUJf4R3uE-xO609AGXTdlx9qxNhpCE1") },
-      { name: "Sietherm 125 Wires", std: "EBXL 125°C · Single & Multicore", icon: "heat", url: "/products/product-family#f=sietherm-125", img: GD("17g0F4km0FmzAFO5ga0ArTWMoQSzdk1J5") },
-      { name: "Fluoroelastomer Cables", std: "200°C · Diesel Locomotive", icon: "rubber", url: "/products/product-family#f=fluoroelastomer", img: GD("1tgvYsgvugxZtyoYPdL4iYsVo0EhszND-") },
-    ];
-
-    const STANDARDS = [
-      { code: "AS/NZS", desc: "Australian & NZ Standards" },
-      { code: "BS EN", desc: "British / European" },
-      { code: "BS", desc: "British Standard" },
-      { code: "CLW", desc: "Chittaranjan Locomotive Works" },
-      { code: "DEF", desc: "UK Defence Standard" },
-      { code: "DIN 72551-6", desc: "German Auto" },
-      { code: "EDPS 179/304", desc: "Engineering Spec" },
-      { code: "EDTS 132", desc: "Engineering Spec" },
-      { code: "EED", desc: "Engineering & Equipment" },
-      { code: "ELRS/SPEC", desc: "ELRS / ELC / 0019" },
-      { code: "ES-AU5T", desc: "Ford Aerospace" },
-      { code: "ES91110-05", desc: "Engineering" },
-      { code: "ESF-M1L59-A", desc: "Engineering Spec" },
-      { code: "GKW", desc: "Russian Standard" },
-      { code: "GR/CUG", desc: "01/03 Standard" },
-      { code: "GS 95007-1", desc: "BMW Group" },
-      { code: "IEC", desc: "International Electrotech" },
-      { code: "IRS", desc: "Indian Railway Standard" },
-      { code: "IS", desc: "Indian Standard / BIS" },
-      { code: "ISO 6722", desc: "Auto LV / ISO 19642", url: "/products/product-automotive" },
-      { code: "JASO", desc: "Japan Auto Standards", url: "/products/product-automotive" },
-      { code: "JIS C 3406", desc: "Japan Industrial" },
-      { code: "MIL", desc: "US Military Spec", url: "/products/product-aero44" },
-      { code: "NES", desc: "Naval Engineering Std" },
-      { code: "PW 125", desc: "Siechem Proprietary" },
-      { code: "SAE", desc: "Society of Auto Engineers", url: "/products/product-automotive" },
-      { code: "Sietherm 125", desc: "Siechem Proprietary" },
-      { code: "Sietherm 155", desc: "Siechem Proprietary" },
-      { code: "TUV 2PfG 1169", desc: "Solar / EN 50618" },
-      { code: "TW", desc: "Thermoplastic Wire" },
-      { code: "UL & CSA", desc: "US & Canada Listed" },
-      { code: "VDE", desc: "German VDE" },
-      { code: "VG", desc: "German Verbandsnorm" },
-      { code: "Volvo", desc: "Volvo Group Spec" },
-      { code: "VW 603 06", desc: "Volkswagen Group" },
-      { code: "YPES", desc: "Yokohama Cable" },
-    ];
-
-    // Render simple line-icon SVG for each segment
-    function iconFor(type) {
-      const s = `fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"`;
-      const icons = {
-        plane: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M16 4 L28 20 L22 18 L20 28 L16 24 L12 28 L10 18 L4 20 Z"/></svg>`,
-        car: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 18 L7 10 L25 10 L28 18 L28 22 L4 22 Z"/><circle cx="10" cy="22" r="3"/><circle cx="22" cy="22" r="3"/></svg>`,
-        solar: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="16" r="5"/><line x1="16" y1="3" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="29"/><line x1="3" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="29" y2="16"/><line x1="7.3" y1="7.3" x2="9.4" y2="9.4"/><line x1="22.6" y1="22.6" x2="24.7" y2="24.7"/><line x1="24.7" y1="7.3" x2="22.6" y2="9.4"/><line x1="9.4" y1="22.6" x2="7.3" y2="24.7"/></svg>`,
-        marine: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="9" r="2"/><line x1="16" y1="11" x2="16" y2="24"/><line x1="8" y1="14" x2="24" y2="14"/><path d="M7 24 Q16 30 25 24"/></svg>`,
-        train: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="7" y="5" width="18" height="18" rx="2"/><line x1="7" y1="12" x2="25" y2="12"/><line x1="12" y1="23" x2="10" y2="28"/><line x1="20" y1="23" x2="22" y2="28"/></svg>`,
-        oil: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M16 3 C16 3 6 14 6 20 A10 10 0 0 0 26 20 C26 14 16 3 16 3Z"/><path d="M12 20 Q14 17 16 20 Q18 23 20 20"/></svg>`,
-        building: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="3" y="8" width="26" height="21"/><line x1="11" y1="8" x2="11" y2="29"/><line x1="21" y1="8" x2="21" y2="29"/><rect x="14" y="22" width="4" height="7"/><path d="M3 8 L16 3 L29 8"/></svg>`,
-        battery: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="5" y="11" width="20" height="14" rx="1.5"/><rect x="25" y="15" width="3" height="6"/><line x1="11" y1="18" x2="14" y2="18"/><line x1="17" y1="18" x2="20" y2="18"/></svg>`,
-        appliance: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="5" y="5" width="22" height="22" rx="2"/><line x1="5" y1="11" x2="27" y2="11"/><circle cx="10" cy="19" r="3"/><circle cx="20" cy="19" r="3"/></svg>`,
-        wind: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="14" r="2"/><path d="M16 12 L16 4 L19 6"/><path d="M18 16 L26 18 L25 21"/><path d="M14 16 L7 21 L8 17"/><line x1="16" y1="16" x2="16" y2="28"/></svg>`,
-        fiber: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 16 Q12 8 16 16 Q20 24 28 16"/><circle cx="4" cy="16" r="1.5"/><circle cx="28" cy="16" r="1.5"/></svg>`,
-        copper: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="4"/></svg>`,
-        nuclear: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="16" r="2"/><path d="M16 10 A6 6 0 0 1 21 19 L16 16 Z"/><path d="M21 19 A6 6 0 0 1 11 19 L16 16 Z"/><path d="M11 19 A6 6 0 0 1 16 10 L16 16 Z"/></svg>`,
-        fire: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M16 4 C12 10 10 14 10 18 A6 6 0 0 0 22 18 C22 14 20 10 16 4 Z"/></svg>`,
-        flex: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 16 Q10 8 16 16 Q22 24 28 16"/></svg>`,
-        instrument: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="16" r="10"/><line x1="16" y1="6" x2="16" y2="9"/><line x1="16" y1="23" x2="16" y2="26"/><line x1="16" y1="16" x2="21" y2="11"/></svg>`,
-        weld: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><line x1="5" y1="22" x2="20" y2="7"/><path d="M22 5 L26 9 L24 17 L18 11 Z"/><path d="M22 22 L27 27"/></svg>`,
-        cord: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="10" cy="10" r="3"/><path d="M10 13 Q10 22 22 22 L22 26"/><line x1="20" y1="24" x2="24" y2="24"/></svg>`,
-        ptfe: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="6" y="12" width="20" height="8" rx="1"/><line x1="10" y1="16" x2="22" y2="16"/></svg>`,
-        power: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M14 4 L8 18 L14 18 L12 28 L22 14 L16 14 L18 4 Z"/></svg>`,
-        heat: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><line x1="16" y1="4" x2="16" y2="20"/><circle cx="16" cy="24" r="4"/><line x1="13" y1="9" x2="19" y2="9"/><line x1="13" y1="13" x2="19" y2="13"/></svg>`,
-        coaxial: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="2"/><line x1="5" y1="16" x2="10" y2="16"/></svg>`,
-        comm: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="4" y="7" width="24" height="14" rx="2"/><path d="M10 25 L16 21 L22 25"/><line x1="11" y1="12" x2="21" y2="12"/><line x1="11" y1="16" x2="17" y2="16"/></svg>`,
-        drone: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="16" r="3"/><line x1="16" y1="13" x2="16" y2="8"/><circle cx="16" cy="7" r="2"/><line x1="19" y1="16" x2="24" y2="16"/><circle cx="25" cy="16" r="2"/><line x1="16" y1="19" x2="16" y2="24"/><circle cx="16" cy="25" r="2"/><line x1="13" y1="16" x2="8" y2="16"/><circle cx="7" cy="16" r="2"/></svg>`,
-        diamond: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M16 4 L28 14 L16 28 L4 14 Z"/><path d="M4 14 L10 9 L22 9 L28 14"/><line x1="10" y1="9" x2="16" y2="4"/><line x1="22" y1="9" x2="16" y2="4"/></svg>`,
-        hybrid: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 16 L14 16"/><path d="M18 16 L28 16"/><circle cx="16" cy="16" r="2"/><path d="M4 10 Q9 10 9 16 Q9 22 4 22"/><path d="M28 10 Q23 10 23 16 Q23 22 28 22"/></svg>`,
-        control: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="4" y="6" width="24" height="20" rx="2"/><circle cx="11" cy="13" r="2.5"/><circle cx="21" cy="13" r="2.5"/><line x1="8" y1="20" x2="14" y2="20"/><line x1="18" y1="20" x2="24" y2="20"/></svg>`,
-        signal: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><line x1="4" y1="24" x2="28" y2="24"/><path d="M8 24 L8 18 L16 12 L24 18 L24 24"/><line x1="16" y1="12" x2="16" y2="8"/><path d="M12 8 A5 5 0 0 1 20 8"/></svg>`,
-        mining: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M6 26 L6 14 L16 6 L26 14 L26 26 Z"/><rect x="12" y="18" width="8" height="8"/><line x1="16" y1="18" x2="16" y2="14"/></svg>`,
-        shrink: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><rect x="8" y="12" width="16" height="8" rx="4"/><path d="M4 10 L8 12"/><path d="M4 22 L8 20"/><path d="M28 10 L24 12"/><path d="M28 22 L24 20"/></svg>`,
-        irrigation: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 20 Q10 12 16 20 Q22 28 28 20"/><line x1="4" y1="24" x2="28" y2="24"/><line x1="10" y1="24" x2="10" y2="16"/><line x1="16" y1="24" x2="16" y2="14"/><line x1="22" y1="24" x2="22" y2="16"/></svg>`,
-        telecom: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M7 8 C7 8 6 14 10 18 C14 22 20 21 20 21 L22 17 L18 15 L17 17 C17 17 14 16 12 14 C10 12 11 9 11 9 Z"/><path d="M20 4 A10 10 0 0 1 28 12"/><path d="M20 8 A6 6 0 0 1 24 12"/></svg>`,
-        rubber: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 20 Q8 8 16 8 Q24 8 28 20"/><path d="M4 20 Q8 28 16 28 Q24 28 28 20"/></svg>`,
-        silicone: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M4 16 Q8 10 12 16 Q16 22 20 16 Q24 10 28 16"/><path d="M4 20 Q8 14 12 20 Q16 26 20 20 Q24 14 28 20"/></svg>`,
-        wire: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><line x1="4" y1="16" x2="28" y2="16"/><circle cx="16" cy="16" r="3"/><path d="M4 12 L4 20"/><path d="M28 12 L28 20"/></svg>`,
-        harness: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><path d="M16 6 L16 14"/><path d="M10 14 L22 14"/><path d="M10 14 L7 26"/><path d="M16 14 L16 26"/><path d="M22 14 L25 26"/></svg>`,
-        detection: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><line x1="4" y1="16" x2="28" y2="16"/><path d="M10 16 L10 10 L22 10 L22 16"/><circle cx="10" cy="16" r="2" fill="currentColor" stroke="none"/><circle cx="22" cy="16" r="2" fill="currentColor" stroke="none"/></svg>`,
-        tri: `<svg viewBox="0 0 32 32" width="22" height="22" ${s}><circle cx="16" cy="10" r="3"/><circle cx="10" cy="22" r="3"/><circle cx="22" cy="22" r="3"/><line x1="16" y1="13" x2="13" y2="19"/><line x1="16" y1="13" x2="19" y2="19"/><line x1="13" y1="22" x2="19" y2="22"/></svg>`,
-      };
-      return icons[type] || icons.copper;
-    }
-
-    function render() {
-      document.getElementById('segmentGrid').innerHTML = SEGMENTS.map(seg => `
-        <a href="${seg.url || '/products/product-detail'}" class="product-card">
-          <div class="product-cover" ${seg.img ? `style="background-image:linear-gradient(rgba(0,0,0,0.56),rgba(0,0,0,0.56)),url('${seg.img}');background-size:cover;background-position:center;"` : ''}>
-            <div>
-              <div class="seg-title">${seg.name}</div>
-              <div class="seg-std">${seg.std}</div>
-            </div>
-          </div>
-          <div class="product-meta">
-            <span class="view-lbl">View specs</span>
-            <span class="arrow-ico"><svg width="13" height="13" viewBox="0 0 11 11" fill="none"><path d="M2 5.5h7M6 2l3.5 3.5L6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-          </div>
-        </a>
-      `).join('');
-
-      document.getElementById('standardGrid').innerHTML = STANDARDS.map(std => `
-        <a href="${std.url || '/products/product-detail'}" class="standard-pill">
-          <div class="code">${std.code}</div>
-          <div class="desc">${std.desc}</div>
-        </a>
-      `).join('');
-    }
-
-    document.querySelectorAll('.filter-bar button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const v = btn.dataset.view;
-        document.getElementById('view-segment').style.display = v === 'segment' ? 'block' : 'none';
-        document.getElementById('view-standard').style.display = v === 'standard' ? 'block' : 'none';
-      });
-    });
-
-    // Live search filter
-    document.getElementById('searchInput').addEventListener('input', e => {
-      const q = e.target.value.toLowerCase();
-      document.querySelectorAll('#segmentGrid > a').forEach(card => {
-        const txt = card.textContent.toLowerCase();
-        card.style.display = txt.includes(q) ? '' : 'none';
-      });
-      document.querySelectorAll('#standardGrid > a').forEach(pill => {
-        const txt = pill.textContent.toLowerCase();
-        pill.style.display = txt.includes(q) ? '' : 'none';
-      });
-    });
-
-    // Parse URL parameter to activate the correct view on load
-    const urlParams = new URLSearchParams(window.location.search);
-    const viewParam = urlParams.get('view');
-    if (viewParam) {
-      const activeBtn = document.querySelector(`.filter-bar button[data-view="${viewParam}"]`);
-      if (activeBtn) {
-        document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
-        activeBtn.classList.add('active');
-        document.getElementById('view-segment').style.display = viewParam === 'segment' ? 'block' : 'none';
-        document.getElementById('view-standard').style.display = viewParam === 'standard' ? 'block' : 'none';
-      }
-    }
-
-    render();
-  </script>
+  <script src="/assets/products/products.js" defer></script>
   <script src="/nav-mobile.js" defer></script>
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js" defer></script>
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l5-5 5 5"/></svg></button>
