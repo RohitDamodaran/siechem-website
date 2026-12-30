@@ -107,3 +107,15 @@
 #lab .step b{font-size:14px}#lab .step span{font-size:13px}#lab .process{padding-bottom:32px}}
 @media(max-width:359px){.nav .nav-inner{gap:6px;padding:0 9px}.nav .logo-img{height:26px}.nav .nav-actions{gap:5px}#lab .numbers .icon{width:21px}}
 @media(max-width:359px){.nav .nav-inner{padding:0 6px}.nav .nav-actions{gap:2px}.nav .nav-actions a{padding-inline:10px}#lab label{padding-inline:5px;gap:5px;font-size:11px}#lab .metric small{display:block;margin:6px 0 0}}
+
+/* Hero text and sizes matched to the Customers page */
+#lab .copy{padding:clamp(18px,3vw,44px) 0 clamp(18px,2.5vw,36px)}
+#lab .copy h1{font:700 clamp(2rem,3.6vw,3.6rem)/1.06 Arial,sans-serif;letter-spacing:-.03em;margin:14px 0 16px}
+#lab .copy p{font-size:var(--fs-lede);line-height:1.55;max-width:30em;margin:0 0 24px}
+#lab .copy .links{gap:14px;margin-top:0}
+#lab .copy .links a{padding:13px 22px;border-radius:var(--radius);font-size:14px}
+#lab .numbers{margin:4px 0 40px;padding:18px 0;border-radius:14px}
+#lab .numbers div{gap:18px;font-size:14px;line-height:1.3}
+#lab .numbers b{font-size:28px;line-height:1.05;letter-spacing:-.02em}
+#lab .numbers .icon{width:42px}
+@media(max-width:900px){#lab .numbers div{gap:12px}#lab .numbers b{font-size:24px}#lab .numbers .icon{width:36px}}
