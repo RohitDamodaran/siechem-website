@@ -1,6 +1,204 @@
 {
   "series": [
     {
+      "id": "def4703153",
+      "family": "aero-44",
+      "name": "AERO 44 600V Twisted Twin Core Cables",
+      "headers": [
+        "Part Number",
+        "Wire Size",
+        "Cross Section Area",
+        "No.of Cores",
+        "No.of Strands",
+        "Diameter of Single Wire (Nom.)",
+        "Overall Diameter (Nom.)",
+        "Cable Weight (Max.)"
+      ],
+      "rows": [
+        [
+          "",
+          "AWG",
+          "Sq.mm",
+          "Nos.",
+          "Nos.",
+          "mm",
+          "mm",
+          "kg/km"
+        ],
+        [
+          "44G108502",
+          "30",
+          "0.051",
+          "2",
+          "7",
+          "0.10",
+          "1.39",
+          "2.38"
+        ],
+        [
+          "44G108402",
+          "28",
+          "0.08",
+          "2",
+          "7",
+          "0.13",
+          "1.54",
+          "3.13"
+        ],
+        [
+          "44G108102",
+          "26",
+          "0.13",
+          "2",
+          "19",
+          "0.10",
+          "1.75",
+          "4.47"
+        ],
+        [
+          "44G108202",
+          "24",
+          "0.20",
+          "2",
+          "19",
+          "0.13",
+          "2.05",
+          "6.69"
+        ],
+        [
+          "44G108102",
+          "22",
+          "0.33",
+          "2",
+          "19",
+          "0.16",
+          "2.40",
+          "9.82"
+        ],
+        [
+          "44G108002",
+          "20",
+          "0.52",
+          "2",
+          "19",
+          "0.20",
+          "2.81",
+          "14.73"
+        ],
+        [
+          "44G107902",
+          "18",
+          "0.82",
+          "2",
+          "19",
+          "0.25",
+          "3.32",
+          "22.32"
+        ],
+        [
+          "44G107802",
+          "16",
+          "1.31",
+          "2",
+          "19",
+          "0.29",
+          "3.67",
+          "28.42"
+        ],
+        [
+          "44G107702",
+          "14",
+          "2.08",
+          "2",
+          "19",
+          "0.36",
+          "4.54",
+          "44.35"
+        ],
+        [
+          "44G107602",
+          "12",
+          "3.31",
+          "2",
+          "37",
+          "0.32",
+          "5.50",
+          "69.00"
+        ]
+      ],
+      "catalogueNo": "44G10",
+      "info": {
+        "extra": [
+          {
+            "lines": [
+              "MIL-W-81044, MIL-C- 27500, MIL-C 7078, MIL -W- 16878,",
+              "MIL-W-22759, MIL-STD-104, MIL-STD-681, MIL-STD-1916",
+              "VG 95218 Parts 20, 21, 22, 23 and 1000.",
+              "MSV34401",
+              "BS G210, BS 4066",
+              "TDE 74/P/74 and TDE 75/R/6",
+              "S424 14751",
+              "Def - Stan. 61-12 Part 18 Issue 4/Part 26 Issue 3",
+              "NFC 32070",
+              "NES 714, NES 715",
+              "ASTM E 595",
+              "NEMA WC 27500"
+            ],
+            "title": "Standards"
+          }
+        ],
+        "features": [
+          "Insulation does not shrink in hostile working environment .",
+          "AERO 44 wires have 40% greater cut through resistance than some of the thickly insulated wires.",
+          "Dual wall constructions.",
+          "600, 1000 and 2500 voltage rating.",
+          "Small size and light weight.",
+          "No melting or dripping due to prolonging excess heat, because of EBXL process.",
+          "Resistance to soldering iron & over load.",
+          "Excellent chemical resistance to many acids, carbon solvents, fuels, lubricants, missile fuels, oxidizers etc.",
+          "Temperature rating -65°C to + 200°C [-85°F to + 392°F] stable installed performance in very hot, extremely cold and available with low outgassing characteristics for use in an environment of high vacuum and high temperature.",
+          "Outstanding electrical arc tracking resistance in wet and dry conditions.",
+          "Very low toxic.",
+          "Prevents cold flow of the insulations.",
+          "Excellent scrape abrasion.",
+          "Good flexibility.",
+          "RoHS Compliant."
+        ],
+        "technical": [
+          "Temperature Rating",
+          "i) Tin Plated Conductor                      :   -65°C to + 150°C",
+          "ii) Silver or Nickel Plated",
+          "Conductor                                          :   -65°C to +200°C",
+          "Voltage Rating(Thin wall)                  :  600V, light Weight,",
+          "Tensile Strength                                :   28 N/mm²",
+          "Elongation of Insulation                    :    230%",
+          "Shrinkage,200°C                              :    < 1%",
+          "Low Temperature Bend                    :    -65°C [-85°F]",
+          "Flammability                                     :    Pass",
+          "Resistance                                       :    Pass (fuels, oils, solvents)",
+          "Smoke/Toxicity Index                                                                              :",
+          "i) Smoke index                                  :     6 per meter of wire",
+          "ii) Toxicity index                                :      0.8 per meter of wire",
+          "iii) Oxygen index                               :     30% Oxygen",
+          "iv) Temperature index                       :     > 300°C [572°F]"
+        ],
+        "application": [
+          "Hook up and signal wire and cable used in aircraft, avionics, military electronics, satellites helicopters, ships, mass transit, offshore platforms, and automobiles."
+        ],
+        "construction": [
+          "Conductor      :   Annealed Tinned Copper Conductor",
+          "(Optional        : Silver Coated Copper Conductor /",
+          "Nickel Coated Copper Conductor)",
+          "Insulation        :Radiation Cross-Linked Specially Formulated Polyalkene",
+          "Extruded",
+          "Colour As Per Customer Order.",
+          "No of cores       : 2"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/def4703153.jpg?v=1794566871055",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/def4703153-3d.jpg?v=1794566789968"
+    },
+    {
       "id": "3110bdfb4f",
       "family": "aero-44",
       "name": "AERO 44 600V Single Core Unsheathed Primary Wires",
@@ -378,6 +576,20 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/84e0bdfbe7-3d.jpg?v=1794565958289"
     },
     {
+      "id": "new-my9pc0j6",
+      "family": "aero-44",
+      "name": "",
+      "headers": [
+        "S.No",
+        "Type",
+        "Conductor",
+        "Insulation",
+        "Spec",
+        "Temp. Range"
+      ],
+      "rows": []
+    },
+    {
       "id": "7b92b69a03",
       "family": "aero-44",
       "name": "AERO 44 600V Single Core Insulated Airframe Wires",
@@ -560,193 +772,6 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/7b92b69a03.png?v=1784743884472",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/7b92b69a03-3d.jpg?v=1794566632012"
-    },
-    {
-      "id": "55ac1a3e25",
-      "family": "aero-44",
-      "name": "AERO 44 600V Single Core Shielded Primary Wires",
-      "headers": [
-        "Part Number",
-        "Wire Size",
-        "Cross Section Area",
-        "No.of Strands",
-        "Diameter of Single Wire (Nom.)",
-        "Overall Diameter (Nom.)",
-        "Cable Weight (Max.)"
-      ],
-      "rows": [
-        [
-          "",
-          "AWG",
-          "Sq.mm",
-          "Nos.",
-          "mm",
-          "mm",
-          "kg/km"
-        ],
-        [
-          "44G40087XXYY",
-          "30",
-          "0.051",
-          "7",
-          "0.10",
-          "1.49",
-          "5.20"
-        ],
-        [
-          "44G40086XXYY",
-          "28",
-          "0.08",
-          "7",
-          "0.13",
-          "1.57",
-          "5.80"
-        ],
-        [
-          "44G40085XXYY",
-          "26",
-          "0.13",
-          "19",
-          "0.10",
-          "1.59",
-          "6.84"
-        ],
-        [
-          "44G40084XXYY",
-          "24",
-          "0.20",
-          "19",
-          "0.13",
-          "1.85",
-          "8.63"
-        ],
-        [
-          "44G40083XXYY",
-          "22",
-          "0.33",
-          "19",
-          "0.16",
-          "2.03",
-          "10.71"
-        ],
-        [
-          "44G40082XXYY",
-          "20",
-          "0.52",
-          "19",
-          "0.20",
-          "2.28",
-          "14.73"
-        ],
-        [
-          "44G40081XXYY",
-          "18",
-          "0.82",
-          "19",
-          "0.25",
-          "2.64",
-          "20.68"
-        ],
-        [
-          "44G40080XXYY",
-          "16",
-          "1.31",
-          "19",
-          "0.29",
-          "2.81",
-          "24.55"
-        ],
-        [
-          "44G40079XXYY",
-          "14",
-          "2.08",
-          "19",
-          "0.36",
-          "3.24",
-          "34.08"
-        ],
-        [
-          "44G40078XXYY",
-          "12",
-          "3.31",
-          "37",
-          "0.32",
-          "3.72",
-          "47.77"
-        ]
-      ],
-      "catalogueNo": "44G400",
-      "info": {
-        "extra": [
-          {
-            "lines": [
-              "MIL-W-81044, MIL-C- 27500, MIL-C 7078, MIL -W- 16878,",
-              "MIL-W-22759, MIL-STD-104, MIL-STD-681, MIL-STD-1916",
-              "VG 95218 Parts 20, 21, 22, 23 and 1000.",
-              "MSV34401",
-              "BS G210, BS 4066",
-              "TDE 74/P/74 and TDE 75/R/6",
-              "S424 14751",
-              "Def - Stan. 61-12 Part 18 Issue 4/Part 26 Issue 3",
-              "NFC 32070",
-              "NES 714, NES 715",
-              "ASTM E 595",
-              "NEMA WC 27500"
-            ],
-            "title": "Standards "
-          }
-        ],
-        "features": [
-          "Insulation does not shrink in hostile working environment .",
-          "AERO 44 wires have 40% greater cut through resistance than some of the thickly insulated wires.",
-          "Dual wall constructions.",
-          "600, 1000 and 2500 voltage rating.",
-          "Small size and light weight.",
-          "No melting or dripping due to prolonging excess heat, because of EBXL process.",
-          "Resistance to soldering iron & over load.",
-          "Excellent chemical resistance to many acids, carbon solvents, fuels, lubricants, missile fuels, oxidizers etc.",
-          "Temperature rating -65°C to + 200°C [-85°F to + 392°F] stable installed performance in very hot, extremely cold and available with low outgassing characteristics for use in an environment of high vacuum and high temperature.",
-          "Outstanding electrical arc tracking resistance in wet and dry conditions.",
-          "Very low toxic.",
-          "Prevents cold flow of the insulations.",
-          "Excellent scrape abrasion.",
-          "Good flexibility.",
-          "RoHS Compliant."
-        ],
-        "technical": [
-          "Temperature Rating",
-          "i) Tin Plated Conductor                       : -65°C to + 150°C",
-          "ii) Silver or Nickel Plated Conductor   : -65°C to +200°C",
-          "Voltage Rating(Thin wall)                : 600V, light weight",
-          "Tensile Strength                               : 28 N/mm²",
-          "Elongation of Insulation                   : 230%",
-          "Shrinkage,200 C                           : < 1%",
-          "Low Temperature Bend                    : -65°C [-85°F]",
-          "Flammability                                     : Pass",
-          "Resistance                                       : Pass(fuels, oils, solvents)",
-          "Smoke/Toxicity Index",
-          "i) Smoke index                                    : 6 per meter of wire",
-          "ii) Toxicity index                                   : 0.8 per meter of wire",
-          "iii) Oxygen index                                 : 30% Oxygen",
-          "iv) Temperature index                         : > 300°C [572°F]"
-        ],
-        "application": [
-          "Hook up and signal wire and cable used in aircraft, avionics, military electronics, satellites helicopters, ships, mass transit, offshore platforms, and automobiles."
-        ],
-        "construction": [
-          "Conductor      :   Annealed Tinned Copper Conductor",
-          "(Optional        : Silver Coated Copper Conductor /",
-          "Nickel Coated Copper Conductor)",
-          "Insulation        :Radiation Cross-Linked Specially Formulated Polyalkene",
-          "Extruded",
-          "Shielding          : Annealed Tinned Copper.",
-          "Outer sheath    : Radiation Cross-Linked Improved PVDF (Polyvinylidene Fluoride)",
-          "Colour As Per Customer Order.",
-          "Single Core"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/55ac1a3e25.png?v=1784743880832",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/55ac1a3e25-3d.jpg?v=1794567520825"
     },
     {
       "id": "33622b0669",
@@ -935,6 +960,193 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/33622b0669.png?v=1784743876324",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/33622b0669-3d.jpg?v=1794566483175"
+    },
+    {
+      "id": "55ac1a3e25",
+      "family": "aero-44",
+      "name": "AERO 44 600V Single Core Shielded Primary Wires",
+      "headers": [
+        "Part Number",
+        "Wire Size",
+        "Cross Section Area",
+        "No.of Strands",
+        "Diameter of Single Wire (Nom.)",
+        "Overall Diameter (Nom.)",
+        "Cable Weight (Max.)"
+      ],
+      "rows": [
+        [
+          "",
+          "AWG",
+          "Sq.mm",
+          "Nos.",
+          "mm",
+          "mm",
+          "kg/km"
+        ],
+        [
+          "44G40087XXYY",
+          "30",
+          "0.051",
+          "7",
+          "0.10",
+          "1.49",
+          "5.20"
+        ],
+        [
+          "44G40086XXYY",
+          "28",
+          "0.08",
+          "7",
+          "0.13",
+          "1.57",
+          "5.80"
+        ],
+        [
+          "44G40085XXYY",
+          "26",
+          "0.13",
+          "19",
+          "0.10",
+          "1.59",
+          "6.84"
+        ],
+        [
+          "44G40084XXYY",
+          "24",
+          "0.20",
+          "19",
+          "0.13",
+          "1.85",
+          "8.63"
+        ],
+        [
+          "44G40083XXYY",
+          "22",
+          "0.33",
+          "19",
+          "0.16",
+          "2.03",
+          "10.71"
+        ],
+        [
+          "44G40082XXYY",
+          "20",
+          "0.52",
+          "19",
+          "0.20",
+          "2.28",
+          "14.73"
+        ],
+        [
+          "44G40081XXYY",
+          "18",
+          "0.82",
+          "19",
+          "0.25",
+          "2.64",
+          "20.68"
+        ],
+        [
+          "44G40080XXYY",
+          "16",
+          "1.31",
+          "19",
+          "0.29",
+          "2.81",
+          "24.55"
+        ],
+        [
+          "44G40079XXYY",
+          "14",
+          "2.08",
+          "19",
+          "0.36",
+          "3.24",
+          "34.08"
+        ],
+        [
+          "44G40078XXYY",
+          "12",
+          "3.31",
+          "37",
+          "0.32",
+          "3.72",
+          "47.77"
+        ]
+      ],
+      "catalogueNo": "44G400",
+      "info": {
+        "extra": [
+          {
+            "lines": [
+              "MIL-W-81044, MIL-C- 27500, MIL-C 7078, MIL -W- 16878,",
+              "MIL-W-22759, MIL-STD-104, MIL-STD-681, MIL-STD-1916",
+              "VG 95218 Parts 20, 21, 22, 23 and 1000.",
+              "MSV34401",
+              "BS G210, BS 4066",
+              "TDE 74/P/74 and TDE 75/R/6",
+              "S424 14751",
+              "Def - Stan. 61-12 Part 18 Issue 4/Part 26 Issue 3",
+              "NFC 32070",
+              "NES 714, NES 715",
+              "ASTM E 595",
+              "NEMA WC 27500"
+            ],
+            "title": "Standards "
+          }
+        ],
+        "features": [
+          "Insulation does not shrink in hostile working environment .",
+          "AERO 44 wires have 40% greater cut through resistance than some of the thickly insulated wires.",
+          "Dual wall constructions.",
+          "600, 1000 and 2500 voltage rating.",
+          "Small size and light weight.",
+          "No melting or dripping due to prolonging excess heat, because of EBXL process.",
+          "Resistance to soldering iron & over load.",
+          "Excellent chemical resistance to many acids, carbon solvents, fuels, lubricants, missile fuels, oxidizers etc.",
+          "Temperature rating -65°C to + 200°C [-85°F to + 392°F] stable installed performance in very hot, extremely cold and available with low outgassing characteristics for use in an environment of high vacuum and high temperature.",
+          "Outstanding electrical arc tracking resistance in wet and dry conditions.",
+          "Very low toxic.",
+          "Prevents cold flow of the insulations.",
+          "Excellent scrape abrasion.",
+          "Good flexibility.",
+          "RoHS Compliant."
+        ],
+        "technical": [
+          "Temperature Rating",
+          "i) Tin Plated Conductor                       : -65°C to + 150°C",
+          "ii) Silver or Nickel Plated Conductor   : -65°C to +200°C",
+          "Voltage Rating(Thin wall)                : 600V, light weight",
+          "Tensile Strength                               : 28 N/mm²",
+          "Elongation of Insulation                   : 230%",
+          "Shrinkage,200 C                           : < 1%",
+          "Low Temperature Bend                    : -65°C [-85°F]",
+          "Flammability                                     : Pass",
+          "Resistance                                       : Pass(fuels, oils, solvents)",
+          "Smoke/Toxicity Index",
+          "i) Smoke index                                    : 6 per meter of wire",
+          "ii) Toxicity index                                   : 0.8 per meter of wire",
+          "iii) Oxygen index                                 : 30% Oxygen",
+          "iv) Temperature index                         : > 300°C [572°F]"
+        ],
+        "application": [
+          "Hook up and signal wire and cable used in aircraft, avionics, military electronics, satellites helicopters, ships, mass transit, offshore platforms, and automobiles."
+        ],
+        "construction": [
+          "Conductor      :   Annealed Tinned Copper Conductor",
+          "(Optional        : Silver Coated Copper Conductor /",
+          "Nickel Coated Copper Conductor)",
+          "Insulation        :Radiation Cross-Linked Specially Formulated Polyalkene",
+          "Extruded",
+          "Shielding          : Annealed Tinned Copper.",
+          "Outer sheath    : Radiation Cross-Linked Improved PVDF (Polyvinylidene Fluoride)",
+          "Colour As Per Customer Order.",
+          "Single Core"
+        ]
+      },
+      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/55ac1a3e25.png?v=1784743880832",
+      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/55ac1a3e25-3d.jpg?v=1794567520825"
     },
     {
       "id": "c3ed726156",
@@ -1492,204 +1704,6 @@
       },
       "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/e4224923b2.jpg?v=1794569268415",
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/e4224923b2-3d.jpg?v=1794569282911"
-    },
-    {
-      "id": "def4703153",
-      "family": "aero-44",
-      "name": "AERO 44 600V Twisted Twin Core Cables",
-      "headers": [
-        "Part Number",
-        "Wire Size",
-        "Cross Section Area",
-        "No.of Cores",
-        "No.of Strands",
-        "Diameter of Single Wire (Nom.)",
-        "Overall Diameter (Nom.)",
-        "Cable Weight (Max.)"
-      ],
-      "rows": [
-        [
-          "",
-          "AWG",
-          "Sq.mm",
-          "Nos.",
-          "Nos.",
-          "mm",
-          "mm",
-          "kg/km"
-        ],
-        [
-          "44G108502",
-          "30",
-          "0.051",
-          "2",
-          "7",
-          "0.10",
-          "1.39",
-          "2.38"
-        ],
-        [
-          "44G108402",
-          "28",
-          "0.08",
-          "2",
-          "7",
-          "0.13",
-          "1.54",
-          "3.13"
-        ],
-        [
-          "44G108102",
-          "26",
-          "0.13",
-          "2",
-          "19",
-          "0.10",
-          "1.75",
-          "4.47"
-        ],
-        [
-          "44G108202",
-          "24",
-          "0.20",
-          "2",
-          "19",
-          "0.13",
-          "2.05",
-          "6.69"
-        ],
-        [
-          "44G108102",
-          "22",
-          "0.33",
-          "2",
-          "19",
-          "0.16",
-          "2.40",
-          "9.82"
-        ],
-        [
-          "44G108002",
-          "20",
-          "0.52",
-          "2",
-          "19",
-          "0.20",
-          "2.81",
-          "14.73"
-        ],
-        [
-          "44G107902",
-          "18",
-          "0.82",
-          "2",
-          "19",
-          "0.25",
-          "3.32",
-          "22.32"
-        ],
-        [
-          "44G107802",
-          "16",
-          "1.31",
-          "2",
-          "19",
-          "0.29",
-          "3.67",
-          "28.42"
-        ],
-        [
-          "44G107702",
-          "14",
-          "2.08",
-          "2",
-          "19",
-          "0.36",
-          "4.54",
-          "44.35"
-        ],
-        [
-          "44G107602",
-          "12",
-          "3.31",
-          "2",
-          "37",
-          "0.32",
-          "5.50",
-          "69.00"
-        ]
-      ],
-      "catalogueNo": "44G10",
-      "info": {
-        "extra": [
-          {
-            "lines": [
-              "MIL-W-81044, MIL-C- 27500, MIL-C 7078, MIL -W- 16878,",
-              "MIL-W-22759, MIL-STD-104, MIL-STD-681, MIL-STD-1916",
-              "VG 95218 Parts 20, 21, 22, 23 and 1000.",
-              "MSV34401",
-              "BS G210, BS 4066",
-              "TDE 74/P/74 and TDE 75/R/6",
-              "S424 14751",
-              "Def - Stan. 61-12 Part 18 Issue 4/Part 26 Issue 3",
-              "NFC 32070",
-              "NES 714, NES 715",
-              "ASTM E 595",
-              "NEMA WC 27500"
-            ],
-            "title": "Standards"
-          }
-        ],
-        "features": [
-          "Insulation does not shrink in hostile working environment .",
-          "AERO 44 wires have 40% greater cut through resistance than some of the thickly insulated wires.",
-          "Dual wall constructions.",
-          "600, 1000 and 2500 voltage rating.",
-          "Small size and light weight.",
-          "No melting or dripping due to prolonging excess heat, because of EBXL process.",
-          "Resistance to soldering iron & over load.",
-          "Excellent chemical resistance to many acids, carbon solvents, fuels, lubricants, missile fuels, oxidizers etc.",
-          "Temperature rating -65°C to + 200°C [-85°F to + 392°F] stable installed performance in very hot, extremely cold and available with low outgassing characteristics for use in an environment of high vacuum and high temperature.",
-          "Outstanding electrical arc tracking resistance in wet and dry conditions.",
-          "Very low toxic.",
-          "Prevents cold flow of the insulations.",
-          "Excellent scrape abrasion.",
-          "Good flexibility.",
-          "RoHS Compliant."
-        ],
-        "technical": [
-          "Temperature Rating",
-          "i) Tin Plated Conductor                      :   -65°C to + 150°C",
-          "ii) Silver or Nickel Plated",
-          "Conductor                                          :   -65°C to +200°C",
-          "Voltage Rating(Thin wall)                  :  600V, light Weight,",
-          "Tensile Strength                                :   28 N/mm²",
-          "Elongation of Insulation                    :    230%",
-          "Shrinkage,200°C                              :    < 1%",
-          "Low Temperature Bend                    :    -65°C [-85°F]",
-          "Flammability                                     :    Pass",
-          "Resistance                                       :    Pass (fuels, oils, solvents)",
-          "Smoke/Toxicity Index                                                                              :",
-          "i) Smoke index                                  :     6 per meter of wire",
-          "ii) Toxicity index                                :      0.8 per meter of wire",
-          "iii) Oxygen index                               :     30% Oxygen",
-          "iv) Temperature index                       :     > 300°C [572°F]"
-        ],
-        "application": [
-          "Hook up and signal wire and cable used in aircraft, avionics, military electronics, satellites helicopters, ships, mass transit, offshore platforms, and automobiles."
-        ],
-        "construction": [
-          "Conductor      :   Annealed Tinned Copper Conductor",
-          "(Optional        : Silver Coated Copper Conductor /",
-          "Nickel Coated Copper Conductor)",
-          "Insulation        :Radiation Cross-Linked Specially Formulated Polyalkene",
-          "Extruded",
-          "Colour As Per Customer Order.",
-          "No of cores       : 2"
-        ]
-      },
-      "image2d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/def4703153.jpg?v=1794566871055",
-      "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/aero-44/def4703153-3d.jpg?v=1794566789968"
     }
   ]
 }

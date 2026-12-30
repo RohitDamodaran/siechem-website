@@ -51,7 +51,7 @@
       "sourcePdfs": [
         "AERO 44 (2).pdf"
       ],
-      "seriesCount": 9,
+      "seriesCount": 10,
       "voltBuckets": [
         "1.1–3.3kV",
         "300–750V",
@@ -391,7 +391,7 @@
       "sourcePdfs": [
         "Automotive cable Updated (1).pdf"
       ],
-      "seriesCount": 360,
+      "seriesCount": 361,
       "voltBuckets": [
         "300–750V",
         "751–1100V",
@@ -979,7 +979,7 @@
       "sourcePdfs": [
         "EV Cable.pdf"
       ],
-      "seriesCount": 69,
+      "seriesCount": 70,
       "voltBuckets": [
         "300–750V",
         "751–1100V"

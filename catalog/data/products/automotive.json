@@ -47519,6 +47519,213 @@
       "image3d": "https://fihlhaqxpiobwfotxsxs.supabase.co/storage/v1/object/public/product-images/automotive/new-mx34beq0-3d.png?v=1796034500491"
     },
     {
+      "id": "new-my9pkmle",
+      "family": "automotive",
+      "name": "PEEK",
+      "headers": [
+        "Part Number",
+        "Size AWG",
+        "No. of Strands Nos",
+        "Diameter of Single wire Max. mm",
+        "Conductor Dia Nom. mm",
+        "Insulation wall Thickness Nom mm",
+        "Overall Diameter Min. mm",
+        "Overall Diameter Max. mm",
+        "Weight Approx. kg/km",
+        "Current Carrying Capacity Amps",
+        "Max. Conductor Resistance at 20℃ Ω/km"
+      ],
+      "rows": [
+        [
+          "B68585XX",
+          "26",
+          "19",
+          "0.10",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68584XX",
+          "24",
+          "19",
+          "0.13",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68583XX",
+          "22",
+          "19",
+          "0.16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68582XX",
+          "20",
+          "19",
+          "0.20",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68581XX",
+          "18",
+          "19",
+          "0.25",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68580XX",
+          "16",
+          "19",
+          "0.29",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68579XX",
+          "15",
+          "19",
+          "0.32",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68578XX",
+          "14",
+          "19",
+          "0.36",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B685A31XX",
+          "13",
+          "19",
+          "0.40",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68578XX",
+          "12",
+          "19",
+          "0.45",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B685A39XX",
+          "11",
+          "19",
+          "0.50",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "B68577XX",
+          "10",
+          "19",
+          "0.65",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "info": {
+        "features": [
+          "High Temperature Resistant.",
+          "Wear and Abrasion Resistant.",
+          "Very High Radiation Resistance.",
+          "Chemical and Fluid Resistance.",
+          "Toughest Dynamic Friction behaviour.",
+          "High Dielectric Strength with good Thermal properties.",
+          "Fire behaviour UL 94 V-0, Low Smoke, Halogen free.",
+          "Low water absorption."
+        ],
+        "technical": [
+          "Temperature Range : - 65°C to +260°C",
+          "Test Voltage :1kV for 1 Minutes",
+          "Voltage : 600/1000 V"
+        ],
+        "application": [
+          "Aerospace",
+          "Nuclear plant",
+          "Automotive",
+          "Medical",
+          "Marine",
+          "Corrosive Chemical plants"
+        ],
+        "construction": [
+          "Conductor : Soft- Annealed Electrolytic Nickel Plated Copper Wire (Optional :Tin - Plated Soft-Annealed Electrolytic Copper Wire, Silver - Plated Soft-Copper wire).",
+          "Insulation : PEEK (Polyether Ether Ketone)",
+          "Colour : Black (or) as per Customer order",
+          "Single core"
+        ]
+      }
+    },
+    {
       "id": "new-mx34u7xk",
       "family": "automotive",
       "name": "A3M",
