@@ -2,44 +2,22 @@
   FILE: /company/certifications
 
   PURPOSE:
-    Compliance and quality credentials page. Shows every certification, standard
-    approval, and OEM qualification that Siechem holds. Critical for procurement
-    engineers who need to verify a supplier's approvals before they can raise a PO.
+    Compliance and quality credentials page: every certification, standard approval
+    and OEM qualification Siechem holds, for procurement engineers to verify.
 
   PAGE SECTIONS (in order):
-    1. Nav + breadcrumb      — "Home → Certifications"
-    2. Page hero             — "Certified by the People Who Set the Bar" + cert collage image
-    3. Active Certifications — logo image grid using cer-1.png → cer-24.png from
-                                siechem.com (ISO 9001, ISO 14001, ISO 45001, IATF 16949,
-                                TUV, UL, REACH, RoHS, BASEC, Lloyd's, ABS, RDSO, SGS,
-                                EcoVadis, and more). All logos loaded directly from the
-                                live siechem.com WordPress upload URL so they're always
-                                the current versions.
-    4. Approvals & Licenses  — 46 OEM/authority logos (same approvals-grid pattern)
-                                showing every company that has officially approved Siechem
-                                cables: UL, CSA, ISI, DGQA, Indian Navy, HAL, IAI, AERB,
-                                ABS, IR Class, Alstom, Bombardier, CRRC, ARAI, Maruti,
-                                Tata, Hyundai, Ford, Renault-Nissan, TVS, Yazaki, ABB,
-                                Siemens, Volvo, CAT, Cummins, NTPC, BSNL, and more.
-    5. "Need a document?" CTA — prompts visitors to contact sales for certificate PDFs,
-                                 test reports, and declarations of conformity.
-
-  WHY LOGO IMAGES INSTEAD OF TEXT CARDS:
-    The original design used text-badge cards (e.g. "ISO 9001 | QMS | …"). These were
-    replaced with actual certification logo images because:
-    a) Real logos are instantly recognisable to procurement teams — they don't need to
-       read "ISO 9001:2015 Quality Management System" when they already know the mark.
-    b) Visually matches the look of every supplier's qualification page they compare
-       Siechem against (TUV, UL, ABS logos are industry shorthand).
-
-  CSS CLASSES:
-    .approvals-grid  — responsive auto-fill grid (minmax 140px), used for BOTH the
-                        certifications logo section and the OEM approvals section.
-    .approval-logo   — card wrapper with hover lift + grayscale-to-colour image filter.
+    1. Nav + breadcrumb
+    2. Hero              — heading over the shield artwork (hero-shield.webp)
+    3. Stats strip       — certification, approval and ISO counts (typed by hand:
+                            update them when seals or logos are added or removed)
+    4. #certifications   — 23 certificate seals with filter chips (data-cat)
+    5. #approvals        — 46 approval logos with filter chips (data-cat)
+    6. "Need a document?" band
 
   SHARED DEPENDENCIES:
-    - theme.css, animations.js, nav-mobile.js
-    - Logo images: siechem.com/wp-content/uploads/2021/04/ (cer-*.png, Group-*.png, *.jpg)
+    - theme.css, assets/certifications/certifications.css
+    - lenis.min.js, smooth-scroll.js, nav-mobile.js
+    - Images: assets/partners/, assets/certifications/
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -61,93 +39,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.siechem.in/company/certifications">
   <link rel="stylesheet" href="/theme.css">
-  <style>
-    .cert-card {
-      padding: 26px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      transition: all 0.18s;
-      cursor: pointer;
-    }
-    .cert-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); border-color: var(--accent-border);}
-    .cert-card .badge {
-      width: 56px; height: 56px;
-      border-radius:0;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: var(--fs-sm);
-      color: var(--accent-2);
-      margin-bottom: 18px;
-      text-align: center;
-      line-height: 1.1;
-    }
-    .cert-card h3 { font-size:var(--fs-base); font-weight:700; margin-bottom:6px; letter-spacing:-0.2px; }
-    .cert-card .scope { font-size:var(--fs-xs); font-family:var(--mono); color:var(--accent-2); letter-spacing:0.04em; text-transform:uppercase; margin-bottom:12px; }
-    .cert-card p { font-size:var(--fs-sm); color:var(--text-muted); line-height:1.6; margin-bottom:12px; }
-    .cert-card .meta { font-size:var(--fs-xs); color:var(--text-faint); font-family:var(--mono); padding-top:12px; border-top:1px solid var(--border); }
-
-    .approvals-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-    }
-    .approval-logo {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      padding: 18px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s;
-      min-height: 80px;
-    }
-    .approval-logo:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card); border-color: var(--border-strong); background: var(--bg-card-hover);}
-    .approval-logo img {
-      max-width: 100%;
-      max-height: 56px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      filter: grayscale(30%);
-      transition: filter 0.18s;
-    }
-    .approval-logo:hover img { filter: grayscale(0%); }
-
-    .compliance-band {
-      padding: 36px 40px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius:0;
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 40px;
-      align-items: center;
-    }
-    @media (max-width: 980px) { .compliance-band { grid-template-columns: 1fr; gap: 28px; } }
-    .cert-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.09); background: var(--bg-card-hover); border-color: var(--accent-border);}
-    @media (max-width: 640px) {
-      .cert-card { padding: 18px; }
-      .cert-card .badge { width: 44px; height: 44px; font-size: var(--fs-xs); margin-bottom: 14px; }
-      .cert-card h3 { font-size: var(--fs-base); }
-      .compliance-band { padding: 22px 18px; border-radius:0; gap: 20px; }
-      .approvals-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
-      .approval-logo { padding: 12px 10px; min-height: 64px; }
-      .approval-logo img { max-height: 40px; }
-    }
-    @media (max-width: 480px) {
-      .approvals-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/certifications/certifications.css">
   <style>
     /* .page-hero's border-bottom is a global theme.css rule (used sitewide),
        so it's overridden per-page here rather than removed globally --
@@ -328,127 +220,127 @@
     </div>
   </div>
 
-  <section class="page-hero">
+  <section class="page-hero ce-hero">
+    <div class="ce-art" aria-hidden="true"></div>
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><span>Certifications</span></div>
-      <div class="page-hero-content">
-        <div class="fade-up">
-          <div class="eyebrow">Compliance &amp; Quality</div>
-          <h1 class="page-title">Certified by the <em>People</em> Who Set the Bar.</h1>
-          <p class="page-lede">Every product line is third-party tested and certified to the standards your project specifies. Full documentation available on request — datasheets, test reports, declarations of conformity.</p>
-        </div>
-        <div class="fade-up fade-up-2">
-          <img class="hero-img" src="/assets/ppt-images/slide-22-1.jpg" alt="Siechem approvals and certifications — ISO, UL, TUV, DGQA, RDSO and more" />
-        </div>
+      <div class="ce-intro">
+        <div class="eyebrow">Compliance &amp; Quality</div>
+        <h1>Certified by the <em>People</em><br>Who Set the Bar.</h1>
+        <p>Every product line is third-party tested and certified to the standards your project specifies. Full documentation available on request — datasheets, test reports, declarations of conformity.</p>
       </div>
     </div>
   </section>
 
-  <!-- Certification grid -->
-  <section class="section">
+  <section class="ce-strip">
     <div class="container">
-      <div class="section-head">
-        <p class="section-eyebrow">Active Certifications</p>
-        <h2 class="section-title">Quality Management &amp; Product Approvals</h2>
-      </div>
+      <div class="ce-stats"><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="11"/><path d="M18 30l-3 12 9-5 9 5-3-12"/><path d="M19 20l4 4 7-8"/></svg><div><b>23</b><span>Active certifications</span></div></div><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v11c0 10-7 17-16 21C15 39 8 32 8 22V11z"/><path d="M17 24l5 5 9-10"/></svg><div><b>46</b><span>Approvals &amp; licences</span></div></div><div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></svg><div><b>4</b><span>ISO management standards</span></div></div><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/></svg><div><b>1 day</b><span>Document turnaround</span></div></div></div>
+    </div>
+  </section>
 
-      <div class="approvals-grid">
-        <div class="approval-logo"><img src="/assets/partners/cer-1.png" alt="Certification 1" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/certificate-2.png" alt="Certification 2" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-3.png" alt="Certification 3" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-4.png" alt="Certification 4" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-5.png" alt="Certification 5" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-6.png" alt="Certification 6" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-7.png" alt="Certification 7" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/Group-42.png" alt="Certification Group" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/Group-41-1.png" alt="Certification Group" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-11.png" alt="Certification 11" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-12.png" alt="Certification 12" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-13.png" alt="Certification 13" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-14.png" alt="Certification 14" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-15.png" alt="Certification 15" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-16.png" alt="Certification 16" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-17.png" alt="Certification 17" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-18.png" alt="Certification 18" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-19.png" alt="Certification 19" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-20.png" alt="Certification 20" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-21.png" alt="Certification 21" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-22.png" alt="Certification 22" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-23.png" alt="Certification 23" loading="lazy" width="256" height="256"></div>
-        <div class="approval-logo"><img src="/assets/partners/cer-24.png" alt="Certification 24" loading="lazy" width="256" height="256"></div>
+  <section class="ce-sec" id="certifications">
+    <div class="container">
+      <div class="ce-head"><div>
+        <div class="ce-kicker">Active Certifications</div>
+        <h2>Quality Management &amp; Product Approvals</h2>
+      </div></div>
+      <div class="ce-chips" role="group" aria-label="Filter certifications"><button type="button" aria-pressed="true" data-f="all">All<small>23</small></button><button type="button" aria-pressed="false" data-f="mgmt">Management systems<small>7</small></button><button type="button" aria-pressed="false" data-f="prod">Product approvals<small>7</small></button><button type="button" aria-pressed="false" data-f="lab">Laboratory<small>4</small></button><button type="button" aria-pressed="false" data-f="class">Rail & marine<small>5</small></button></div>
+      <div class="ce-seals" id="ceSeals">
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/cer-1.png" alt="ISO 9001 certification" loading="lazy" decoding="async" width="256" height="256"><span>ISO 9001</span></div>
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/cer-3.png" alt="ISO 14001 certification" loading="lazy" decoding="async" width="256" height="256"><span>ISO 14001</span></div>
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/cer-4.png" alt="ISO 45001 certification" loading="lazy" decoding="async" width="256" height="256"><span>ISO 45001</span></div>
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/cer-6.png" alt="ISO 27001 certification" loading="lazy" decoding="async" width="256" height="256"><span>ISO 27001</span></div>
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/certificate-2.png" alt="IATF 16949:2016 certification" loading="lazy" decoding="async" width="256" height="256"><span>IATF 16949:2016</span></div>
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/cer-5.png" alt="AS 9100D certification" loading="lazy" decoding="async" width="256" height="256"><span>AS 9100D</span></div>
+        <div class="ce-seal" data-cat="mgmt"><img src="/assets/partners/cer-7.png" alt="IRIS Certification certification" loading="lazy" decoding="async" width="256" height="256"><span>IRIS Certification</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-13.png" alt="CE certification" loading="lazy" decoding="async" width="256" height="256"><span>CE</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-14.png" alt="REACH compliant certification" loading="lazy" decoding="async" width="256" height="256"><span>REACH compliant</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-15.png" alt="RoHS compliant certification" loading="lazy" decoding="async" width="256" height="256"><span>RoHS compliant</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-16.png" alt="UL certification" loading="lazy" decoding="async" width="256" height="256"><span>UL</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-17.png" alt="BASEC certification" loading="lazy" decoding="async" width="256" height="256"><span>BASEC</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-18.png" alt="TÜV certification" loading="lazy" decoding="async" width="256" height="256"><span>TÜV</span></div>
+        <div class="ce-seal" data-cat="prod"><img src="/assets/partners/cer-24.png" alt="EcoVadis certification" loading="lazy" decoding="async" width="256" height="256"><span>EcoVadis</span></div>
+        <div class="ce-seal" data-cat="lab"><img src="/assets/partners/Group-42.png" alt="NABL · ILAC-MRA certification" loading="lazy" decoding="async" width="256" height="256"><span>NABL · ILAC-MRA</span></div>
+        <div class="ce-seal" data-cat="lab"><img src="/assets/partners/Group-41-1.png" alt="IAS · ILAC-MRA certification" loading="lazy" decoding="async" width="256" height="256"><span>IAS · ILAC-MRA</span></div>
+        <div class="ce-seal" data-cat="lab"><img src="/assets/partners/cer-11.png" alt="ARAI certification" loading="lazy" decoding="async" width="256" height="256"><span>ARAI</span></div>
+        <div class="ce-seal" data-cat="lab"><img src="/assets/partners/cer-12.png" alt="LABCO certification" loading="lazy" decoding="async" width="256" height="256"><span>LABCO</span></div>
+        <div class="ce-seal" data-cat="class"><img src="/assets/partners/cer-19.png" alt="Lloyd’s Register Foundation certification" loading="lazy" decoding="async" width="256" height="256"><span>Lloyd’s Register Foundation</span></div>
+        <div class="ce-seal" data-cat="class"><img src="/assets/partners/cer-20.png" alt="Indian Register of Shipping certification" loading="lazy" decoding="async" width="256" height="256"><span>Indian Register of Shipping</span></div>
+        <div class="ce-seal" data-cat="class"><img src="/assets/partners/cer-21.png" alt="ABS certification" loading="lazy" decoding="async" width="256" height="256"><span>ABS</span></div>
+        <div class="ce-seal" data-cat="class"><img src="/assets/partners/cer-22.png" alt="RDSO certification" loading="lazy" decoding="async" width="256" height="256"><span>RDSO</span></div>
+        <div class="ce-seal" data-cat="class"><img src="/assets/partners/cer-23.png" alt="SGS certification" loading="lazy" decoding="async" width="256" height="256"><span>SGS</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Approvals & Licenses -->
-  <section class="section section-divider">
+  <section class="ce-sec soft" id="approvals">
     <div class="container">
-      <div class="section-head">
-        <p class="section-eyebrow">Approvals &amp; Licenses</p>
-        <h2 class="section-title">Approved by the Industry's Best</h2>
-        <p class="section-sub">Siechem products are qualified, tested, and approved by leading OEMs, defence organisations, railways, and standards bodies worldwide.</p>
-      </div>
-
-      <div class="approvals-grid">
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/UL-.jpg" alt="UL" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/UL_1.jpg" alt="UL Listed" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/CSA.jpg" alt="CSA" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/ISI.jpg" alt="ISI" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/IEC.jpg" alt="IEC" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/sgs.jpg" alt="SGS" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/cpri.jpg" alt="CPRI" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/ERDA.jpg" alt="ERDA" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/DSIR.jpg" alt="DSIR" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/labco.jpg" alt="Labco" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/DGQA.jpg" alt="DGQA" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/NAVEY.jpg" alt="Indian Navy" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/HAL.jpg" alt="HAL" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/IAI.jpg" alt="IAI" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/AERB.jpg" alt="AERB" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Abs.jpg" alt="ABS" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/IR-Class.jpg" alt="IR Class" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/IRS-.jpg" alt="IRS" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/CRRC.jpg" alt="CRRC" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Alstom.jpg" alt="Alstom" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/BOMBARDIER.jpg" alt="Bombardier" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/dmde.jpg" alt="DMDE" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/ARAI.jpg" alt="ARAI" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Maruti.jpg" alt="Maruti" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Maruti_Suzuki-1-1.jpg" alt="Maruti Suzuki" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/TATA.jpg" alt="Tata" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Hyundai.jpg" alt="Hyundai" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Ashok-leyland.jpg" alt="Ashok Leyland" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Renault-Nissian.jpg" alt="Renault Nissan" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/TVS.jpg" alt="TVS" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/2.ford-2.jpg" alt="Ford" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Daimalar.jpg" alt="Daimler" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Aptive.jpg" alt="Aptiv" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/6.yazaki.jpg" alt="Yazaki" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Motherson.jpg" alt="Motherson" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/7.ABB-1.jpg" alt="ABB" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/siemens.jpg" alt="Siemens" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/TE.jpg" alt="TE Connectivity" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Harting.jpg" alt="Harting" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/volvo.jpg" alt="Volvo" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Cat.jpg" alt="Caterpillar" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/cummins.jpg" alt="Cummins" width="157" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/NTPC.jpg" alt="NTPC" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/BSNL.jpg" alt="BSNL" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/Bharateletronics.jpg" alt="Bharat Electronics" width="155" height="99" /></div>
-        <div class="approval-logo"><img loading="lazy" src="/assets/partners/26customers-123.jpg" alt="Customers" width="157" height="99" /></div>
+      <div class="ce-head"><div>
+        <div class="ce-kicker">Approvals &amp; Licenses</div>
+        <h2>Approved by the Industry's Best</h2>
+        <p>Siechem products are qualified, tested, and approved by leading OEMs, defence organisations, railways, and standards bodies worldwide.</p>
+      </div></div>
+      <div class="ce-chips" role="group" aria-label="Filter approvals"><button type="button" aria-pressed="true" data-f="all">All<small>46</small></button><button type="button" aria-pressed="false" data-f="std">Standards & labs<small>11</small></button><button type="button" aria-pressed="false" data-f="def">Defence & aerospace<small>7</small></button><button type="button" aria-pressed="false" data-f="rail">Rail & marine<small>6</small></button><button type="button" aria-pressed="false" data-f="auto">Automotive<small>12</small></button><button type="button" aria-pressed="false" data-f="ind">Industrial & power<small>9</small></button></div>
+      <p class="ce-count" id="ceCount" aria-live="polite">Showing 46 approvals</p>
+      <div class="ce-logos" id="ceLogos">
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/UL-.jpg" alt="UL" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/UL_1.jpg" alt="UL Listed" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/CSA.jpg" alt="CSA" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/ISI.jpg" alt="ISI" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/IEC.jpg" alt="IEC" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/sgs.jpg" alt="SGS" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/cpri.jpg" alt="CPRI" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/ERDA.jpg" alt="ERDA" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/DSIR.jpg" alt="DSIR" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/labco.jpg" alt="Labco" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="std"><img src="/assets/partners/ARAI.jpg" alt="ARAI" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/DGQA.jpg" alt="DGQA" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/NAVEY.jpg" alt="Indian Navy" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/HAL.jpg" alt="HAL" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/IAI.jpg" alt="IAI" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/AERB.jpg" alt="AERB" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/dmde.jpg" alt="DMDE" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="def"><img src="/assets/partners/Bharateletronics.jpg" alt="Bharat Electronics" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="rail"><img src="/assets/partners/Abs.jpg" alt="ABS" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="rail"><img src="/assets/partners/IR-Class.jpg" alt="IR Class" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="rail"><img src="/assets/partners/IRS-.jpg" alt="IRS" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="rail"><img src="/assets/partners/CRRC.jpg" alt="CRRC" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="rail"><img src="/assets/partners/Alstom.jpg" alt="Alstom" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="rail"><img src="/assets/partners/BOMBARDIER.jpg" alt="Bombardier" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Maruti.jpg" alt="Maruti" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Maruti_Suzuki-1-1.jpg" alt="Maruti Suzuki" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/TATA.jpg" alt="Tata" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Hyundai.jpg" alt="Hyundai" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Ashok-leyland.jpg" alt="Ashok Leyland" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Renault-Nissian.jpg" alt="Renault Nissan" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/TVS.jpg" alt="TVS" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/2.ford-2.jpg" alt="Ford" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Daimalar.jpg" alt="Daimler" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Aptive.jpg" alt="Aptiv" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/6.yazaki.jpg" alt="Yazaki" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="auto"><img src="/assets/partners/Motherson.jpg" alt="Motherson" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/7.ABB-1.jpg" alt="ABB" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/siemens.jpg" alt="Siemens" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/TE.jpg" alt="TE Connectivity" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/Harting.jpg" alt="Harting" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/volvo.jpg" alt="Volvo" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/Cat.jpg" alt="Caterpillar" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/cummins.jpg" alt="Cummins" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/NTPC.jpg" alt="NTPC" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="ind"><img src="/assets/partners/BSNL.jpg" alt="BSNL" loading="lazy" decoding="async" width="157" height="99"></div>
+        <div class="ce-logo" data-cat="more"><img src="/assets/partners/26customers-123.jpg" alt="Customers" loading="lazy" decoding="async" width="157" height="99"></div>
       </div>
     </div>
   </section>
 
-  <!-- Compliance band -->
-  <section class="section section-divider">
+  <section class="ce-sec">
     <div class="container">
-      <div class="compliance-band">
+      <div class="ce-cta">
         <div>
-          <h3 style="font-size:var(--fs-h2); font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:10px;">Need a document?</h3>
-          <p style="color:var(--text-muted);">All certificates, declarations, test reports and type-approval documents are available on request — usually within one business day.</p>
+          <h3>Need a document?</h3>
+          <p>All certificates, declarations, test reports and type-approval documents are available on request — usually within one business day.</p>
         </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end;">
+        <div>
           <a href="/company/contact" class="btn btn-primary">Request Documents
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 3l4 4-4 4" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>
           </a>
@@ -457,6 +349,23 @@
       </div>
     </div>
   </section>
+
+  <script>
+  (function(){
+    function wire(box,items,count,noun){
+      var chips=box.querySelectorAll('[data-f]');
+      chips.forEach(function(b){b.addEventListener('click',function(){
+        var f=b.getAttribute('data-f'),n=0;
+        chips.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        items.forEach(function(it){var show=f==='all'||it.getAttribute('data-cat')===f;it.hidden=!show;if(show)n++;});
+        if(count)count.textContent='Showing '+n+' '+noun;
+      });});
+    }
+    var chipBoxes=document.querySelectorAll('.ce-chips');
+    wire(chipBoxes[0],document.querySelectorAll('#ceSeals .ce-seal'),null,'');
+    wire(chipBoxes[1],document.querySelectorAll('#ceLogos .ce-logo'),document.getElementById('ceCount'),'approvals');
+  })();
+  </script>
 
   <footer class="footer">
     <div class="container">
