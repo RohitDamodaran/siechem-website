@@ -1,45 +1,17 @@
-<!--
+﻿<!--
   FILE: /company/catalogues
 
   PURPOSE:
-    Technical literature download hub. Lists every Siechem product catalogue as a
-    visual card (dark mock-cover design), plus an Engineering Toolkit section of
-    application notes, white papers, and reference tables. The cards don't have
-    real PDF links yet — they link to /company/contact so sales can send the right
-    document to the right person (prevents outdated versions from circulating).
+    Technical library: every Siechem product catalogue, opened as a PDF in
+    /catalogues/catalogue-view.
 
-  PAGE SECTIONS (in order):
-    1. Nav + breadcrumb      — "Home → Catalogues"
-    2. Page hero             — "Every Spec. Every Diagram. One Library." + R&D image
-    3. Filter bar            — "By Segment" / "By Standard" toggle (same pattern as
-                                /products/products) — segment shows cat-card covers,
-                                standard shows standard pills
-    4. Catalogue grid        — each card is a .cat-card with:
-                                  • .cat-cover  — dark mock book-cover (3:4 ratio on
-                                    desktop, 2:3 on mobile) with product name, standard
-                                    codes, and "PDF · On Request" label
-                                  No .cat-meta "Technical Catalogue / Contact to download"
-                                  bar — removed at user request (it was redundant and
-                                  cluttered mobile view).
-    5. Engineering Toolkit   — 9 cards for application notes: Cable Selection Guide,
-                                Installation Procedures, Color Code Reference, Derating
-                                Factor Tables, E-Beam white paper, Accelerated Ageing WP,
-                                Packaging & Drum Sizes, NFPA Reference, 3D CAD Models.
-    6. Newsletter band       — email signup for catalogue update notifications.
+  PAGE SECTIONS:
+    Hero (search, popular terms, featured covers) and stats strip (counts typed
+    by hand) -> #library (By Segment / By Standard) -> toolkit links -> email
+    updates band.
 
-  MOBILE RESPONSIVENESS:
-    - < 600px  → 2-column grid (col=2, gap=12px, card aspect 2:3, smaller fonts)
-    - 601-900px → 3-column grid
-    - > 900px  → 4-column grid (.grid-4 from theme.css)
-
-  JS LOGIC (inline <script>):
-    ALL_SEGS array (40 product families) and STANDARDS array (44 standard codes)
-    are defined as JS data. innerHTML is used to render both grids from these arrays.
-    This means adding a new product = add one line to ALL_SEGS, no HTML editing needed.
-    The filter-bar click handler shows/hides #view-segment vs #view-standard.
-
-  SHARED DEPENDENCIES:
-    - theme.css, animations.js, nav-mobile.js
+  Behaviour and catalogue data: /assets/catalogues/catalogues.js
+  Styles: /assets/catalogues/catalogues.css
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -61,157 +33,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.siechem.in/company/catalogues">
   <link rel="stylesheet" href="/theme.css">
-  <style>
-    .cat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      overflow: hidden;
-      transition: all 0.18s;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-    }
-    .cat-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); border-color: var(--border-strong);}
-
-    .cat-cover {
-      aspect-ratio: 3 / 4;
-      background: #141926;
-      position: relative;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-    }
-    .cat-cover::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 6px;
-      background: var(--accent);
-    }
-    .cat-cover .siechem-mark {
-      display: flex; align-items: center; gap: 8px;
-      font-family: var(--mono);
-      font-size: var(--fs-xs);
-      letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.55);
-      font-weight: 600;
-    }
-    .cat-cover .siechem-mark .logo-square {
-      width: 22px; height: 22px;
-      border-radius:0;
-      background: #E00000;
-    }
-    .cat-cover .cat-title {
-      font-size: var(--fs-h2);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: #fff;
-    }
-    .cat-cover .cat-sub {
-      font-family: var(--mono);
-      font-size: var(--fs-xs);
-      color: var(--accent-2);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-top: 8px;
-    }
-    .cat-cover .pages-count {
-      align-self: flex-end;
-      font-family: var(--mono);
-      font-size: var(--fs-xs);
-      color: rgba(255,255,255,0.4);
-    }
-
-    .cat-meta {
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .cat-meta .info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .cat-meta .info-size { font-family: var(--mono); font-size: var(--fs-xs); color: var(--text-faint); }
-    .cat-meta .info-ver { font-family: var(--mono); font-size: var(--fs-xs); color: var(--text-dim); }
-    .cat-dl {
-      width: 36px; height: 36px;
-      border-radius:0;
-      background: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      flex-shrink: 0;
-      transition: background 0.15s;
-    }
-    .cat-card:hover .cat-dl {background: var(--accent-light);}
-
-    /* Mobile grid overrides */
-    @media (max-width: 600px) {
-      #allSegGrid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 12px !important;
-      }
-      .cat-cover {
-        padding: 14px;
-        aspect-ratio: 2 / 3;
-      }
-      .cat-cover .cat-title {
-        font-size: var(--fs-base);
-        margin-top: 36px !important;
-      }
-      .cat-cover .cat-sub {
-        font-size: var(--fs-xs);
-      }
-      .cat-cover .siechem-mark {
-        font-size: var(--fs-xs);
-      }
-      .cat-cover .pages-count {
-        font-size: var(--fs-xs);
-      }
-    }
-    @media (min-width: 601px) and (max-width: 900px) {
-      #allSegGrid {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 16px !important;
-      }
-    }
-
-    .toolkit-link {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius:0;
-      transition: all 0.15s;
-    }
-    .toolkit-link:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
-    .toolkit-link .ki {
-      width: 36px; height: 36px;
-      border-radius:0;
-      background: rgba(224,0,0,0.1);
-      border: 1px solid var(--accent-border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--accent-2);
-      flex-shrink: 0;
-    }
-    .toolkit-link .text { flex: 1; }
-    .toolkit-link h4 { font-size: 14px; font-weight: 700; }
-    .toolkit-link p { font-size: 12px; color: var(--text-faint); font-family: var(--mono); }
-  </style>
-  <style>
-    /* .page-hero's border-bottom is a global theme.css rule (used sitewide),
-       so it's overridden per-page here rather than removed globally --
-       this page's hero divider looked stray once the hero content and the
-       page content below it no longer share the same left edge. */
-    .page-hero { border-bottom: none; }
-  </style>
+  <link rel="stylesheet" href="/assets/catalogues/catalogues.css">
   <meta name="twitter:image" content="https://www.siechem.in/assets/og-home.jpg">
   <script type="application/ld+json">
   {
@@ -385,99 +207,71 @@
     </div>
   </div>
 
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><span>Catalogues</span></div>
-      <div class="page-hero-content">
-        <div class="fade-up">
-          <div class="eyebrow">Downloads</div>
-          <h1 class="page-title">Every Spec. Every <em>Diagram.</em> One Library.</h1>
-          <p class="page-lede">Complete catalogues for every product segment. Datasheets, technical drawings, dimensional tables, test reports, certifications and CAD models. All up-to-date, all free to download.</p>
-        </div>
-        <div class="fade-up fade-up-2">
-          <img class="hero-img" src="/assets/ppt-images/slide-14-1.jpg" alt="Siechem in-house R&D — cable cross-section engineering and development" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <main class="ct">
+<section class="page-hero ct-hero">
+<div class="container"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><span>Catalogues</span></div>
 
-  <!-- Catalogues browser -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="section-eyebrow">Product Catalogues</p>
-        <h2 class="section-title">Browse All Catalogues</h2>
-        <p class="section-sub">Technical catalogues for every product segment and standard. Contact us to request a specific PDF.</p>
-      </div>
-      <div class="filter-bar">
-        <button class="active" data-view="segment">By Segment</button>
-        <button data-view="standard">By Standard</button>
-      </div>
-      <div id="view-segment">
-        <div class="grid grid-4" style="gap:20px;" id="allSegGrid"></div>
-      </div>
-      <div id="view-standard" style="display:none;">
-        <div class="grid grid-auto" style="gap:12px;" id="allStdGrid"></div>
-      </div>
-    </div>
-  </section>
+<section class="lead"><div class="copy"><div class="eyebrow">Technical library</div><h1>Cable <span>catalogues</span></h1><p>Find cable specifications, construction drawings and dimensions across 28 Siechem catalogues.</p>
 
-  <!-- Toolkit -->
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-head">
-        <p class="section-eyebrow">Engineering Toolkit</p>
-        <h2 class="section-title">Application Notes &amp; Tools</h2>
-        <p class="section-sub">Selection guides, installation procedures, white papers and reference data — everything you need to spec, install and maintain Siechem cables.</p>
-      </div>
-      <div class="grid grid-3">
-        <a href="/tech-support/tech-support" class="toolkit-link">
-          <div class="text"><h4>Cable Selection Guide</h4><p>Interactive selection tools &amp; calculators</p></div>
-        </a>
-        <a href="/tech-support/ts-cable-installation" class="toolkit-link">
-          <div class="text"><h4>Installation Procedures</h4><p>Handling, bending radius &amp; pulling limits</p></div>
-        </a>
-        <a href="/tech-support/ts-color-code" class="toolkit-link">
-          <div class="text"><h4>Color Code Reference</h4><p>Core identification &amp; colour standards</p></div>
-        </a>
-        <a href="/tech-support/ts-derating-factors" class="toolkit-link">
-          <div class="text"><h4>Derating Factor Tables</h4><p>Ambient, grouping &amp; installation factors</p></div>
-        </a>
-        <a href="/tech-support/ts-wp-ebeam" class="toolkit-link">
-          <div class="text"><h4>WP — E-Beam Crosslinking</h4><p>White paper · EBXL process</p></div>
-        </a>
-        <a href="/tech-support/ts-wp-ageing" class="toolkit-link">
-          <div class="text"><h4>WP — Accelerated Ageing</h4><p>White paper · thermal endurance</p></div>
-        </a>
-        <a href="/tech-support/ts-packaging" class="toolkit-link">
-          <div class="text"><h4>Packaging &amp; Drum Sizes</h4><p>Drum dimensions &amp; standard lengths</p></div>
-        </a>
-        <a href="/tech-support/ts-nfpa" class="toolkit-link">
-          <div class="text"><h4>NFPA Safety Reference</h4><p>Fire safety codes &amp; cable classes</p></div>
-        </a>
-        <a href="/company/contact" class="toolkit-link">
-          <div class="text"><h4>3D CAD Models (STEP)</h4><p>Available on request — contact us</p></div>
-        </a>
-      </div>
-    </div>
-  </section>
+<form class="finder" role="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input type="search" id="q" placeholder="Search by cable or standard" aria-label="Search catalogues and standards"><button class="primary">Search</button></form>
+<div class="quick">Popular <button>Solar</button><button>Automotive</button><button>Marine</button><button>Railway</button></div></div>
 
-  <!-- Newsletter / get latest -->
-  <section class="section">
-    <div class="container">
-      <div style="padding:clamp(24px,4vw,40px); background:var(--bg-card); border:1px solid var(--border); border-radius:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:32px; align-items:center;">
-        <div>
-          <div class="eyebrow" style="margin-bottom:14px;">Stay Updated</div>
-          <h3 style="font-size:24px; font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:10px;">New Editions, New Standards</h3>
-          <p style="color:var(--text-muted); font-size:14.5px;">Get notified when we release updated catalogues, new product lines, or revised compliance documents. Engineer-targeted, low volume, easy unsubscribe.</p>
-        </div>
-        <form style="display:flex; gap:10px; flex-direction:column;">
-          <input class="input" type="email" placeholder="you@company.com aria-label="Email address" />
-          <button type="button" class="btn btn-primary" style="justify-content:center;">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
+<div class="stage" aria-label="Featured catalogues"><div class="shelf"></div><div class="controls"><button aria-label="Previous featured catalogue" id="prev">←</button><a id="feature" aria-live="polite" target="_blank" rel="noopener"></a><button id="next" aria-label="Next featured catalogue">→</button></div></div>
+</section>
+
+<section class="catalog-stats" aria-label="Catalogue library at a glance"><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11Q13 6 3 8v24q10-2 17 3 7-5 17-3V8q-10-2-17 3v24M8 14l7 1m-7 5 7 1m10-6 7-1m-7 7 7-1"/></svg><dl><dt>Product catalogues</dt><dd>28</dd></dl></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34V16l10 6V13l10 7V7h6l2 15h4v12zM9 28h4m5 0h4m5 0h4"/></svg><dl><dt>Industry segments</dt><dd>9</dd></dl></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 6v10q0 12-15 18Q5 31 5 19V9zM13 20l5 5 10-11"/></svg><dl><dt>Standards indexed</dt><dd>45</dd></dl></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 3h18l6 6v23H11zM28 3v7h7M5 9v28h24M17 15h12m-12 6h12m-12 6h8"/></svg><dl><dt>Catalogue pages</dt><dd>1,511</dd></dl></div></section>
+</div></section>
+
+
+<section id="library"><div class="container">
+
+<div class="catalog-head"><div>Product Catalogues</div><h2>Browse All Catalogues</h2>
+<p>Technical catalogues for every product segment and standard. <a href="/company/contact">Contact us</a> to request a specific PDF.</p></div>
+
+<div class="types"><button>By Segment</button><button>By Standard</button></div>
+<div id="status" hidden aria-live="polite"></div><div id="results" class="tiles">
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=aero-44"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/aero-44.webp') center/cover"><div><div class="cat-title">AERO 44 Aerospace Cables</div><div class="cat-sub">MIL-DTL-16878 · AS22759</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=aero-55"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/aero-55.webp') center/cover"><div><div class="cat-title">AERO 55 Aerospace Cables</div><div class="cat-sub">MIL-DTL-16878 · AS22759</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=ul-appliance"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/ul-appliance.webp') center/cover"><div><div class="cat-title">Appliance Wires &amp; Cables</div><div class="cat-sub">UL 758 · IS 694</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=automotive"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/automotive.webp') center/cover"><div><div class="cat-title">Automotive Cables</div><div class="cat-sub">JASO D611 · ISO 6722 · LV216</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=battery"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/battery.webp') center/cover"><div><div class="cat-title">Battery Cables</div><div class="cat-sub">UL 1283 · SAE J1127</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=antenna"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/antenna.webp') center/cover"><div><div class="cat-title">Coaxial Cables</div><div class="cat-sub">RG Series · MIL-C-17 · IEC 61196</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=is1554-control"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/is1554-control.webp') center/cover"><div><div class="cat-title">Control &amp; Switchboard Cables</div><div class="cat-sub">BS 6231 · IS 1554</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=fire-resistant"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/fire-resistant.webp') center/cover"><div><div class="cat-title">Fire Resistant Cables</div><div class="cat-sub">BS 6387 · IEC 60331</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=sflex"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/sflex.webp') center/cover"><div><div class="cat-title">Flexible Cables</div><div class="cat-sub">IEC 60245 · IS 9968</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=sietherm-155"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/sietherm-155.webp') center/cover"><div><div class="cat-title">High Temperature Cables</div><div class="cat-sub">PW 125 · Sietherm 155 · Fluoro 200</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=irrigation-comm"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/irrigation-comm.webp') center/cover"><div><div class="cat-title">Irrigation Communication Cables</div><div class="cat-sub">Custom · IEC 60332</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=marine"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/marine.webp') center/cover"><div><div class="cat-title">Marine, Shipboard &amp; Boat Cables</div><div class="cat-sub">IEC 60092 · NEK 606 · Lloyd&#x27;s</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=nuclear"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/nuclear.webp') center/cover"><div><div class="cat-title">Nuclear Cables</div><div class="cat-sub">IEEE 383 · IS 16504</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=is7098-power"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/is7098-power.webp') center/cover"><div><div class="cat-title">Power Cables</div><div class="cat-sub">IEC 60502 · IS 7098</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=pw-125"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/pw-125.webp') center/cover"><div><div class="cat-title">PW 125 Wires — High Rise</div><div class="cat-sub">Sietherm 125</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=indian-railway"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/indian-railway.webp') center/cover"><div><div class="cat-title">Railway Quad &amp; Signalling Cables</div><div class="cat-sub">IRS S-23 · RDSO</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=rolling-stock"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/rolling-stock.webp') center/cover"><div><div class="cat-title">Rolling Stock Cables</div><div class="cat-sub">EN 50264 · EN 50306</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=rubber"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/rubber.webp') center/cover"><div><div class="cat-title">Rubber Cables</div><div class="cat-sub">IS 9968 · IEC 60245</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=silicone"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/silicone.webp') center/cover"><div><div class="cat-title">Silicone Cables</div><div class="cat-sub">VDE 0250 · BS 7919</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=solar"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/solar.webp') center/cover"><div><div class="cat-title">Solar Cables</div><div class="cat-sub">TUV 2PfG 1169 · EN 50618</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=welding"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/welding.webp') center/cover"><div><div class="cat-title">Welding Cables</div><div class="cat-sub">IEC 60245-6 · IS 9857</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=wind"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/wind.webp') center/cover"><div><div class="cat-title">Wind Energy Cables</div><div class="cat-sub">DNV-GL · IEC 60228</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=ev"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/ev.webp') center/cover"><div><div class="cat-title">EV &amp; Charging Cables</div><div class="cat-sub">LV 216 · EBXL 150°C · 1000V AC</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=emd-locomotive"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/emd-locomotive.webp') center/cover"><div><div class="cat-title">Diesel Locomotive Cables (EMD)</div><div class="cat-sub">EMD/EL/PT/505 · ATC 125°C</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=bs5467-power"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/bs5467-power.webp') center/cover"><div><div class="cat-title">BS 5467 Power Cables</div><div class="cat-sub">BS 5467 · 600/1000V · XLPE</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=conduits"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/conduits.webp') center/cover"><div><div class="cat-title">Cable Conduits &amp; Fittings</div><div class="cat-sub">RDSO/PE/SPEC/0138</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=sietherm-125"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/sietherm-125.webp') center/cover"><div><div class="cat-title">Sietherm 125 Wires</div><div class="cat-sub">EBXL 125°C · Single &amp; Multicore</div></div><div class="pages-count">View PDF →</div></div></a>
+<a class="cat-card" target="_blank" rel="noopener" href="/catalogues/catalogue-view?f=fluoroelastomer"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('/assets/catalogues/fluoroelastomer.webp') center/cover"><div><div class="cat-title">Fluoroelastomer Cables</div><div class="cat-sub">200°C · Diesel Locomotive</div></div><div class="pages-count">View PDF →</div></div></a>
+</div></div></section>
+
+<section class="container extra"><div class="over">Engineering toolkit</div><h2>Application notes &amp; tools</h2>
+<div class="resources">
+<a href="/tech-support/tech-support"><span><strong>Cable Selection Guide</strong><small>Interactive selection tools &amp; calculators</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-cable-installation"><span><strong>Installation Procedures</strong><small>Handling, bending radius &amp; pulling limits</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-color-code"><span><strong>Color Code Reference</strong><small>Core identification &amp; colour standards</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-derating-factors"><span><strong>Derating Factor Tables</strong><small>Ambient, grouping &amp; installation factors</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-wp-ebeam"><span><strong>WP — E-Beam Crosslinking</strong><small>White paper · EBXL process</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-wp-ageing"><span><strong>WP — Accelerated Ageing</strong><small>White paper · thermal endurance</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-packaging"><span><strong>Packaging &amp; Drum Sizes</strong><small>Drum dimensions &amp; standard lengths</small></span><span aria-hidden="true">→</span></a>
+<a href="/tech-support/ts-nfpa"><span><strong>NFPA Safety Reference</strong><small>Fire safety codes &amp; cable classes</small></span><span aria-hidden="true">→</span></a><a href="/company/contact"><span><strong>3D CAD Models (STEP)</strong><small>Available on request — contact us</small></span><span aria-hidden="true">→</span></a></div>
+<div class="subscribe"><div><h3>Catalogue updates</h3><p>Request email updates about new editions, products and standards.</p></div><a class="primary" href="mailto:sales@siechem.com?subject=Catalogue%20updates&amp;body=Please%20subscribe%20me%20to%20Siechem%20catalogue%20updates.">Subscribe by email →</a></div></section>
+  </main>
 
   <footer class="footer">
     <div class="container">
@@ -493,122 +287,6 @@
   </footer>
 
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js" defer></script>
-  <script>
-    const GD = id => `/assets/cable-images/${id}.webp`;
-    // Catalogue cards open the full source PDF (/catalogues/catalogue-view)
-    // instead of the Products variant-browser -- "Catalogues" and "Products"
-    // are two different jobs (read the original document vs. browse/filter
-    // part numbers), so they no longer funnel into the same page.
-    const CV = id => `/catalogues/catalogue-view?f=${id}`;
-    const ALL_SEGS = [
-      { name: "AERO 44 Aerospace Cables",           std: "MIL-DTL-16878 · AS22759",           url: CV("aero-44"),       img: GD("1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO") },
-      { name: "AERO 55 Aerospace Cables",           std: "MIL-DTL-16878 · AS22759",           url: CV("aero-55"),       img: GD("1dfMnS6PZVCBaHWZ-8AV5Ugx6lKDPvWAO") },
-      { name: "Appliance Wires &amp; Cables",        std: "UL 758 · IS 694", url: CV("ul-appliance"),                                                     img: GD("1xguTBAXPBU6N1ShHehZ3yHVY4mg7bK4Y") },
-      { name: "Automotive Cables",                   std: "JASO D611 · ISO 6722 · LV216",       url: CV("automotive"),   img: GD("1YcTrAW5QxLtbBdhjuwScwH7SX67Nw79n") },
-      { name: "Battery Cables",                      std: "UL 1283 · SAE J1127", url: CV("battery"),                                                 img: GD("1GLkmZige7CATzMa-jiiphOtQu0SlhJDU") },
-      { name: "Coaxial Cables",                      std: "RG Series · MIL-C-17 · IEC 61196", url: CV("antenna"),                                    img: GD("1ivlQPQ_uXknxhMy12Y152zVNCSxFvct-") },
-      { name: "Control &amp; Switchboard Cables",    std: "BS 6231 · IS 1554", url: CV("is1554-control"),                                                   img: GD("1dputTfg7BwkuujRqAUMFTQHw-35VV9Pi") },
-      { name: "Fire Resistant Cables",               std: "BS 6387 · IEC 60331", url: CV("fire-resistant"),                                                 img: GD("1Mm2yJQBJu0xCvbeiG3W3sFgYudtiGW89") },
-      { name: "Flexible Cables",                     std: "IEC 60245 · IS 9968", url: CV("sflex"),                                                 img: GD("1XGt-nXIuzpFLyQVo778yB3yw29D-lD2x") },
-      { name: "High Temperature Cables",             std: "PW 125 · Sietherm 155 · Fluoro 200", url: CV("sietherm-155"),                                  img: GD("17g0F4km0FmzAFO5ga0ArTWMoQSzdk1J5") },
-      { name: "Irrigation Communication Cables",     std: "Custom · IEC 60332", url: CV("irrigation-comm"),                                                  img: GD("1A3HQwZZaOwzRmV7RjA1XdFrhEaWoVjt9") },
-      { name: "Marine, Shipboard &amp; Boat Cables", std: "IEC 60092 · NEK 606 · Lloyd's",       url: CV("marine"), img: GD("1kZJfoHzA5DU94B_biqFL_utRDQzHY401") },
-      { name: "Nuclear Cables",                      std: "IEEE 383 · IS 16504", url: CV("nuclear"),                                                 img: GD("1DnnJFWY7wmKIhRJ2Zg2V_Hm2-1rxHmnz") },
-      { name: "Power Cables",                        std: "IEC 60502 · IS 7098", url: CV("is7098-power"),                                                 img: GD("1gLp94H5x5fW1x4FzFUzHVjQbVjvXgPm0") },
-      { name: "PW 125 Wires — High Rise",            std: "Sietherm 125", url: CV("pw-125"),                                                        img: GD("1BftiDl6-vMcBerUhkCrU4JA0QBLQcXvM") },
-      { name: "Railway Quad &amp; Signalling Cables",std: "IRS S-23 · RDSO", url: CV("indian-railway"),                                                     img: GD("1ae6Wq6uQFmKcNz2e5tG2uzrUVTNI-LZN") },
-      { name: "Rolling Stock Cables",                std: "EN 50264 · EN 50306", url: CV("rolling-stock"),                                                 img: GD("1n337Fh4mQvz939KNYsR1HvrjOjo5pKAm") },
-      { name: "Rubber Cables",                       std: "IS 9968 · IEC 60245", url: CV("rubber"),                                                 img: GD("1tgvYsgvugxZtyoYPdL4iYsVo0EhszND-") },
-      { name: "Silicone Cables",                     std: "VDE 0250 · BS 7919", url: CV("silicone"),                                                  img: GD("17g0F4km0FmzAFO5ga0ArTWMoQSzdk1J5") },
-      { name: "Solar Cables",                        std: "TUV 2PfG 1169 · EN 50618", url: CV("solar"),                                            img: GD("1CUFs8DPlcldhRvYle78trTIu-HDoCgya") },
-      { name: "Welding Cables",                      std: "IEC 60245-6 · IS 9857", url: CV("welding"),                                               img: GD("1zApJUtj0n5HxxYUYTgoxVLdAzaI_uDJD") },
-      { name: "Wind Energy Cables",                  std: "DNV-GL · IEC 60228", url: CV("wind"),                                                  img: GD("15L1L1WkHXzl6ao4r6b5V-SEIjDfR6z0O") },
-      { name: "EV &amp; Charging Cables",           std: "LV 216 · EBXL 150°C · 1000V AC",     url: CV("ev"), img: GD("1GLkmZige7CATzMa-jiiphOtQu0SlhJDU") },
-      { name: "Diesel Locomotive Cables (EMD)",     std: "EMD/EL/PT/505 · ATC 125°C",          url: CV("emd-locomotive"), img: GD("1n337Fh4mQvz939KNYsR1HvrjOjo5pKAm") },
-      { name: "BS 5467 Power Cables",               std: "BS 5467 · 600/1000V · XLPE",         url: CV("bs5467-power"), img: GD("1gLp94H5x5fW1x4FzFUzHVjQbVjvXgPm0") },
-      { name: "Cable Conduits &amp; Fittings",      std: "RDSO/PE/SPEC/0138",                  url: CV("conduits"), img: GD("1qxUJf4R3uE-xO609AGXTdlx9qxNhpCE1") },
-      { name: "Sietherm 125 Wires",                 std: "EBXL 125°C · Single & Multicore",    url: CV("sietherm-125"), img: GD("17g0F4km0FmzAFO5ga0ArTWMoQSzdk1J5") },
-      { name: "Fluoroelastomer Cables",             std: "200°C · Diesel Locomotive",          url: CV("fluoroelastomer"), img: GD("1tgvYsgvugxZtyoYPdL4iYsVo0EhszND-") },
-    ];
-
-    const STANDARDS = [
-      { code: "AS/NZS",          desc: "Australian & NZ Standards" },
-      { code: "BS EN",           desc: "British / European" },
-      { code: "BS",              desc: "British Standard" },
-      { code: "CLW",             desc: "Chittaranjan Locomotive Works" },
-      { code: "DEF",             desc: "UK Defence Standard" },
-      { code: "DIN 72551-6",     desc: "German Automotive" },
-      { code: "EDPS 179/304",    desc: "Engineering Spec" },
-      { code: "EED",             desc: "Engineering & Equipment" },
-      { code: "ELRS/SPEC/ELC",   desc: "ELRS / 0019" },
-      { code: "ESF-M1L59-A",     desc: "Ford Engineering Spec" },
-      { code: "GKW",             desc: "Russian Standard" },
-      { code: "GR/CUG-01/03",    desc: "Indian Telecom" },
-      { code: "GS 95007-1",      desc: "BMW Standard" },
-      { code: "GOST",            desc: "Russian Federation Standard" },
-      { code: "IEC 60092",       desc: "Marine & Shipboard" },
-      { code: "IEC 60228",       desc: "Conductor Specification" },
-      { code: "IEC 60245",       desc: "Rubber Insulated Cables" },
-      { code: "IEC 60331",       desc: "Fire Resistance" },
-      { code: "IEC 60502",       desc: "Power Cables up to 30kV" },
-      { code: "IEC 60794",       desc: "Fibre Optic Cables" },
-      { code: "IRS S-23",        desc: "Indian Railways Signal" },
-      { code: "IS 694",          desc: "Indian Standard PVC Cables" },
-      { code: "IS 1554",         desc: "Indian Standard Cables" },
-      { code: "IS 7098",         desc: "XLPE Insulated Cables" },
-      { code: "IS 9938",         desc: "Telecom Cables" },
-      { code: "ISO 6722-1",      desc: "Automotive Road Vehicles" },
-      { code: "JASO D611",       desc: "Japanese Automotive" },
-      { code: "JIS C 3406/3410", desc: "Japanese Industrial" },
-      { code: "LV 216-2",        desc: "Volkswagen Group" },
-      { code: "MIL-DTL-16878",   desc: "US Military Hook-Up Wire" },
-      { code: "MIL-W-22759",     desc: "Aerospace PTFE Wire" },
-      { code: "NEK 606",         desc: "Norwegian Offshore" },
-      { code: "NES",             desc: "UK Naval Engineering" },
-      { code: "PW 125",          desc: "Siechem Proprietary" },
-      { code: "RDSO",            desc: "Research Designs & Standards Org." },
-      { code: "SAE J1128",       desc: "Automotive Low Voltage" },
-      { code: "Sietherm 125",    desc: "Siechem Proprietary" },
-      { code: "Sietherm 155",    desc: "Siechem Proprietary" },
-      { code: "TUV 2PfG 1169",   desc: "Solar Cable" },
-      { code: "UL 44",           desc: "Thermoset-Insulated Wires" },
-      { code: "UL 758",          desc: "Appliance Wiring Material" },
-      { code: "VDE 0250",        desc: "German Cable Standard" },
-      { code: "VG",              desc: "German Military" },
-      { code: "VW 603 06",       desc: "Volkswagen Cable Spec" },
-      { code: "YPES",            desc: "Yellow Polyethylene Spec" },
-    ];
-
-    const dlIcon = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2 V11"/><path d="M4 8 L8 12 L12 8"/><path d="M2 14 H14"/></svg>`;
-
-    document.getElementById('allSegGrid').innerHTML = ALL_SEGS.map(seg => `
-      <a href="${seg.url || '/company/contact'}" class="cat-card">
-        <div class="cat-cover" ${seg.img ? `style="background-image:linear-gradient(rgba(0,0,0,0.56),rgba(0,0,0,0.56)),url('${seg.img}');background-size:cover;background-position:center;"` : ''}>
-          <div>
-            <div class="cat-title">${seg.name}</div>
-            <div class="cat-sub">${seg.std}</div>
-          </div>
-          <div class="pages-count">View PDF →</div>
-        </div>
-      </a>
-    `).join('');
-
-    document.getElementById('allStdGrid').innerHTML = STANDARDS.map(std => `
-      <a href="/company/contact" class="standard-pill" style="display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:0;transition:all 0.15s;text-decoration:none;">
-        <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-2);">${std.code}</div>
-        <div style="font-size:13px;color:var(--text-muted);">${std.desc}</div>
-      </a>
-    `).join('');
-
-    document.querySelectorAll('.filter-bar button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const v = btn.dataset.view;
-        document.getElementById('view-segment').style.display = v === 'segment' ? 'block' : 'none';
-        document.getElementById('view-standard').style.display  = v === 'standard'  ? 'block' : 'none';
-      });
-    });
-  </script>
+  <script src="/assets/catalogues/catalogues.js" defer></script>
 </body>
 </html>
