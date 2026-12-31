@@ -119,3 +119,10 @@
 #lab .numbers b{font-size:28px;line-height:1.05;letter-spacing:-.02em}
 #lab .numbers .icon{width:42px}
 @media(max-width:900px){#lab .numbers div{gap:12px}#lab .numbers b{font-size:24px}#lab .numbers .icon{width:36px}}
+
+/* Top spacing matched to the Customers page */
+#lab .breadcrumb{margin:22px 0 14px;gap:8px;line-height:1.6}
+#lab .copy{align-self:start}
+#lab .copy .eyebrow{line-height:1.6}
+#lab .copy p{max-width:34em}
+@media(max-width:640px){#lab .breadcrumb{margin-top:16px}}

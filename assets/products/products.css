@@ -95,3 +95,7 @@
 }
 
 .pr section.intro { padding: 0; }
+
+/* Top spacing matched to the Customers page (same steps as .page-hero in theme.css) */
+.pr { padding-top: 22px; }
+@media (max-width: 640px) { .pr { padding-top: 16px; } }
