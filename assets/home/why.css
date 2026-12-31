@@ -68,3 +68,6 @@
 @media(min-width:821px) and (max-width:1050px){.sc-why .visual{aspect-ratio:1.48}}
 @media(max-width:820px){.sc-why .split{gap:10px}.sc-why button{min-height:44px}.sc-why .marks{gap:7px}.sc-why .visual{aspect-ratio:2}.sc-why .intro{font-size:15px}}
 @media(min-width:1051px){.sc-why .visual{max-height:min(21.29vw,306px);width:100%}}
+
+/* More room above and below the section */
+.sc-why{padding-block:clamp(40px,4.7vw,72px)}
