@@ -99,3 +99,9 @@
 /* Top spacing matched to the Customers page (same steps as .page-hero in theme.css) */
 .pr { padding-top: 22px; }
 @media (max-width: 640px) { .pr { padding-top: 16px; } }
+
+/* Hero picture runs to the right edge of the screen, as on Certifications */
+@media(min-width:901px){
+body{overflow-x:clip}
+.pr .visual{position:absolute;top:-55px;left:34%;right:auto;width:calc(66% + 50vw - 50%);height:calc(100% + 55px);max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(to bottom,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(to bottom,#000 86%,transparent);mask-composite:intersect}
+}
