@@ -2219,6 +2219,7 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/assets/home/inside.css">
 </head>
 
 <body>
@@ -2591,104 +2592,26 @@
       </div>
     </section>
 
-    <!-- At a Glance Section -->
-    <section class="section-padding bg-light-grey glance-section">
-      <div class="container">
-        <div class="section-header-carousel">
-          <div class="section-header-text reveal">
-            <span class="section-eyebrow">Advanced Engineering</span>
-          </div>
-          <div class="carousel-nav-buttons">
-            <button class="carousel-nav-btn" id="carousel-prev" aria-label="Previous slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button class="carousel-nav-btn" id="carousel-next" aria-label="Next slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="carousel-scroll-wrap" id="carousel-scroll-wrap">
-          <!-- Video Card 1 -- YouTube (was the self-hosted she-powers-siechem.mp4,
-             mislabeled under this "Inside Our Factory" title). Thumbnail is
-             YouTube's own CDN image, so it costs the page ~18KB instead of the
-             video-preload fetch this card used to trigger on load. The iframe
-             itself is only created if the card is clicked. -->
-          <div class="video-card" data-youtube-id="tWUvi_J4hjE">
-            <div class="video-card-inner">
-              <div class="video-card-thumb-wrap">
-                <img class="video-card-thumb-img" src="https://i.ytimg.com/vi/tWUvi_J4hjE/hqdefault.jpg"
-                  alt="Inside Our Factory — video thumbnail" loading="lazy" width="480" height="360">
-                <div class="video-card-overlay"></div>
-                <div class="video-card-badge">Factory Tour</div>
-                <div class="video-card-play-btn">
-                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 5v14l11-7z" fill="currentColor" />
-                  </svg>
-                </div>
-              </div>
-              <div class="video-card-content">
-                <h3 class="video-card-title">Inside Our Factory</h3>
-                <p class="video-card-desc">Take a complete tour of our advanced manufacturing plants, raw compounding
-                  divisions, and testing laboratories.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Video Card 2 -->
-          <div class="video-card" data-video-src="/video/at-a-glance/women-empowerment-v1.mp4">
-            <div class="video-card-inner">
-              <div class="video-card-thumb-wrap">
-                <video class="video-card-video" loop muted playsinline preload="metadata"
-                  poster="/assets/video-posters/she-powers-siechem.webp">
-                  <source src="/video/at-a-glance/women-empowerment-v1.mp4" type="video/mp4">
-                </video>
-                <div class="video-card-overlay"></div>
-                <div class="video-card-badge">Culture</div>
-                <div class="video-card-play-btn">
-                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 5v14l11-7z" fill="currentColor" />
-                  </svg>
-                </div>
-              </div>
-              <div class="video-card-content">
-                <h3 class="video-card-title">Women Empowerment</h3>
-                <p class="video-card-desc">Dedicated to diversity, engineering excellence, and empowering women in our
-                  manufacturing operations.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Video Card 3 -- YouTube, replacing the self-hosted happy-labours-day.mp4. -->
-          <div class="video-card" data-youtube-id="80PDBGqzy-4">
-            <div class="video-card-inner">
-              <div class="video-card-thumb-wrap">
-                <img class="video-card-thumb-img" src="https://i.ytimg.com/vi/80PDBGqzy-4/hqdefault.jpg"
-                  alt="Happy Labour's Day — video thumbnail" loading="lazy" width="480" height="360">
-                <div class="video-card-overlay"></div>
-                <div class="video-card-badge">Workforce</div>
-                <div class="video-card-play-btn">
-                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 5v14l11-7z" fill="currentColor" />
-                  </svg>
-                </div>
-              </div>
-              <div class="video-card-content">
-                <h3 class="video-card-title">Happy Labour's Day</h3>
-                <p class="video-card-desc">Honoring the hard-working technicians and operators who ensure high quality
-                  and zero defects.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Inside Siechem videos: assets/home/inside.css and inside.js -->
+    <section class="inside-siechem" aria-labelledby="inside-heading">
+<div class="is-wrap container"><p class="is-over">Inside Siechem</p>
+<h2 id="inside-heading">Our People. <span>Our Processes.</span></h2>
+<p class="is-intro">Meet the people and explore the facilities behind Siechem’s wires and cables.</p>
+<div class="is-row">
+<a class="is-video" href="https://www.youtube.com/watch?v=tWUvi_J4hjE" aria-haspopup="dialog" aria-controls="siechem-player" aria-label="Watch Inside Our Factory">
+<span class="is-frame" style="--crop:1.27;transform-origin:50% 20%"><img alt="" src="/assets/home/inside-factory.webp" width="480" height="360" loading="lazy"><span class="is-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 6 19.5Z"/></svg></span></span>
+<div class="is-body"><p class="is-type">Factory tour</p><h3>Inside Our Factory</h3><p class="is-text">Follow the manufacturing process from material compounding to cable production and laboratory testing.</p></div></a>
+<a class="is-video" href="/video/at-a-glance/women-empowerment-v1.mp4" aria-haspopup="dialog" aria-controls="siechem-player" aria-label="Watch Women Empowerment">
+<span class="is-frame" style="--crop:1"><img alt="" src="/assets/home/inside-women.webp" width="1280" height="720" loading="lazy"><span class="is-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 6 19.5Z"/></svg></span></span>
+<div class="is-body"><p class="is-type">Culture</p><h3>Women Empowerment</h3><p class="is-text">Hear from the women who work across Siechem’s production lines, testing laboratories and offices.</p></div></a>
+<a class="is-video" href="https://www.youtube.com/watch?v=80PDBGqzy-4" aria-haspopup="dialog" aria-controls="siechem-player" aria-label="Watch Happy Labour’s Day">
+<span class="is-frame" style="--crop:1.29;transform-origin:50% 22%"><img alt="" src="/assets/home/inside-labour.webp" width="1280" height="720" loading="lazy"><span class="is-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 6 19.5Z"/></svg></span></span>
+<div class="is-body"><p class="is-type">Workforce</p><h3>Happy Labour’s Day</h3><p class="is-text">Meet the technicians and operators who make and inspect our cables every day.</p></div></a>
+</div></div><dialog id="siechem-player" data-lenis-prevent aria-labelledby="siechem-video-title">
+<div class="is-bar"><strong id="siechem-video-title"></strong><button type="button" aria-label="Close video" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
+<div class="is-stage"></div></dialog>
+</section>
+    <script src="/assets/home/inside.js" defer></script>
 
     <!-- ═══ Trusted By Marquee ═══ -->
     <section class="trusted-band" aria-label="Trusted by leading companies">
