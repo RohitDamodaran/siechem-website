@@ -593,16 +593,16 @@
   </section>
 
   <!-- Quote Modal -->
-  <div class="modal-bd" id="quoteModal">
+  <div class="modal-bd" id="quoteModal" data-cable-type="AERO 55">
     <div class="modal">
       <h3>Request Quote</h3>
       <p class="modal-sub">We respond within 1 business day with pricing and lead time.</p>
       <div class="modal-pn" id="modalPn">—</div>
-      <div class="fr"><label>Full Name *</label><input type="text" placeholder="Your name aria-label="Your name" /></div>
-      <div class="fr"><label>Company</label><input type="text" placeholder="Company name aria-label="Company name" /></div>
-      <div class="fr"><label>Email *</label><input type="email" placeholder="you@company.com aria-label="Email address" /></div>
-      <div class="fr"><label>Quantity (metres)</label><input type="text" placeholder="e.g. 500 m aria-label="Quantity" /></div>
-      <div class="fr"><label>Notes</label><textarea placeholder="Special requirements, delivery date… aria-label="Requirements" /></textarea></div>
+      <div class="fr"><label>Full Name *</label><input type="text" name="name" required placeholder="Your name" aria-label="Your name" /></div>
+      <div class="fr"><label>Company</label><input type="text" name="company" placeholder="Company name" aria-label="Company name" /></div>
+      <div class="fr"><label>Email *</label><input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" /></div>
+      <div class="fr"><label>Quantity (metres)</label><input type="text" name="quantity" placeholder="e.g. 500 m" aria-label="Quantity" /></div>
+      <div class="fr"><label>Notes</label><textarea name="message" placeholder="Special requirements, delivery date…" aria-label="Requirements"></textarea></div>
       <div class="modal-acts">
         <button class="btn-q" onclick="submitQuote()">Send Request</button>
         <button class="btn-cancel" onclick="closeModal()">Cancel</button>
@@ -610,7 +610,7 @@
     </div>
   </div>
 
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js" defer></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js" defer></script><script src="/assets/quote-modal.js" defer></script>
   <script>
   // ── DATA ─────────────────────────────────────────────────────────────────
   const AWG_MM  = {30:.051,28:.08,26:.13,24:.20,22:.33,20:.52,18:.82,16:1.31,14:2.08,12:3.31,10:5.26};
@@ -925,10 +925,6 @@
     document.getElementById('quoteModal').classList.add('open');
   }
   function closeModal() { document.getElementById('quoteModal').classList.remove('open'); }
-  function submitQuote() {
-    alert('Thank you! Your quote request has been received. We will respond within 1 business day.');
-    closeModal();
-  }
 
   // Init
   renderAWG(); renderSummary(); renderResult();

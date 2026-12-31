@@ -750,7 +750,7 @@
             <div class="builder-grid">
               <div class="control-group" style="margin-bottom:20px;">
                 <label>1. Cable Type</label>
-                <select id="buildType" class="filter-select" onchange="updatePartNumber() aria-label="Cable type" />
+                <select id="buildType" class="filter-select" onchange="updatePartNumber()" aria-label="Cable type">
                   <option value="GXL-Bare">GXL — General Purpose, Bare</option>
                   <option value="GXL-Tinned">GXL — General Purpose, Tinned</option>
                   <option value="SXL-mm2">SXL — Special Purpose, mm²</option>
@@ -759,7 +759,7 @@
               </div>
               <div class="control-group" style="margin-bottom:20px;">
                 <label>2. Size</label>
-                <select id="buildSize" class="filter-select" onchange="updatePartNumber() aria-label="Size" />
+                <select id="buildSize" class="filter-select" onchange="updatePartNumber()" aria-label="Size">
                   <!-- Populated by JS -->
                 </select>
               </div>
@@ -972,7 +972,7 @@
         </div>
         <div class="control-group" style="margin-bottom:16px;">
           <label for="formQty">Required Quantity (Meters)</label>
-          <input type="number" id="formQty" class="filter-select" placeholder="e.g. 1000" require aria-label="Quantity" />
+          <input type="number" id="formQty" class="filter-select" placeholder="e.g. 1000" required aria-label="Quantity">
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:12px;">Submit Request</button>
       </form>
@@ -1298,14 +1298,36 @@
     function closeQuoteModal() {
       document.getElementById('quoteModal').classList.remove('open');
     }
-    function submitQuoteForm(e) {
+    async function submitQuoteForm(e) {
       e.preventDefault();
+      const form = e.target;
+      const button = form.querySelector('[type="submit"]');
+      if (button.disabled) return;
       const p   = document.getElementById('formProduct').value;
-      const n   = document.getElementById('formName').value;
-      const em  = document.getElementById('formEmail').value;
+      const n   = document.getElementById('formName').value.trim();
+      const em  = document.getElementById('formEmail').value.trim();
       const qty = document.getElementById('formQty').value;
-      alert(`Thank you, ${n}! Your quote request for ${qty}m of ${p} has been submitted. Our automotive cable specialist will contact you at ${em} within 24 hours.`);
-      closeQuoteModal();
+      const label = button.innerHTML;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: n, email: em, quantity: qty + ' m', part_number: p,
+            cable_type: 'SAE J1128 Automotive', subject: 'SAE J1128 Quote – ' + p })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Failed');
+        alert(`Thank you, ${n}! Your quote request for ${qty}m of ${p} has been submitted. Our automotive cable specialist will contact you at ${em} within 24 hours.`);
+        form.reset();
+        closeQuoteModal();
+      } catch (err) {
+        alert('Could not send. Please email sales@siechem.com directly.');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = label;
+      }
     }
 
     // ─── INIT ─────────────────────────────────────────────────────────
