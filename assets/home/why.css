@@ -71,3 +71,21 @@
 
 /* More room above and below the section */
 .sc-why{padding-block:clamp(40px,4.7vw,72px)}
+
+/* Even spacing in the text column */
+.sc-why h2{margin-block:14px 16px}
+.sc-why .intro{line-height:1.55;margin-bottom:22px}
+.sc-why button{padding-block:14px}
+.sc-why .detail{padding-bottom:16px;line-height:1.55}
+.sc-why .strip{margin-top:36px}
+/* Desktop: photo and marks share the text column's top and bottom */
+@media(min-width:1051px){
+.sc-why .split{align-items:stretch}
+.sc-why .split > div:last-child{display:flex;flex-direction:column}
+.sc-why .visual{flex:1;min-height:300px;max-height:none;aspect-ratio:auto}
+.sc-why .marks{margin-top:14px}
+.sc-why .detail{max-width:none;min-height:calc(2 * 1.55em + 16px)}
+}
+@media(min-width:1051px) and (max-width:1300px){
+.sc-why .detail{min-height:calc(3 * 1.55em + 16px)}
+}
