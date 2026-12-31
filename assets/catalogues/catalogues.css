@@ -265,3 +265,9 @@
   .ct .catalog-stats > div { gap: 10px; padding-left: 6%; }
   .ct .catalog-stats svg { width: 30px; }
 }
+
+/* Cover art is a lazy-loaded image, darkened as much as the old overlay */
+.ct .cat-cover{overflow:hidden}
+.ct .cat-cover .cat-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.4)}
+.ct .cat-cover > div{position:relative;z-index:1}
+.ct .cat-cover::before{z-index:1}

@@ -9,7 +9,7 @@ let pos=0,mode=0;
 function showcase(step){pos=(pos+step+featured.length)%featured.length;$('.shelf').innerHTML=[-1,1,0].map(i=>{let b=featured[(pos+i+featured.length)%featured.length];return '<a class="book" '+target+' href="'+link(b)+'"><img alt="'+esc(b.title)+'" src="'+b.img+'"></a>'}).join('');$('#feature').textContent=featured[pos].title+' →';$('#feature').href=link(featured[pos])}
 showcase(0);$('#prev').onclick=()=>showcase(-1);$('#next').onclick=()=>showcase(1);
 const tabs=all('.types button'),q=$('#q'),out=$('#results');
-function file(b){let a=esc(b.title);return `<a class="cat-card" ${target} href="${link(b)}"><div class="cat-cover" style="background:linear-gradient(#0009,#0009),url('${b.img}') center/cover"><div><div class="cat-title">${a}</div><div class="cat-sub">${esc(b.std)}</div></div><div class="pages-count">View PDF →</div></div></a>`;}
+function file(b){let a=esc(b.title);return `<a class="cat-card" ${target} href="${link(b)}"><div class="cat-cover"><img class="cat-img" src="${b.img}" alt="" loading="lazy" decoding="async"><div><div class="cat-title">${a}</div><div class="cat-sub">${esc(b.std)}</div></div><div class="pages-count">View PDF →</div></div></a>`;}
 function pressed(buttons,k){buttons.forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)})}
 function render(){
  const st=mode===1,query=norm(q.value),subset=books;
