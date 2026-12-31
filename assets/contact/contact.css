@@ -39,5 +39,5 @@
 @media(min-width:741px){
 .gt-lead{position:relative}
 .gt-photo{position:absolute;top:-55px;left:40%;right:calc(50% - 50vw);bottom:0;margin:0}
-.gt-photo img{-webkit-mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(to bottom,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(to bottom,#000 86%,transparent);mask-composite:intersect}
+.gt-photo img{-webkit-mask-image:linear-gradient(to right,transparent,#000 32%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 32%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent);mask-composite:intersect}
 }

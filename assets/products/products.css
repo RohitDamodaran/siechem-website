@@ -103,5 +103,5 @@
 /* Hero picture runs to the right edge of the screen, as on Certifications */
 @media(min-width:901px){
 body{overflow-x:clip}
-.pr .visual{position:absolute;top:-55px;left:34%;right:auto;width:calc(66% + 50vw - 50%);height:calc(100% + 55px);max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(to bottom,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 32%),linear-gradient(to bottom,#000 86%,transparent);mask-composite:intersect}
+.pr .visual{position:absolute;top:-55px;left:34%;right:auto;width:calc(66% + 50vw - 50%);height:calc(100% + 55px);max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 32%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 32%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent);mask-composite:intersect}
 }
