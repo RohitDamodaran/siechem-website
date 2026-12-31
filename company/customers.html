@@ -171,39 +171,20 @@
     }
     .ind-clients { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .logo-wall {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius:0;
-      overflow: hidden;
-    }
-    @media (max-width: 980px) { .logo-wall { grid-template-columns: repeat(4, 1fr); } }
-    @media (max-width: 600px) { .logo-wall { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 400px) { .logo-wall { grid-template-columns: repeat(2, 1fr); } }
-    .logo-cell {
-      aspect-ratio: 3 / 2;
-      background: #fff;
-      display: flex; align-items: center; justify-content: center;
-      padding: 14px;
-      transition: background 0.18s, transform 0.18s;
-      overflow: hidden;
-    }
-    @media (max-width: 600px) {
-      .logo-cell { padding: 10px; aspect-ratio: 4 / 3; }
-    }
-    .logo-cell:hover { background: #f8f8f8; transform: scale(1.04); z-index: 1; position: relative; }
-    .logo-cell--empty { background: #fff; pointer-events: none; }
-    .logo-cell img {
-      max-width: 100%; max-height: 100%;
-      width: auto; height: auto;
-      object-fit: contain;
-      filter: grayscale(30%);
-      transition: filter 0.2s;
-    }
-    .logo-cell:hover img { filter: grayscale(0%); }
+    .logo-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 24px; }
+    .logo-tabs button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: #fff; color: var(--text-muted); cursor: pointer; }
+    .logo-tabs button:hover { border-color: var(--accent); color: var(--accent); }
+    .logo-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .logo-tabs small { margin-left: 5px; opacity: .7; }
+    .logo-wall { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+    .logo-wall[hidden] { display: none; }
+    @media (max-width: 1100px) { .logo-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (max-width: 800px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 500px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+    .logo-cell { height: 84px; background: #fff; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 12px; transition: box-shadow .18s, transform .18s; }
+    .logo-cell:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .logo-cell img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    @media (max-width: 500px) { .logo-cell { height: 70px; padding: 8px; } }
 
     .case-card {
       padding: 32px;
@@ -460,83 +441,347 @@
         <h2 class="section-title">A Glimpse of Our Customer Base</h2>
         <p class="section-sub">A representative sample. Many engagements are under NDA; logos shown are those we have permission to display.</p>
       </div>
-      <div class="logo-wall">
-        <div class="logo-cell"><img src="/assets/partners/AEM.jpg" alt="AEM" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/alshams-.jpg" alt="Al Shams" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Aptiv.jpg" alt="Aptiv" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/ayana-power-.jpg" alt="Ayana Power" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Bii-power-.jpg" alt="BII Power" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/bizlink-.jpg" alt="Bizlink" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Bharat_Electrical-.jpg" alt="Bharat Electrical" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Clw-.jpg" alt="CLW" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/banaras-.jpg" alt="Banaras" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/cable-world.jpg" alt="Cable World" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/desmi.jpg" alt="Desmi" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/DAE.jpg" alt="DAE" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Dhasha.jpg" alt="Dhasha" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/ilisolpower.jpg" alt="Ilisol Power" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/East_central_railway.jpg" alt="East Central Railway" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Hayleys_Solar.jpg" alt="Hayleys Solar" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Harpers.jpg" alt="Harpers" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/delton.jpg" alt="Delton" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Divine.jpg" alt="Divine" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Continuous-.jpg" alt="Continuous" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/JCB.jpg" alt="JCB" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/keysons.jpg" alt="Keysons" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Inspire-.jpg" alt="Inspire" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/india_nippon.jpg" alt="India Nippon" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/JBM-.jpg" alt="JBM" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/kothari-.jpg" alt="Kothari" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Maruti_Suzuki-.jpg" alt="Maruti Suzuki" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/jml-.jpg" alt="JML" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/loom-Solar-.jpg" alt="Loom Solar" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/inpros.jpg" alt="Inpros" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/midlands.jpg" alt="Midlands" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/MCF-.jpg" alt="MCF" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Polyhose-.jpg" alt="Polyhose" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Pvhitech-.jpg" alt="Pvhitech" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/pqs-.jpg" alt="PQS" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/North-western-Railway-.jpg" alt="North-Western Railway" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/nwr.jpg" alt="NWR" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Prozeal.jpg" alt="Prozeal" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/north-central-railway-.jpg" alt="North Central Railway" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Northen-railway-.jpg" alt="Northern Railway" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/schwing-stetter-.jpg" alt="Schwing Stetter" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/webtac.jpg" alt="Webtac" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/winner-.jpg" alt="Winner" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Simith_System.jpg" alt="Smith System" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/sicame.jpg" alt="Sicame" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/soalr_91.jpg" alt="Solar 91" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/WR.jpg" alt="WR" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/stanley_black_decker.jpg" alt="Stanley Black & Decker" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/sunsure-.jpg" alt="Sunsure" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Schaffroth_Gmbh.jpg" alt="Schaffroth GmbH" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Rossell.jpg" alt="Rossell" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Skerion.jpg" alt="Skerion" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Rosenberger.jpg" alt="Rosenberger" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/taro_pumps.jpg" alt="Taro Pumps" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/cable-house-.jpg" alt="Cable House" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/cleveland-cable-.jpg" alt="Cleveland Cable" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Denrex.jpg" alt="Denrex" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/dome-.jpg" alt="Dome" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/gulf.jpg" alt="Gulf" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/hienergy-.jpg" alt="Hi Energy" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Hmws-.jpg" alt="HMWS" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Jabil.jpg" alt="Jabil" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/ojas-.jpg" alt="Ojas" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/PN-Electronics-.jpg" alt="PN Electronics" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Powerrail.jpg" alt="Powerrail" loading="lazy" width="157" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Pt-indoprima.jpg" alt="PT Indoprima" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/pure-energy-.jpg" alt="Pure Energy" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/ROLLS-ROYCE.jpg" alt="Rolls Royce" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/saietta-.jpg" alt="Saietta" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/sumcab.jpg" alt="Sumcab" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/technicas-cable-.jpg" alt="Technicas Cable" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/total-engineering.jpg" alt="Total Engineering" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/voltago-.jpg" alt="Voltago" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/weidmuller.jpg" alt="Weidmuller" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/yosi-.jpg" alt="Yosi" loading="lazy" width="155" height="99"></div>
-        <div class="logo-cell"><img src="/assets/partners/Zivav-.jpg" alt="Zivav" loading="lazy" width="155" height="99"></div>
+      <div class="logo-tabs" role="group" aria-label="Customers by region"><button type="button" data-region="india" aria-pressed="true">India<small>126</small></button><button type="button" data-region="asia" aria-pressed="false">Asia<small>61</small></button><button type="button" data-region="europe" aria-pressed="false">Europe<small>74</small></button><button type="button" data-region="america" aria-pressed="false">America<small>33</small></button><button type="button" data-region="middle-east" aria-pressed="false">Middle East<small>22</small></button><button type="button" data-region="africa" aria-pressed="false">Africa<small>5</small></button><button type="button" data-region="australia" aria-pressed="false">Australia<small>6</small></button></div>
+      <div class="logo-wall" data-region="india" aria-label="India customers">
+          <div class="logo-cell"><img src="/assets/customers/logos/abb.webp" alt="ABB" loading="lazy" width="134" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/alstom.webp" alt="Alstom" loading="lazy" width="236" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/aq.webp" alt="aQ" loading="lazy" width="109" height="110"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/adani.webp" alt="Adani" loading="lazy" width="154" height="53"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/mahindra-electric.webp" alt="Mahindra Electric" loading="lazy" width="117" height="26"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/avaada.webp" alt="Avaada" loading="lazy" width="96" height="34"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bosch.webp" alt="Bosch" loading="lazy" width="189" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/amara-raja.webp" alt="Amara Raja" loading="lazy" width="203" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ayana.webp" alt="Ayana" loading="lazy" width="144" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/leoni.webp" alt="Leoni" loading="lazy" width="158" height="21"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/daimler.webp" alt="Daimler" loading="lazy" width="169" height="41"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bharat-bijlee.webp" alt="Bharat Bijlee" loading="lazy" width="198" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/htl-ltd.webp" alt="HTL Ltd" loading="lazy" width="190" height="30"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/aptiv.webp" alt="Aptiv" loading="lazy" width="169" height="22"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/zf-india.webp" alt="ZF India" loading="lazy" width="124" height="60"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/borosil.webp" alt="Borosil" loading="lazy" width="164" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bharat-electronics.webp" alt="Bharat Electronics" loading="lazy" width="212" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/avighna.webp" alt="Avighna" loading="lazy" width="256" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/butterfly.webp" alt="Butterfly" loading="lazy" width="215" height="45"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bhel.webp" alt="BHEL" loading="lazy" width="83" height="68"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bharatbenz.webp" alt="BharatBenz" loading="lazy" width="80" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/eicher.webp" alt="Eicher" loading="lazy" width="113" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/euler.webp" alt="Euler" loading="lazy" width="75" height="79"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/indian-railways.webp" alt="Indian Railways" loading="lazy" width="77" height="77"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cableman.webp" alt="Cableman" loading="lazy" width="300" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/escorts.webp" alt="Escorts" loading="lazy" width="85" height="79"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bsnl.webp" alt="BSNL" loading="lazy" width="146" height="53"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hetero.webp" alt="Hetero" loading="lazy" width="160" height="50"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kec-international.webp" alt="KEC International" loading="lazy" width="115" height="74"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hitachi.webp" alt="Hitachi" loading="lazy" width="148" height="24"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/finolex.webp" alt="Finolex" loading="lazy" width="135" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/godrej.webp" alt="Godrej" loading="lazy" width="152" height="73"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/india-nippon-electricals.webp" alt="India Nippon Electricals" loading="lazy" width="186" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/jbm-group.webp" alt="JBM Group" loading="lazy" width="138" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/larsen-and-toubro.webp" alt="Larsen &amp; Toubro" loading="lazy" width="70" height="70"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/samvardhana-motherson.webp" alt="Samvardhana Motherson" loading="lazy" width="151" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/minda.webp" alt="Minda" loading="lazy" width="114" height="45"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/harting.webp" alt="Harting" loading="lazy" width="83" height="81"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/threyes.webp" alt="Threyes" loading="lazy" width="48" height="76"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/opel.webp" alt="Opel" loading="lazy" width="72" height="62"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ather.webp" alt="Ather" loading="lazy" width="126" height="16"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/yamaha.webp" alt="Yamaha" loading="lazy" width="168" height="34"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/renault.webp" alt="Renault" loading="lazy" width="108" height="45"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tvs.webp" alt="TVS" loading="lazy" width="162" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/siemens.webp" alt="Siemens" loading="lazy" width="241" height="39"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sfo-technologies.webp" alt="SFO Technologies" loading="lazy" width="176" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/reliance.webp" alt="Reliance" loading="lazy" width="126" height="16"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/infac.webp" alt="INFAC" loading="lazy" width="106" height="49"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/nissan.webp" alt="Nissan" loading="lazy" width="71" height="61"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/wabtec.webp" alt="Wabtec" loading="lazy" width="143" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/medha.webp" alt="Medha" loading="lazy" width="127" height="71"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kinet.webp" alt="Kinet" loading="lazy" width="210" height="62"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ashok-leyland.webp" alt="Ashok Leyland" loading="lazy" width="179" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/titagarh.webp" alt="Titagarh" loading="lazy" width="86" height="89"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/faiveley-transport.webp" alt="Faiveley Transport" loading="lazy" width="144" height="53"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/grse.webp" alt="GRSE" loading="lazy" width="102" height="88"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/switch.webp" alt="Switch" loading="lazy" width="201" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/caterpillar.webp" alt="Caterpillar" loading="lazy" width="81" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/stanley-black-and-decker.webp" alt="Stanley Black &amp; Decker" loading="lazy" width="300" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/toyota.webp" alt="Toyota" loading="lazy" width="67" height="87"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/yazaki.webp" alt="Yazaki" loading="lazy" width="230" height="35"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/avalon.webp" alt="Avalon" loading="lazy" width="151" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/goa-shipyard.webp" alt="Goa Shipyard" loading="lazy" width="79" height="92"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/pps-international.webp" alt="PPS International" loading="lazy" width="95" height="88"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hmt.webp" alt="HMT" loading="lazy" width="90" height="90"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/amphenol.webp" alt="Amphenol" loading="lazy" width="206" height="42"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/anchor.webp" alt="Anchor" loading="lazy" width="197" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/plasser-india.webp" alt="Plasser India" loading="lazy" width="227" height="36"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/mg.webp" alt="MG" loading="lazy" width="81" height="80"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tata-gotion.webp" alt="Tata Gotion" loading="lazy" width="186" height="24"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kontact.webp" alt="Kontact" loading="lazy" width="56" height="74"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cg.webp" alt="CG" loading="lazy" width="77" height="88"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/dhoot-transmissions.webp" alt="Dhoot Transmissions" loading="lazy" width="235" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/lucas-tvs.webp" alt="Lucas TVS" loading="lazy" width="137" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/uno-minda.webp" alt="Uno Minda" loading="lazy" width="137" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/furukawa-minda-electric.webp" alt="Furukawa Minda Electric" loading="lazy" width="120" height="67"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/exponent.webp" alt="Exponent" loading="lazy" width="174" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/vertiv.webp" alt="Vertiv" loading="lazy" width="85" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/skoda.webp" alt="Skoda" loading="lazy" width="73" height="86"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/volkswagen.webp" alt="Volkswagen" loading="lazy" width="89" height="88"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/vinfast.webp" alt="VinFast" loading="lazy" width="69" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tata-motors.webp" alt="Tata Motors" loading="lazy" width="144" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hindustan-shipyard.webp" alt="Hindustan Shipyard" loading="lazy" width="111" height="77"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/arja-energys.webp" alt="Arja Energys" loading="lazy" width="179" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/elcom.webp" alt="Elcom" loading="lazy" width="81" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/crrc.webp" alt="CRRC" loading="lazy" width="132" height="45"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cochin-shipyard.webp" alt="Cochin Shipyard" loading="lazy" width="87" height="86"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/eka.webp" alt="EKA" loading="lazy" width="124" height="51"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/amplus.webp" alt="Amplus" loading="lazy" width="91" height="50"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/maruti-suzuki.webp" alt="Maruti Suzuki" loading="lazy" width="175" height="20"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/greenko.webp" alt="Greenko" loading="lazy" width="71" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/dexler-energy.webp" alt="Dexler Energy" loading="lazy" width="174" height="24"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/elin-motoren.webp" alt="ELIN Motoren" loading="lazy" width="165" height="61"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hitachi-inspire-the-next.webp" alt="Hitachi Inspire the Next" loading="lazy" width="127" height="36"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/juvi.webp" alt="Juvi" loading="lazy" width="116" height="33"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ipltech-electric.webp" alt="IPLTech Electric" loading="lazy" width="169" height="34"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/itl.webp" alt="ITL" loading="lazy" width="51" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kay-sons.webp" alt="Kay-Sons" loading="lazy" width="128" height="26"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/mahagenco.webp" alt="MAHAGENCO" loading="lazy" width="118" height="62"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ijl.webp" alt="IJL" loading="lazy" width="47" height="23"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/johnson.webp" alt="Johnson" loading="lazy" width="113" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/iym.webp" alt="IYM" loading="lazy" width="81" height="71"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/mahindra.webp" alt="Mahindra" loading="lazy" width="85" height="61"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/meil.webp" alt="MEIL" loading="lazy" width="109" height="34"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ghana-solar-energy.webp" alt="Ghana Solar Energy" loading="lazy" width="47" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/jio.webp" alt="Jio" loading="lazy" width="66" height="66"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/reml.webp" alt="Reml" loading="lazy" width="104" height="38"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/msil.webp" alt="MSIL" loading="lazy" width="118" height="62"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/nidec.webp" alt="Nidec" loading="lazy" width="165" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/unitech.webp" alt="Unitech" loading="lazy" width="140" height="27"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/neogreen.webp" alt="Neogreen" loading="lazy" width="76" height="58"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/royal-enfield.webp" alt="Royal Enfield" loading="lazy" width="138" height="67"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ts-transco.webp" alt="TS Transco" loading="lazy" width="84" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/reliance-industries.webp" alt="Reliance Industries" loading="lazy" width="95" height="66"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ola.webp" alt="Ola" loading="lazy" width="133" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/rockwell-automation.webp" alt="Rockwell Automation" loading="lazy" width="168" height="39"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/renfra-energy.webp" alt="ReNfra Energy" loading="lazy" width="142" height="34"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tata-solar.webp" alt="Tata Solar" loading="lazy" width="100" height="40"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/solartech-energy.webp" alt="SolarTech Energy" loading="lazy" width="92" height="77"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/solar-energy.webp" alt="Solar Energy" loading="lazy" width="82" height="71"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/suzlon.webp" alt="Suzlon" loading="lazy" width="156" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/vikram-solar.webp" alt="Vikram Solar" loading="lazy" width="95" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/v-guard.webp" alt="V-Guard" loading="lazy" width="97" height="35"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/waaree.webp" alt="Waaree" loading="lazy" width="163" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/vispan.webp" alt="Vispan" loading="lazy" width="118" height="40"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/welspun.webp" alt="Welspun" loading="lazy" width="78" height="40"></div>
+      </div>
+      <div class="logo-wall" data-region="asia" aria-label="Asia customers" hidden>
+          <div class="logo-cell"><img src="/assets/customers/logos/biipower-clean-energy.webp" alt="Biipower Clean Energy" loading="lazy" width="139" height="65"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bizlink.webp" alt="BizLink" loading="lazy" width="114" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/minda.webp" alt="Minda" loading="lazy" width="114" height="45"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/demrex-trading.webp" alt="Demrex Trading" loading="lazy" width="132" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/jabil.webp" alt="Jabil" loading="lazy" width="159" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/koryo.webp" alt="Koryo" loading="lazy" width="171" height="74"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hayleys-fentons.webp" alt="Hayleys Fentons" loading="lazy" width="95" height="42"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bmsil.webp" alt="BMSIL" loading="lazy" width="89" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ekz.webp" alt="EKZ" loading="lazy" width="97" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hmws.webp" alt="HMWS" loading="lazy" width="102" height="30"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/panasonic.webp" alt="Panasonic" loading="lazy" width="200" height="30"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/apa-engineering.webp" alt="APA Engineering" loading="lazy" width="108" height="98"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/gislaved-gummi.webp" alt="Gislaved Gummi" loading="lazy" width="183" height="35"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/phelps-dodge.webp" alt="Phelps Dodge" loading="lazy" width="141" height="84"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/te-connectivity.webp" alt="TE Connectivity" loading="lazy" width="111" height="63"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/satys-electric.webp" alt="Satys Electric" loading="lazy" width="225" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hay-nien.webp" alt="Hay Nien" loading="lazy" width="200" height="35"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hayleys-solar.webp" alt="Hayleys Solar" loading="lazy" width="125" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/gelba-cables.webp" alt="Gelba Cables" loading="lazy" width="141" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hienergy.webp" alt="Hienergy" loading="lazy" width="128" height="40"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tep-global.webp" alt="TEP Global" loading="lazy" width="98" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sib.webp" alt="SIB" loading="lazy" width="85" height="80"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/denso.webp" alt="Denso" loading="lazy" width="155" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/pingle.webp" alt="Pingle" loading="lazy" width="64" height="79"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kst.webp" alt="KST" loading="lazy" width="79" height="33"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kabeltec.webp" alt="Kabeltec" loading="lazy" width="104" height="36"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/indoprima-group.webp" alt="Indoprima Group" loading="lazy" width="144" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/motherson.webp" alt="Motherson" loading="lazy" width="187" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/rising-technologies.webp" alt="Rising Technologies" loading="lazy" width="91" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/stack-electronics.webp" alt="Stack Electronics" loading="lazy" width="124" height="39"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/solas.webp" alt="Solas" loading="lazy" width="83" height="28"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/stellantis.webp" alt="Stellantis" loading="lazy" width="192" height="51"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/yazaki.webp" alt="Yazaki" loading="lazy" width="230" height="35"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hyundai.webp" alt="Hyundai" loading="lazy" width="120" height="70"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/supreme-components-international.webp" alt="Supreme Components International" loading="lazy" width="300" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ckd.webp" alt="CKD" loading="lazy" width="89" height="28"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/aisin.webp" alt="Aisin" loading="lazy" width="145" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/variosystems.webp" alt="Variosystems" loading="lazy" width="215" height="24"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fujitec.webp" alt="Fujitec" loading="lazy" width="125" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/honda-miimo.webp" alt="Honda Miimo" loading="lazy" width="158" height="47"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kia.webp" alt="Kia" loading="lazy" width="102" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/iai.webp" alt="IAI" loading="lazy" width="95" height="58"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bahwan-engineering.webp" alt="Bahwan Engineering" loading="lazy" width="93" height="70"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/al-dastoor.webp" alt="Al Dastoor" loading="lazy" width="87" height="70"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/amad-baeed-electrical.webp" alt="Amad Baeed Electrical" loading="lazy" width="146" height="74"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/al-murad-group.webp" alt="Al Murad Group" loading="lazy" width="119" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/dawonsys.webp" alt="Dawonsys" loading="lazy" width="116" height="27"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/global-international.webp" alt="Global International" loading="lazy" width="227" height="42"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tayao-technology.webp" alt="Tayao Technology" loading="lazy" width="105" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ceycon-steel.webp" alt="Ceycon Steel" loading="lazy" width="150" height="35"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/teknoware.webp" alt="Teknoware" loading="lazy" width="142" height="19"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/thermtrol.webp" alt="ThermTrol" loading="lazy" width="170" height="40"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/total-engineering-provider.webp" alt="Total Engineering Provider" loading="lazy" width="222" height="20"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ute-cat.webp" alt="UTE CAT" loading="lazy" width="162" height="42"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/weidmuller.webp" alt="Weidmuller" loading="lazy" width="191" height="26"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/pvhitech.webp" alt="PVHitech" loading="lazy" width="121" height="40"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sakhir-solar.webp" alt="Sakhir Solar" loading="lazy" width="136" height="36"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/rotax-limited.webp" alt="Rotax Limited" loading="lazy" width="89" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/rex.webp" alt="REX" loading="lazy" width="99" height="21"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/lkz.webp" alt="LKZ" loading="lazy" width="141" height="63"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sanda-co.webp" alt="S&amp;A Co" loading="lazy" width="70" height="48"></div>
+      </div>
+      <div class="logo-wall" data-region="europe" aria-label="Europe customers" hidden>
+          <div class="logo-cell"><img src="/assets/customers/logos/aq.webp" alt="aQ" loading="lazy" width="109" height="110"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/alstom.webp" alt="Alstom" loading="lazy" width="236" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/abb.webp" alt="ABB" loading="lazy" width="134" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/amphenol.webp" alt="Amphenol" loading="lazy" width="206" height="42"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bosch.webp" alt="Bosch" loading="lazy" width="189" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/gureak.webp" alt="Gureak" loading="lazy" width="82" height="70"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cable-house.webp" alt="Cable House" loading="lazy" width="155" height="61"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cleveland-cable-company.webp" alt="Cleveland Cable Company" loading="lazy" width="145" height="49"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cable-world.webp" alt="Cable World" loading="lazy" width="138" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/harpers.webp" alt="Harpers" loading="lazy" width="204" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/lazer.webp" alt="Lazer" loading="lazy" width="178" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/schaffroth-gmbh.webp" alt="Schaffroth GmbH" loading="lazy" width="300" height="94"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/exonur.webp" alt="Exonur" loading="lazy" width="200" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ku-distribution.webp" alt="KU Distribution" loading="lazy" width="124" height="88"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/te-connectivity.webp" alt="TE Connectivity" loading="lazy" width="111" height="63"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/pn-electronics.webp" alt="PN Electronics" loading="lazy" width="131" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/harting.webp" alt="Harting" loading="lazy" width="83" height="81"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/satys-electric.webp" alt="Satys Electric" loading="lazy" width="225" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/siemens.webp" alt="Siemens" loading="lazy" width="241" height="39"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/rosenberger.webp" alt="Rosenberger" loading="lazy" width="278" height="41"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/bombardier.webp" alt="Bombardier" loading="lazy" width="202" height="28"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/byson.webp" alt="Byson" loading="lazy" width="187" height="38"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cagatay.webp" alt="Cagatay" loading="lazy" width="141" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cmt.webp" alt="CMT" loading="lazy" width="123" height="42"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/conec.webp" alt="Conec" loading="lazy" width="112" height="50"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/faiveley-transport.webp" alt="Faiveley Transport" loading="lazy" width="144" height="53"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fura.webp" alt="Fura" loading="lazy" width="129" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sumcab.webp" alt="Sumcab" loading="lazy" width="128" height="64"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/spx-flow.webp" alt="SPX Flow" loading="lazy" width="188" height="21"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/grayson.webp" alt="Grayson" loading="lazy" width="129" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/herrmann-ultraschall.webp" alt="Herrmann Ultraschall" loading="lazy" width="264" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/iewc.webp" alt="IEWC" loading="lazy" width="122" height="50"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/switch.webp" alt="Switch" loading="lazy" width="201" height="37"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kinet.webp" alt="Kinet" loading="lazy" width="210" height="62"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/timkabel.webp" alt="TimKabel" loading="lazy" width="215" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tla.webp" alt="TLA" loading="lazy" width="113" height="60"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/centrovox.webp" alt="CentroVox" loading="lazy" width="293" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/talon.webp" alt="Talon" loading="lazy" width="195" height="59"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/inovelec.webp" alt="Inovelec" loading="lazy" width="256" height="27"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/wabco.webp" alt="Wabco" loading="lazy" width="173" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tecnicas-del-cable.webp" alt="Tecnicas del Cable" loading="lazy" width="239" height="41"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/botec-kabel.webp" alt="Botec Kabel" loading="lazy" width="119" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tubitak-bilgem.webp" alt="TUBITAK BILGEM" loading="lazy" width="95" height="77"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/wesco-anixter.webp" alt="Wesco Anixter" loading="lazy" width="124" height="67"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fair.webp" alt="FAIR" loading="lazy" width="104" height="82"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fairfild.webp" alt="Fairfild" loading="lazy" width="173" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/daimler.webp" alt="Daimler" loading="lazy" width="169" height="41"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/saietta.webp" alt="Saietta" loading="lazy" width="178" height="63"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/eaton.webp" alt="Eaton" loading="lazy" width="186" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/engie.webp" alt="Engie" loading="lazy" width="114" height="51"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/studer-cables.webp" alt="Studer Cables" loading="lazy" width="151" height="69"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/komax.webp" alt="Komax" loading="lazy" width="108" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/eland-cables.webp" alt="Eland Cables" loading="lazy" width="94" height="136"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fca.webp" alt="FCA" loading="lazy" width="158" height="58"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/gemasa.webp" alt="Gemasa" loading="lazy" width="156" height="50"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/volkswagen.webp" alt="Volkswagen" loading="lazy" width="89" height="88"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/raydiall-automotive.webp" alt="Raydiall Automotive" loading="lazy" width="155" height="48"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/redvue-technologies.webp" alt="Redvue Technologies" loading="lazy" width="200" height="69"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/renault-nissan.webp" alt="Renault Nissan" loading="lazy" width="181" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/equans.webp" alt="Equans" loading="lazy" width="229" height="61"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/samec-macchine.webp" alt="Samec Macchine" loading="lazy" width="246" height="73"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/schunk.webp" alt="Schunk" loading="lazy" width="114" height="62"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/schneider-electric.webp" alt="Schneider Electric" loading="lazy" width="105" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/shoal-group.webp" alt="Shoal Group" loading="lazy" width="155" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kone.webp" alt="KONE" loading="lazy" width="181" height="93"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/solers.webp" alt="Solers" loading="lazy" width="121" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/murat-ticaret.webp" alt="Murat Ticaret" loading="lazy" width="200" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fewe-automotive-group.webp" alt="FEWE Automotive Group" loading="lazy" width="168" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/hessel.webp" alt="Hessel" loading="lazy" width="79" height="93"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/mg.webp" alt="MG" loading="lazy" width="81" height="80"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/volvo-eicher.webp" alt="Volvo Eicher" loading="lazy" width="92" height="78"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/imcavi.webp" alt="Imcavi" loading="lazy" width="105" height="51"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/isp-industrie.webp" alt="ISP Industrie" loading="lazy" width="140" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/kabel.webp" alt="Kabel" loading="lazy" width="203" height="56"></div>
+      </div>
+      <div class="logo-wall" data-region="america" aria-label="America customers" hidden>
+          <div class="logo-cell"><img src="/assets/customers/logos/aq.webp" alt="aQ" loading="lazy" width="109" height="110"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/corde-electrique.webp" alt="Corde Electrique" loading="lazy" width="113" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fiat.webp" alt="Fiat" loading="lazy" width="78" height="76"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/harting.webp" alt="Harting" loading="lazy" width="83" height="81"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/progress-rail.webp" alt="Progress Rail" loading="lazy" width="184" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/liberty-electronics.webp" alt="Liberty Electronics" loading="lazy" width="129" height="28"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/pekm-kabeltechnik.webp" alt="PEKM Kabeltechnik" loading="lazy" width="104" height="32"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/iewc.webp" alt="IEWC" loading="lazy" width="122" height="50"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/swiger-coil-systems.webp" alt="Swiger Coil Systems" loading="lazy" width="300" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/4front-solutions.webp" alt="4Front Solutions" loading="lazy" width="137" height="39"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/te-connectivity.webp" alt="TE Connectivity" loading="lazy" width="111" height="63"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/wabtec.webp" alt="Wabtec" loading="lazy" width="143" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/stellantis.webp" alt="Stellantis" loading="lazy" width="192" height="51"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/milrail.webp" alt="Milrail" loading="lazy" width="200" height="36"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/emerson.webp" alt="Emerson" loading="lazy" width="132" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/motherson.webp" alt="Motherson" loading="lazy" width="187" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/dana.webp" alt="Dana" loading="lazy" width="110" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/delta.webp" alt="Delta" loading="lazy" width="66" height="66"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/midway.webp" alt="Midway" loading="lazy" width="125" height="55"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/north-shore-rolling-stock.webp" alt="North Shore Rolling Stock" loading="lazy" width="91" height="38"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/smith-systems.webp" alt="Smith Systems" loading="lazy" width="87" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/harley-davidson.webp" alt="Harley-Davidson" loading="lazy" width="83" height="65"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/iet-international.webp" alt="IET International" loading="lazy" width="249" height="41"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/ge-transportation.webp" alt="GE Transportation" loading="lazy" width="152" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/richardson-electronics.webp" alt="Richardson Electronics" loading="lazy" width="114" height="41"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/mina-holdings.webp" alt="Mina Holdings" loading="lazy" width="80" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/honeywell.webp" alt="Honeywell" loading="lazy" width="182" height="23"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/otis.webp" alt="Otis" loading="lazy" width="86" height="29"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/octillion.webp" alt="Octillion" loading="lazy" width="132" height="28"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/tesla.webp" alt="Tesla" loading="lazy" width="47" height="61"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/fluence.webp" alt="Fluence" loading="lazy" width="139" height="34"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/dayton-phoenix-group.webp" alt="Dayton Phoenix Group" loading="lazy" width="55" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/husco.webp" alt="Husco" loading="lazy" width="71" height="68"></div>
+      </div>
+      <div class="logo-wall" data-region="middle-east" aria-label="Middle East customers" hidden>
+          <div class="logo-cell"><img src="/assets/customers/logos/doha-cables.webp" alt="Doha Cables" loading="lazy" width="107" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/dome.webp" alt="Dome" loading="lazy" width="122" height="89"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/gulf-radiant.webp" alt="Gulf Radiant" loading="lazy" width="128" height="64"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/misterlight.webp" alt="Misterlight" loading="lazy" width="85" height="85"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/technocore.webp" alt="Technocore" loading="lazy" width="72" height="103"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/iai.webp" alt="IAI" loading="lazy" width="95" height="58"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/apollo.webp" alt="Apollo" loading="lazy" width="130" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/motherson.webp" alt="Motherson" loading="lazy" width="187" height="43"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/beacon-energy.webp" alt="Beacon Energy" loading="lazy" width="162" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/irelli.webp" alt="Irelli" loading="lazy" width="114" height="31"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cleveland-cable-company.webp" alt="Cleveland Cable Company" loading="lazy" width="145" height="49"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/continuous-line-technology.webp" alt="Continuous Line Technology" loading="lazy" width="216" height="45"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/links-investments.webp" alt="Links Investments" loading="lazy" width="124" height="65"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/modo-international.webp" alt="Modo International" loading="lazy" width="181" height="52"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/pure-energy-construction.webp" alt="Pure Energy Construction" loading="lazy" width="158" height="54"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/san.webp" alt="SAN" loading="lazy" width="149" height="106"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/orshy.webp" alt="Orshy" loading="lazy" width="152" height="75"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/trapart-worldwide.webp" alt="Trapart Worldwide" loading="lazy" width="196" height="40"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sterling-and-wilson.webp" alt="Sterling and Wilson" loading="lazy" width="151" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/oman-cables.webp" alt="Oman Cables" loading="lazy" width="192" height="74"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/zivav-technologies.webp" alt="Zivav Technologies" loading="lazy" width="293" height="150"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/jakson.webp" alt="Jakson" loading="lazy" width="257" height="56"></div>
+      </div>
+      <div class="logo-wall" data-region="africa" aria-label="Africa customers" hidden>
+          <div class="logo-cell"><img src="/assets/customers/logos/jakson.webp" alt="Jakson" loading="lazy" width="257" height="56"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/sterling-and-wilson.webp" alt="Sterling and Wilson" loading="lazy" width="151" height="44"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/seven-hills.webp" alt="Seven Hills" loading="lazy" width="92" height="96"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/gamma.webp" alt="Gamma" loading="lazy" width="181" height="63"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/erg.webp" alt="ERG" loading="lazy" width="137" height="97"></div>
+      </div>
+      <div class="logo-wall" data-region="australia" aria-label="Australia customers" hidden>
+          <div class="logo-cell"><img src="/assets/customers/logos/alstom.webp" alt="Alstom" loading="lazy" width="236" height="46"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/parts-portal-auto-electrical.webp" alt="Parts Portal Auto Electrical" loading="lazy" width="185" height="57"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/eesa.webp" alt="EESA" loading="lazy" width="145" height="59"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/cable-australia.webp" alt="Cable Australia" loading="lazy" width="210" height="80"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/customer-i.webp" alt="Customer logo" loading="lazy" width="71" height="72"></div>
+          <div class="logo-cell"><img src="/assets/customers/logos/customer-og.webp" alt="Customer logo" loading="lazy" width="83" height="62"></div>
       </div>
     </div>
   </section>
@@ -693,5 +938,15 @@
   <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js" defer></script>
   <script src="/assets/industries/industries.js" defer></script>
   <script src="/assets/customers/export-flights.js" defer></script>
+  <script>
+  (function(){
+    var tabs=document.querySelectorAll('.logo-tabs button'),walls=document.querySelectorAll('.logo-wall');
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      var r=t.getAttribute('data-region');
+      tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false');});
+      walls.forEach(function(w){w.hidden=w.getAttribute('data-region')!==r;});
+    });});
+  })();
+  </script>
 </body>
 </html>
