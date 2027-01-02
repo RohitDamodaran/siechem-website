@@ -2222,6 +2222,7 @@
   <link rel="stylesheet" href="/assets/home/inside.css">
   <link rel="stylesheet" href="/assets/home/why.css?v=3">
   <link rel="stylesheet" href="/assets/home/story.css">
+  <link rel="stylesheet" href="/assets/home/voices.css">
 </head>
 
 <body>
@@ -2669,64 +2670,39 @@
       </div>
     </section>
 
-    <!-- Testimonials & Client logos Section -->
-    <section class="section-padding bg-light-grey">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Client Testimonials</span>
-          <h2 class="section-title">What our customers say</h2>
-        </div>
-
-        <!-- Logo tiles: Siemens is the only one of these three with a logo file
-           in assets/partners, so the other two carry a typographic monogram
-           rather than a substituted or invented mark. -->
-        <div class="tst-grid">
-          <article class="tst-card reveal reveal-d1">
-            <div class="tst-head">
-              <div class="tst-logo-tile">
-                <img src="/assets/partners/siemens.jpg" alt="Siemens" width="76" height="54" loading="lazy">
-              </div>
-              <div>
-                <div class="tst-company">Siemens</div>
-                <div class="tst-unit">Transportation Systems</div>
-              </div>
-            </div>
-            <p class="tst-text">We are highly pleased with the technical consistency and compliance documentation from
-              Siechem. Their ability to deliver customized E-beam crosslinked cables for our high-stress environments
-              makes them an invaluable aerospace partner.</p>
-          </article>
-
-          <article class="tst-card reveal reveal-d2">
-            <div class="tst-head">
-              <div class="tst-logo-tile">
-                <img src="/assets/partners/Honeywell_logo.webp" alt="Honeywell" width="76" height="54" loading="lazy">
-              </div>
-              <div>
-                <div class="tst-company">Honeywell</div>
-                <div class="tst-unit">Aerospace Division</div>
-              </div>
-            </div>
-            <p class="tst-text">Honeywell has benefitted directly from Siechem's flexible engineering approach. The high
-              level of quality control in their Chennai laboratories and compliance with military wire standards makes
-              our global sourcing seamless.</p>
-          </article>
-
-          <article class="tst-card reveal reveal-d3">
-            <div class="tst-head">
-              <div class="tst-logo-tile">
-                <img src="assets\partners\ge electric.png" alt="Siemens" width="76" height="54" loading="lazy">
-              </div>
-              <div>
-                <div class="tst-company">General Electric</div>
-                <div class="tst-unit">Power &amp; Water</div>
-              </div>
-            </div>
-            <p class="tst-text">Consistent quality, certified custom cable designs, and precise logistics timelines. The
-              team at Siechem makes specifying wires for our offshore energy projects straightforward and efficient.</p>
-          </article>
-        </div>
-      </div>
+    <!-- Client testimonials: assets/home/voices.css and voices.js -->
+    <section class="sc-voices" aria-roledescription="carousel" aria-label="Client testimonials">
+<div class="container"><div class="stage">
+<div class="copy">
+<div class="kicker">Client testimonials</div>
+<h2>What our <span>customers say</span></h2>
+<div class="messages" aria-live="off">
+<article aria-hidden="false">
+<blockquote>“We are highly pleased with the technical consistency and compliance documentation from Siechem. Their ability to deliver customized E-beam crosslinked cables for our high-stress environments makes them an invaluable aerospace partner.”</blockquote>
+<div class="company"><img src="/assets/partners/siemens.jpg" loading="lazy" alt=""><div><b>Siemens</b><small>Transportation Systems</small></div></div>
+</article>
+<article aria-hidden="true">
+<blockquote>“Honeywell has benefitted directly from Siechem’s flexible engineering approach. The high level of quality control in their Chennai laboratories and compliance with military wire standards makes our global sourcing seamless.”</blockquote>
+<div class="company"><img src="/assets/partners/Honeywell_logo.webp" loading="lazy" alt=""><div><b>Honeywell</b><small>Aerospace Division</small></div></div>
+</article>
+<article aria-hidden="true">
+<blockquote>“Consistent quality, certified custom cable designs, and precise logistics timelines. The team at Siechem makes specifying wires for our offshore energy projects straightforward and efficient.”</blockquote>
+<div class="company"><img class="ge" src="/assets/partners/ge%20electric.png" loading="lazy" alt=""><div><b>General Electric</b><small>Power &amp; Water</small></div></div>
+</article>
+</div></div>
+<div class="photos">
+<img src="/assets/home/voice-rail.webp" loading="lazy" alt="High-speed passenger train" aria-hidden="false">
+<img src="/assets/home/voice-air.webp" loading="lazy" alt="Aircraft taking off at sunset" aria-hidden="true">
+<img src="/assets/home/voice-offshore.webp" loading="lazy" alt="Offshore energy platform at sunset" aria-hidden="true">
+</div>
+<div class="sv-nav">
+<button type="button" aria-label="Previous testimonial"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+<div class="steps"><button type="button" aria-label="Siemens" aria-pressed="true"></button><button type="button" aria-label="Honeywell" aria-pressed="false"></button><button type="button" aria-label="General Electric" aria-pressed="false"></button></div>
+<button type="button" aria-label="Next testimonial"><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+<button type="button" class="play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+</div></div></div>
     </section>
+    <script src="/assets/home/voices.js" defer></script>
 
 
     <!-- ═══ From Design to Delivery — Process Strip ═══ -->
