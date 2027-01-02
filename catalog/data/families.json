@@ -979,7 +979,7 @@
       "sourcePdfs": [
         "EV Cable.pdf"
       ],
-      "seriesCount": 74,
+      "seriesCount": 76,
       "voltBuckets": [
         "300–750V",
         "751–1100V"
@@ -1077,6 +1077,210 @@
         {
           "code": "21",
           "name": "Pink"
+        },
+        {
+          "code": "24",
+          "name": "Red-Black"
+        },
+        {
+          "code": "28",
+          "name": "Yellow-White"
+        },
+        {
+          "code": "29",
+          "name": "Green-Yellow"
+        },
+        {
+          "code": "30",
+          "name": "Blue-Black"
+        },
+        {
+          "code": "31",
+          "name": "Blue-Red"
+        },
+        {
+          "code": "32",
+          "name": "Blue-Yellow"
+        },
+        {
+          "code": "33",
+          "name": "Blue-Green"
+        },
+        {
+          "code": "36",
+          "name": "Black-Blue"
+        },
+        {
+          "code": "37",
+          "name": "Black-Green"
+        },
+        {
+          "code": "40",
+          "name": "Black-White"
+        },
+        {
+          "code": "41",
+          "name": "Black-Yellow"
+        },
+        {
+          "code": "42",
+          "name": "Green-Black"
+        },
+        {
+          "code": "43",
+          "name": "Green-Red"
+        },
+        {
+          "code": "45",
+          "name": "Green-Brown"
+        },
+        {
+          "code": "46",
+          "name": "Grey-White"
+        },
+        {
+          "code": "47",
+          "name": "Grey-Red"
+        },
+        {
+          "code": "50",
+          "name": "Grey-Blue"
+        },
+        {
+          "code": "54",
+          "name": "Brown-Red"
+        },
+        {
+          "code": "56",
+          "name": "Brown-Black"
+        },
+        {
+          "code": "57",
+          "name": "Brown-Yellow"
+        },
+        {
+          "code": "58",
+          "name": "Brown-White"
+        },
+        {
+          "code": "59",
+          "name": "Brown-Green"
+        },
+        {
+          "code": "62",
+          "name": "White-Black"
+        },
+        {
+          "code": "63",
+          "name": "White-Brown"
+        },
+        {
+          "code": "64",
+          "name": "White-Blue"
+        },
+        {
+          "code": "66",
+          "name": "White-Red"
+        },
+        {
+          "code": "67",
+          "name": "Orange-Black"
+        },
+        {
+          "code": "73",
+          "name": "Orange-White"
+        },
+        {
+          "code": "77",
+          "name": "Pink-Black"
+        },
+        {
+          "code": "79",
+          "name": "Pink-Black"
+        },
+        {
+          "code": "80",
+          "name": "Pink-Blue"
+        },
+        {
+          "code": "83",
+          "name": "Pink-White"
+        },
+        {
+          "code": "93",
+          "name": "Red-Green"
+        },
+        {
+          "code": "94",
+          "name": "Red-Yellow"
+        },
+        {
+          "code": "95",
+          "name": "Yellow-Red"
+        },
+        {
+          "code": "96",
+          "name": "Yellow-Black"
+        },
+        {
+          "code": "97",
+          "name": "Yellow-Brown"
+        },
+        {
+          "code": "A02",
+          "name": "Blue-White"
+        },
+        {
+          "code": "A03",
+          "name": "Green-Blue"
+        },
+        {
+          "code": "A04",
+          "name": "Green-White"
+        },
+        {
+          "code": "A05",
+          "name": "Grey-Yellow"
+        },
+        {
+          "code": "A07",
+          "name": "White-Green"
+        },
+        {
+          "code": "A10",
+          "name": "Violet-yellow"
+        },
+        {
+          "code": "A12",
+          "name": "Red-White"
+        },
+        {
+          "code": "A13",
+          "name": "Green-Orange"
+        },
+        {
+          "code": "A15",
+          "name": "Pink-Yellow"
+        },
+        {
+          "code": "A17",
+          "name": "Red-Blue"
+        },
+        {
+          "code": "A25",
+          "name": "Red-Brown"
+        },
+        {
+          "code": "A34",
+          "name": "Blue-Grey"
+        },
+        {
+          "code": "A39",
+          "name": "Grey-Brown"
+        },
+        {
+          "code": "A43",
+          "name": "Yellow-Grey"
         }
       ],
       "colorNote": "Note: XX* — please add the last two digits in the part number as per the colour code below, replacing XX while ordering."
