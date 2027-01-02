@@ -21,6 +21,7 @@ popup.closest('section').querySelectorAll('a.is-video').forEach(card=>{
   const id=new URL(card.href).searchParams.get('v');
   title.textContent=card.querySelector('h3').textContent;
   popup.showModal();
+  popup.querySelector('.open-video').href=card.href;
   if(id){
    const frame=document.createElement('iframe');
    frame.title=title.textContent;
