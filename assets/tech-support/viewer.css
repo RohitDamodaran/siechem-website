@@ -1,0 +1,33 @@
+/* PDF-style reader for the scanned Tech Support documents (built by viewer.js) */
+body.ts-page .ts-doc-layout > .ts-doc-main { padding: 0; background: none; border: 0; min-width: 0; }
+
+.ts-reader { border: 1px solid var(--border-strong); background: var(--bg-soft); scroll-margin-top: 76px; }
+.ts-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--text); color: #fff; }
+.ts-bar-group { display: flex; align-items: center; gap: 6px; }
+.ts-bar button { min-width: 36px; height: 36px; padding: 0 12px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.ts-bar button[data-go] { font-size: 22px; line-height: 1; }
+.ts-bar button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+.ts-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ts-bar button:disabled { opacity: 0.35; cursor: default; }
+.ts-count, .ts-percent { font-size: 14px; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.ts-count { min-width: 96px; }
+.ts-percent { min-width: 46px; }
+
+.ts-stage { position: relative; height: calc(100vh - 150px); min-height: 420px; overflow: auto; padding: 16px 0; }
+body.ts-page .ts-doc-layout > .ts-doc-main .ts-stage .ts-doc-page {
+  display: block; width: var(--ts-w, 100%); max-width: none; max-height: none; height: auto;
+  aspect-ratio: auto 1300 / 1650; margin: 0 auto 16px; border: 0;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.16); background: #fff; cursor: zoom-in;
+}
+body.ts-page .ts-doc-layout > .ts-doc-main .ts-stage .ts-doc-page:last-child { margin-bottom: 0; }
+
+body.ts-page .ts-doc-layout > .ts-doc-main .ts-stage.fit .ts-doc-page {
+  width: auto; height: var(--ts-h); max-width: var(--ts-w); object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .ts-bar { justify-content: center; padding: 8px 6px; }
+  .ts-bar button { min-width: 40px; height: 40px; padding: 0 8px; }
+  .ts-percent { display: none; }
+  .ts-stage { height: 70vh; padding: 6px 0; }
+}

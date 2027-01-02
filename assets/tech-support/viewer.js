@@ -107,13 +107,101 @@
     if (opener) opener.focus({ preventScroll: true });
   });
 
-  var button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'ts-zoom-open';
-  button.textContent = 'Enlarge page';
-  button.addEventListener('click', function () { open(button); });
-  pages[pages.length - 1].insertAdjacentElement('afterend', button);
-  pages.forEach(function (page) {
-    page.addEventListener('click', function () { open(button); });
+  /* ── PDF-style reader: toolbar on top, all sheets in one scrolling frame ── */
+  var main = pages[0].parentElement;
+  var reader = document.createElement('div');
+  reader.className = 'ts-reader';
+  reader.innerHTML =
+    '<div class="ts-bar">' +
+      '<div class="ts-bar-group">' +
+        '<button type="button" data-go="-1" aria-label="Previous page">‹</button>' +
+        '<span class="ts-count" aria-live="polite"></span>' +
+        '<button type="button" data-go="1" aria-label="Next page">›</button>' +
+      '</div>' +
+      '<div class="ts-bar-group">' +
+        '<button type="button" data-size="-1" aria-label="Zoom out">−</button>' +
+        '<span class="ts-percent"></span>' +
+        '<button type="button" data-size="1" aria-label="Zoom in">+</button>' +
+        '<button type="button" data-fit>Fit page</button>' +
+        '<button type="button" data-full>Enlarge</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="ts-stage" tabindex="0" data-lenis-prevent></div>';
+  main.insertBefore(reader, pages[0]);
+  var stage = reader.querySelector('.ts-stage');
+  pages.forEach(function (page) { page.loading = 'lazy'; stage.appendChild(page); });
+  if (pager) pager.remove();
+
+  var count = reader.querySelector('.ts-count');
+  var percent = reader.querySelector('.ts-percent');
+  var SIZES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  var size = 2;          /* 100% */
+  var fit = false;
+  var current = 0;
+
+  function baseWidth() { return Math.min(860, stage.clientWidth - (window.innerWidth <= 600 ? 12 : 40)); }
+
+  function layout() {
+    /* Fit page sizes every sheet by the frame height, whatever its shape */
+    var width = baseWidth() * (fit ? 1 : SIZES[size]);
+    stage.classList.toggle('fit', fit);
+    stage.style.setProperty('--ts-w', Math.round(width) + 'px');
+    stage.style.setProperty('--ts-h', (stage.clientHeight - 32) + 'px');
+    percent.textContent = fit ? 'Fit' : Math.round(SIZES[size] * 100) + '%';
+    reader.querySelector('[data-size="-1"]').disabled = !fit && size === 0;
+    reader.querySelector('[data-size="1"]').disabled = !fit && size === SIZES.length - 1;
+  }
+
+  function show(n) {
+    current = n;
+    count.textContent = 'Page ' + (n + 1) + ' of ' + pages.length;
+    reader.querySelector('[data-go="-1"]').disabled = n === 0;
+    reader.querySelector('[data-go="1"]').disabled = n === pages.length - 1;
+    pages.forEach(function (p, i) { p.classList.toggle('current', i === n); });
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(pages.length - 1, n));
+    stage.scrollTop = pages[n].offsetTop - 16;
+    show(n);
+  }
+
+  /* The sheet crossing the upper third of the frame is the current one */
+  stage.addEventListener('scroll', function () {
+    var line = stage.scrollTop + stage.clientHeight / 3;
+    var n = 0;
+    pages.forEach(function (p, i) { if (p.offsetTop <= line) n = i; });
+    if (stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2) n = pages.length - 1;
+    if (n !== current) show(n);
+  }, { passive: true });
+
+  reader.querySelector('.ts-bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.go) { go(current + Number(b.dataset.go)); return; }
+    if (b.hasAttribute('data-full')) { open(b); return; }
+    var at = current;
+    if (b.dataset.size) {
+      fit = false;
+      size = Math.max(0, Math.min(SIZES.length - 1, size + Number(b.dataset.size)));
+    } else {
+      fit = true;
+    }
+    layout();
+    go(at);
   });
+  pages.forEach(function (page) {
+    page.addEventListener('click', function () {
+      show([].indexOf.call(pages, page));
+      open(reader.querySelector('[data-full]'));
+    });
+  });
+
+  window.addEventListener('resize', layout);
+
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '/assets/tech-support/viewer.css?v=1';
+  css.onload = function () { layout(); show(current); };
+  document.head.appendChild(css);
 })();
