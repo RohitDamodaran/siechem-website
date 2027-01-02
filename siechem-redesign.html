@@ -2221,6 +2221,7 @@
   </script>
   <link rel="stylesheet" href="/assets/home/inside.css">
   <link rel="stylesheet" href="/assets/home/why.css?v=3">
+  <link rel="stylesheet" href="/assets/home/story.css">
 </head>
 
 <body>
@@ -2628,67 +2629,34 @@
     <script src="/assets/home/why.js" defer></script>
 
     <!-- ═══ About Siechem ═══ -->
-    <section class="about-siechem-section">
+    <!-- Our Story: assets/home/story.css and story.js -->
+    <section class="sc-story" aria-labelledby="story-heading">
       <div class="container">
-        <div class="about-siechem-grid">
-
-          <!-- Left: Iconic cable visual -->
-          <div class="about-siechem-visual reveal">
-            <img src="/assets/ppt-images/slide-01-1.webp" alt="Siechem — Crafted with Passion, Engineered to Last"
-              class="about-siechem-img" loading="lazy" width="960" height="540" />
-            <!-- Floating badge -->
-            <div class="about-siechem-badge">
-              <div class="badge-star">★</div>
-              <div>
-                <div class="badge-num">No. 1</div>
-                <div class="badge-lbl">Specialty Cable<br />Manufacturer in India</div>
-              </div>
-            </div>
+        <div class="split">
+          <div class="gallery">
+            <button class="shot" type="button" aria-label="View gallery, starting with a Siechem technician"><img src="/assets/home/inside-women-clean.webp" width="1280" height="720" loading="lazy" alt="A technician adjusts machinery on the Siechem production floor"><span class="view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>View gallery</span></button>
+            <button class="shot" type="button" aria-label="Enlarge the factory photograph"><img src="/assets/home/story-factory-clean.webp" width="1280" height="720" loading="lazy" alt="Aerial view of the Pondicherry facility"></button>
+            <button class="shot" type="button" aria-label="Enlarge the production line photograph"><img src="/assets/home/why-manufacturing-clean.webp" width="1280" height="720" loading="lazy" alt="Copper wire spools on the production line"></button>
           </div>
-
-          <!-- Right: Company story + facts -->
-          <div class="reveal reveal-d1">
-            <span class="section-eyebrow">Our Story</span>
-            <h2 class="section-title" style="margin-bottom:19px;">Built on 4 decades of <em
-                style="font-style:normal;color:var(--accent)">wire expertise</em><br /></h2>
-            <p class="about-story-copy">Established in 2002 by Mr. P. Damodaren
-              — a cable industry veteran with over 40 years of experience — Siechem has grown from a specialty trading
-              company into India's most trusted specialty cable manufacturer. Our 100,000 sq.ft facility in Pondicherry
-              runs four Electron Beam lines 24×7, zero-debt, A1-rated by ICRA.</p>
-
-            <div class="about-siechem-facts">
-              <div class="about-fact-item">
-                <div class="about-fact-n">1000+</div>
-                <div class="about-fact-l">Employees</div>
-              </div>
-              <div class="about-fact-item">
-                <div class="about-fact-n">A1</div>
-                <div class="about-fact-l">ICRA Credit Rating</div>
-              </div>
-              <div class="about-fact-item">
-                <div class="about-fact-n">Zero</div>
-                <div class="about-fact-l">Debt Company</div>
-              </div>
-              <div class="about-fact-item">
-                <div class="about-fact-n">2002</div>
-                <div class="about-fact-l">Year Founded</div>
-              </div>
-            </div>
-
-            <div class="about-siechem-links">
-              <a href="/company/about" class="btn btn-primary">
-                Company Story
-                <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
-                  <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-              </a>
-              <a href="/company/contact" class="btn btn-ghost">Get in Touch</a>
-            </div>
+          <div class="text">
+            <p class="label">Our Story</p>
+            <h2 id="story-heading">Four decades of<br><span>wire expertise.</span></h2>
+            <p>P. Damodaren founded Siechem in Chennai in <strong>2002</strong>. His career in the wire and cable industry spans more than four decades.</p>
+            <p>From our beginnings as a trading company, we&rsquo;ve grown into a specialty cable manufacturer with <strong>1,000+ employees</strong>. Our 100,000 sq ft plant in Pondicherry runs four electron beam lines.</p>
+            <p>Siechem operates with <strong>zero debt</strong> and holds an <strong>A1 credit rating</strong> from ICRA.</p>
+            <div class="actions"><a class="btn btn-primary" href="/company/about">Explore our story &rarr;</a><a class="btn btn-ghost" href="/company/contact">Get in touch</a></div>
           </div>
-
         </div>
       </div>
+      <dialog aria-label="Siechem photo gallery">
+        <button class="close" type="button" aria-label="Close gallery"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+        <img alt="">
+        <div class="controls"><span class="count"></span><span class="caption" aria-live="polite"></span>
+          <button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </dialog>
     </section>
+    <script src="/assets/home/story.js" defer></script>
 
     <!-- ═══ Where Our Cables Live ═══ -->
     <section class="section-padding wocl" aria-labelledby="wocl-title">
