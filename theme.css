@@ -1,3 +1,17 @@
+/* Phones: link lists sit in two columns so the footer stays short */
+@media (max-width: 600px) {
+  body .footer { padding: 28px 0 18px; margin-top: 28px; }
+  .footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-bottom: 16px; }
+  .footer .footer-brand { grid-column: 1 / -1; }
+  .footer .footer-brand p { margin: 8px 0 0; max-width: none; line-height: 1.5; }
+  .footer .footer-col h3,
+  .footer .footer-col h4,
+  .footer .footer-col .footer-col-title { margin-bottom: 6px; }
+  .footer .footer-col ul { gap: 0; }
+  .footer .footer-col a { padding: 6px 0; overflow-wrap: anywhere; }
+  .footer .footer-meta { padding-top: 14px; }
+}
+
 /* ════════════════════════════════════════════════════════════
    FILE: theme.css
 
@@ -542,6 +556,15 @@ img {
 html.nav-open,
 html.nav-open body {
   overflow: hidden !important;
+}
+
+/* Keep the header, with its close button, on screen while the menu is open.
+   The scroll lock above stops position:sticky from working on a scrolled page. */
+html.nav-open .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 /* ─────────── Layout ─────────── */
