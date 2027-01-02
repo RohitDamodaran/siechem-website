@@ -4,13 +4,23 @@
   var nav = document.querySelector('.wocl nav'), panel = document.getElementById('wocl-panel'), mobile = matchMedia('(max-width:800px)');
   function layout() { nav.setAttribute('aria-orientation', mobile.matches ? 'horizontal' : 'vertical'); }
   layout(); mobile.onchange = layout;
+  // Phones: previous and next arrows with one industry name in the middle, instead of the tab row.
+  var switcher = document.createElement('div');
+  switcher.className = 'wocl-switch';
+  switcher.innerHTML = '<button type="button" aria-label="Previous industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p aria-live="polite"></p><button type="button" aria-label="Next industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+  nav.parentNode.insertBefore(switcher, nav);
+  var current = 1, label = switcher.querySelector('p');
+  function step(by) { started = true; choose((current + by + sectors.length) % sectors.length); }
+  switcher.firstChild.onclick = function () { step(-1); };
+  switcher.lastChild.onclick = function () { step(1); };
   function choose(i) {
+    current = i;
+    label.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + sectors[i][6] + '"/></svg><span>' + sectors[i][0] + '</span>';
     var s = sectors[i], name = s[0], count = s[1], photo = s[2], desc = s[3], tags = s[4], brands = s[5];
     Array.prototype.forEach.call(nav.children, function (b, j) { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
     panel.setAttribute('aria-labelledby', 'wocl-tab' + i);
     panel.innerHTML = '<div class="wocl-main"><div class="wocl-photo" style="background-image:url(' + photo + ')"></div><div class="wocl-copy"><div class="wocl-metric"><strong>' + count + '</strong> Customers</div><h3>' + name + '</h3><p>' + desc + '</p><div class="wocl-tags">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div></div><footer><small>Selected customers</small><div class="wocl-logos">' + brands.map(function (b) { return '<div class="wocl-brand" title="' + b[0] + '">' + (b[1] ? '<img alt="' + b[0] + '" src="' + b[1] + '">' : b[0]) + '</div>'; }).join('') + '</div></footer>';
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && panel.animate) panel.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 400 });
-    if (mobile.matches) { var b = nav.children[i]; nav.scrollLeft = i < 2 ? 0 : nav.scrollLeft + b.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - b.offsetWidth) / 2; }
   }
   sectors.forEach(function (s, i) {
     var b = document.createElement('button');
@@ -20,6 +30,7 @@
     b.onkeydown = function (e) { var j = ({ ArrowUp: i - 1, ArrowLeft: i - 1, ArrowDown: i + 1, ArrowRight: i + 1, Home: 0, End: sectors.length - 1 })[e.key]; if (j == null) return; e.preventDefault(); j = (j + sectors.length) % sectors.length; nav.children[j].focus(); choose(j); };
     nav.appendChild(b);
   });
+  label.innerHTML = '<span>' + sectors[current][0] + '</span>';
   // Fill the panel just before it scrolls into view, so its photo and logos are not
   // competing with the hero video for bandwidth while the page is still loading.
   var started = false;

@@ -31,3 +31,14 @@
 @media (max-width: 960px) { .wocl .wocl-copy { width: 61%; } .wocl .wocl-photo { left: 54%; } .wocl .wocl-brand { font-size: 12px; } .wocl nav button { font-size: 12px; } }
 @media (max-width: 800px) { .wocl .wocl-layout { display: block; } .wocl nav { display: flex; overflow: auto; border: 0; border-bottom: 1px solid var(--border); scrollbar-width: thin; } .wocl nav button { white-space: nowrap; flex: none; } .wocl nav button + button { border: 0; } .wocl nav button[aria-selected="true"] { box-shadow: inset 0 -3px var(--accent); } .wocl nav button[aria-selected="true"]::after { display: none; } }
 @media (max-width: 620px) { .wocl .wocl-main { flex-direction: column; } .wocl .wocl-photo { position: static; width: 100%; height: clamp(175px, 52vw, 280px); -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); background-position: center 57%; } .wocl .wocl-copy { width: 100%; padding: 0 19px 20px; margin-top: -14px; } .wocl .wocl-logos { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); row-gap: 15px; } .wocl .wocl-brand:nth-child(4) { border: 0; } .wocl .wocl-brand img { height: 30px; } .wocl h3 { margin-top: 12px; font-size: 23px; } .wocl .wocl-metric strong { font-size: 38px; } }
+
+/* Phones: arrows with the current industry in the centre */
+.wocl .wocl-switch { display: none; }
+@media (max-width: 800px) {
+  .wocl nav { display: none; }
+  .wocl .wocl-switch { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid var(--border); background: var(--accent-soft); box-shadow: inset 0 -3px var(--accent); }
+  .wocl .wocl-switch button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--bg); color: var(--accent); cursor: pointer; }
+  .wocl .wocl-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wocl .wocl-switch p { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--accent-2); }
+  .wocl .wocl-switch svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+}
