@@ -13,7 +13,7 @@
   function loadIndex() {
     if (loading) return;
     loading = true;
-    fetch('/assets/products/search-index.json')
+    fetch('/assets/products/search-index.json?v=2')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (index) {
         index.forEach(function (row, i) { corpus[0][i] += '|' + row.split('|').map(clean).join('|'); });

@@ -9,13 +9,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png">
   <title>UN Global Compact — Siechem</title>
   <meta name="description" content="Siechem is a participant of the United Nations Global Compact, supporting its principles on human rights, labour, environment and anti-corruption.">
-  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/theme.css?v=3">
   <style>
     .stub-hero { padding: 80px 0 56px; border-bottom: 1px solid var(--border); }
     .stub-coming { display:flex; flex-direction:column; align-items:center; text-align:center; padding:80px 24px; gap:14px; }
     .stub-coming-icon { width:60px;height:60px;background:var(--accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:6px; }
     .stub-coming h2 { font-size:22px;font-weight:700; }
     .stub-coming p { font-size:15px;color:var(--text-muted);max-width:460px;line-height:1.65; }
+    /* Placeholder artwork stays small until the final logo is supplied */
+  body.res-page .res-card > img[src*="un-global-compact"] { width: 280px !important; max-width: 280px !important; justify-self: center; }
+  @media (max-width: 900px) { body.res-page .res-card > img[src*="un-global-compact"] { width: 200px !important; } }
   </style>
   <style>
     /* Left-align page content instead of centering it in the viewport,
@@ -152,7 +155,7 @@
       <div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep"></span><span>Resources</span><span class="breadcrumb-sep"></span><span>UN Global Compact</span></div>
       <div style="max-width:720px;margin-top:20px;">
         <div class="eyebrow">Resources</div>
-        <h1 class="page-title" style="font-size:clamp(28px,4vw,48px);">UN Global Compact</h1>
+        <h1 class="page-title">UN Global Compact</h1>
       </div>
     </div>
   </section>
@@ -177,7 +180,7 @@
       <div class="footer-meta"><span>© 2026 Siechem Technologies Pvt. Ltd.</span><span>Established 2002 · 100,000 sq.ft</span></div>
     </div>
   </footer>
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
-  <script src="/nav-mobile.js"></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js?v=2"></script>
+  <script src="/nav-mobile.js?v=2"></script>
 </body>
 </html>

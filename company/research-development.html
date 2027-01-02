@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png">
   <title>Research &amp; Development — Siechem</title>
   <meta name="description" content="Govt. of India (DSIR) recognised R&amp;D centre specialising in E-Beam crosslinking, polymer compounding, and custom cable formulations.">
-  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/theme.css?v=3">
   <style>
     .page-hero-content.single .page-lede {
       max-width: none;
@@ -58,20 +58,18 @@
     .rd-kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
       border-radius: var(--radius);
-      padding: 22px 20px;
+      padding: 18px 20px;
       transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
     }
 
     .rd-kpi-card:hover {
-      transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
     }
 
     .rd-kpi-val {
       font-size: var(--fs-h2);
-      font-weight: 800;
+      font-weight: 700;
       color: var(--accent-2);
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -107,14 +105,13 @@
     .rd-credentials-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
       border-radius: var(--radius);
       overflow: hidden;
     }
 
     .rd-cred-head {
       padding: 18px 22px;
-      background: var(--bg-soft);
+      background: none;
       border-bottom: 1px solid var(--border);
     }
 
@@ -152,11 +149,11 @@
     }
 
     .rd-cred-dot {
-      width: 8px;
-      height: 8px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--accent);
-      margin-top: 7px;
+      margin-top: 8px;
       flex-shrink: 0;
     }
 
@@ -168,7 +165,7 @@
     }
 
     .rd-cred-desc {
-      font-size: var(--fs-xs);
+      font-size: 0.8125rem;
       color: var(--text-muted);
       line-height: 1.55;
       margin-top: 3px;
@@ -185,29 +182,28 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
     }
 
     .rd-focus-card:hover {
-      transform: translateY(-2px);
       border-color: var(--accent-border);
       box-shadow: var(--shadow-hover);
     }
 
     .rd-focus-icon {
-      width: 44px;
-      height: 44px;
+      width: 28px;
+      height: 28px;
       border-radius: var(--radius);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: none;
+      border: 0;
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .rd-focus-card h3 {
@@ -236,7 +232,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 18px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
@@ -245,25 +241,24 @@
     .rd-prop-card:hover {
       border-color: var(--accent-border);
       box-shadow: var(--shadow-card);
-      transform: translateY(-1px);
     }
 
     .rd-prop-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .rd-prop-num {
       font-family: var(--mono);
       font-size: var(--fs-xs);
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      color: var(--text-faint);
+      background: none;
+      border: 0;
       border-radius: var(--radius-sm);
-      padding: 3px 8px;
+      padding: 0;
     }
 
     .rd-prop-card h3 {
@@ -274,7 +269,7 @@
     }
 
     .rd-prop-card p {
-      font-size: var(--fs-xs);
+      font-size: var(--fs-sm);
       color: var(--text-muted);
       line-height: 1.55;
       max-width: none;
@@ -309,14 +304,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 22px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
     }
 
     .rd-pub-card:hover {
-      transform: translateY(-2px);
       border-color: var(--accent-border);
       box-shadow: var(--shadow-hover);
     }
@@ -328,13 +322,13 @@
       font-size: var(--fs-xs);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: var(--accent-2);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: none;
+      border: 0;
       border-radius: var(--radius-sm);
-      padding: 3px 9px;
-      margin-bottom: 12px;
+      padding: 0;
+      margin-bottom: 8px;
     }
 
     .rd-pub-card h3 {
@@ -895,7 +889,7 @@
     </div>
   </footer>
 
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
-  <script src="/nav-mobile.js"></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js?v=2"></script>
+  <script src="/nav-mobile.js?v=2"></script>
 </body>
 </html>

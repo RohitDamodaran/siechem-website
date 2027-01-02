@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png">
   <title>Ethical Values — Siechem</title>
   <meta name="description" content="The values that guide every decision at Siechem — integrity, quality, transparency, and continuous improvement.">
-  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/theme.css?v=3">
   <style>
     .page-hero-content.single .page-lede {
       max-width: none;
@@ -58,21 +58,19 @@
     .ev-kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
       border-radius: var(--radius);
-      padding: 22px 20px;
+      padding: 16px 18px;
       transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
     }
 
     .ev-kpi-card:hover {
-      transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
     }
 
     .ev-kpi-val {
-      font-size: var(--fs-h3);
-      font-weight: 800;
-      color: var(--accent-2);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--text);
       line-height: 1.2;
       letter-spacing: -0.01em;
     }
@@ -80,7 +78,7 @@
     .ev-kpi-lbl {
       font-size: var(--fs-sm);
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 4px;
       line-height: 1.5;
     }
 
@@ -125,7 +123,6 @@
     .ev-stakeholder-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
       border-radius: var(--radius);
       overflow: hidden;
     }
@@ -164,9 +161,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
+      padding: 4px 0;
+      background: none;
+      border: 0;
       border-radius: var(--radius-sm);
       font-size: var(--fs-sm);
       font-weight: 600;
@@ -174,8 +171,8 @@
     }
 
     .ev-st-dot {
-      width: 7px;
-      height: 7px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
@@ -192,14 +189,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
     }
 
     .ev-pillar-card:hover {
-      transform: translateY(-2px);
       border-color: var(--accent-border);
       box-shadow: var(--shadow-hover);
     }
@@ -208,16 +204,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .ev-pillar-icon {
-      width: 44px;
-      height: 44px;
+      width: 26px;
+      height: 26px;
       border-radius: var(--radius);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
+      background: none;
+      border: 0;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -227,11 +223,11 @@
       font-family: var(--mono);
       font-size: var(--fs-xs);
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      color: var(--text-faint);
+      background: none;
+      border: 0;
       border-radius: var(--radius-sm);
-      padding: 4px 9px;
+      padding: 0;
     }
 
     .ev-pillar-card h3 {
@@ -260,14 +256,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 22px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
     }
 
     .ev-rel-card:hover {
-      transform: translateY(-2px);
       border-color: var(--accent-border);
       box-shadow: var(--shadow-hover);
     }
@@ -279,13 +274,13 @@
       font-size: var(--fs-xs);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: var(--accent-2);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: none;
+      border: 0;
       border-radius: var(--radius-sm);
-      padding: 3px 9px;
-      margin-bottom: 12px;
+      padding: 0;
+      margin-bottom: 8px;
     }
 
     .ev-rel-card h3 {
@@ -777,7 +772,7 @@
     </div>
   </footer>
 
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js"></script>
-  <script src="/nav-mobile.js"></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js?v=2"></script>
+  <script src="/nav-mobile.js?v=2"></script>
 </body>
 </html>

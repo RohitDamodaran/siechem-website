@@ -60,8 +60,10 @@
       el.removeEventListener('transitionend', release);
     }
     el.addEventListener('transitionend', release);
-    setTimeout(release, 1300);
+    setTimeout(release, 700);
   }
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var revealObs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -79,14 +81,21 @@
            that is hidden, is removed mid-transition, or whose transition the
            browser skips — and a missed event means the layer leaks, which is
            the exact bug we are fixing. The timer guarantees release.
-           Longest possible reveal = 0.65s transition + 0.48s (.reveal-d6). */
+           Longest possible reveal = 0.3s transition + 0.15s (.reveal-d6). */
         releaseLayer(e.target);
       }
     });
   }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
 
+  /* Only elements still below the screen wait to be revealed. Product lists
+     and reduced-motion visitors get their content straight away. */
   function observeAll() {
-    document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
+    document.querySelectorAll('.reveal:not(.visible):not(.reveal-wait)').forEach(function (el) {
+      if (reduced || el.closest('.prod-grid') || el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+        return;
+      }
+      el.classList.add('reveal-wait');
       revealObs.observe(el);
     });
   }
@@ -109,7 +118,7 @@
       var el     = e.target;
       var end    = parseFloat(el.dataset.count);
       var suffix = el.dataset.suffix || '';
-      var dur    = 1400;
+      var dur    = 800;
       var t0     = null;
 
       function tick(ts) {
@@ -127,10 +136,14 @@
   }, { threshold: 0.55 });
 
   document.querySelectorAll('[data-count]').forEach(function (el) {
+    if (reduced) {
+      el.textContent = parseFloat(el.dataset.count) + (el.dataset.suffix || '');
+      return;
+    }
     countObs.observe(el);
   });
 
-  /* ── Nav blur on scroll ──────────────────────── */
+  /* ── Nav separator on scroll ──────────────────────── */
   var nav = document.querySelector('.nav');
   if (nav) {
     window.addEventListener('scroll', function () {

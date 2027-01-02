@@ -36,26 +36,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const menu = document.getElementById('mobile-menu');
 
   if (hamburger && menu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      menu.classList.toggle('open');
-      
-      // Toggle body scroll locking
-      if (menu.classList.contains('open')) {
-        document.documentElement.classList.add('nav-open');
-      } else {
-        document.documentElement.classList.remove('nav-open');
-      }
-    });
+    hamburger.setAttribute('aria-controls', 'mobile-menu');
+    hamburger.setAttribute('aria-expanded', 'false');
+
+    // One place sets every part of the open/closed state, including the
+    // scroll lock (html.nav-open) and what screen readers are told.
+    const setOpen = (open) => {
+      hamburger.classList.toggle('active', open);
+      menu.classList.toggle('open', open);
+      document.documentElement.classList.toggle('nav-open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    };
+
+    hamburger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
 
     // Auto-close menu when clicking on a link
-    const menuLinks = menu.querySelectorAll('a');
-    menuLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        menu.classList.remove('open');
-        document.documentElement.classList.remove('nav-open');
-      });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.classList.contains('open')) return;
+      setOpen(false);
+      hamburger.focus();
     });
+
+    // Widening the window past the menu-button size must not leave the page locked
+    window.addEventListener('resize', () => {
+      if (menu.classList.contains('open') && getComputedStyle(hamburger).display === 'none') setOpen(false);
+    });
+
+    // Company / Resources lists inside the menu: report whether each is open
+    menu.querySelectorAll('.mobile-company-toggle').forEach(toggle => toggle.addEventListener('click', () => {
+      const list = toggle.nextElementSibling;
+      if (list) toggle.setAttribute('aria-expanded', String(list.classList.contains('open')));
+    }));
   }
 });

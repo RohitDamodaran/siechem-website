@@ -1,7 +1,7 @@
 /* Testing Facilities redesign: hero, capability explorer, process, instrument table. */
-#equipment .tf-toolbar,#equipment .tf-table-shell{border:1px solid #dee3ea;border-radius:12px;box-shadow:0 3px 12px #14203204}
+#equipment .tf-toolbar,#equipment .tf-table-shell{border:1px solid #dee3ea;border-radius:var(--radius);box-shadow:0 3px 12px #14203204}
 #equipment .tf-toolbar{margin-bottom:16px}
-#equipment .tf-pill,#tf-eq-expand,#tf-eq-search{border-radius:7px}
+#equipment .tf-pill,#tf-eq-expand,#tf-eq-search{border-radius:var(--radius)}
 #equipment .tf-pill.active{background:#fff2f2;color:#b31018;border-color:#efb8bb}
 #equipment .tf-table-scroll{scrollbar-color:#bbc4cf transparent;scrollbar-width:thin;max-height:min(70vh,680px)}
 #equipment .tf-table-scroll.expanded{max-height:none}
@@ -10,7 +10,7 @@
 #equipment table th{background:#edf1f6;border-bottom:1px solid #d3dbe6;color:#394962;font-size:13px;letter-spacing:0;text-transform:none}
 #equipment th:nth-child(1){width:5%}#equipment th:nth-child(2){width:15%}#equipment th:nth-child(3){width:24%}#equipment th:nth-child(4){width:12%}#equipment th:nth-child(5){width:18%}#equipment th:nth-child(6){width:11%}
 #equipment td.tf-col-sl{color:#758092;font-weight:400}
-#equipment td.tf-col-desc{color:#152035;font-weight:650}
+#equipment td.tf-col-desc{color:#152035;font-weight:600}
 #equipment td.tf-col-ref{color:#ad1521;font:600 12px Arial,sans-serif;letter-spacing:.025em}
 #equipment tbody tr:hover{background:#fff8f8}
 @media(max-width:999px){
@@ -19,7 +19,7 @@
 #equipment table,#equipment tbody{display:block;width:100%}
 #equipment thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 #equipment tbody{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-#equipment tr.tf-eq-row:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:10px 16px;border:1px solid #dfe4eb;background:white;border-radius:12px;padding:16px;align-content:start}
+#equipment tr.tf-eq-row:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:10px 16px;border:1px solid #dfe4eb;background:white;border-radius:var(--radius);padding:16px;align-content:start}
 #equipment table td{display:block;padding:0;width:auto;border:0;font-size:14px;line-height:1.35;color:#1e2b40}
 #equipment td.tf-col-sl{grid-area:1/2;text-align:right;font-size:12px;color:#697587;align-self:center}
 #equipment td.tf-col-sl:before{content:"No. "}
@@ -52,17 +52,17 @@
 #lab img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 #lab .shot img{object-position:60% 42%}
 #lab .links{display:flex;gap:14px;margin-top:24px}
-#lab .links a{color:inherit;border:1px solid #abb2bc;border-radius:9px;padding:12px 20px;font-size:14px;font-weight:600}
+#lab .links a{color:inherit;border:1px solid #abb2bc;border-radius:var(--radius);padding:12px 20px;font-size:14px;font-weight:600}
 #lab .links a:first-child{color:white;background:var(--r);border-color:var(--r)}
 #lab .links a:hover{box-shadow:0 4px 14px #13243a20;transform:translateY(-1px)}
-#lab .numbers{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;background:#f5f7fa;border:1px solid #eaedf1;border-radius:15px;margin:12px 0 0}
+#lab .numbers{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;background:#f5f7fa;border:1px solid #eaedf1;border-radius:var(--radius);margin:12px 0 0}
 #lab .numbers div{display:flex;gap:1.5vw;align-items:center;justify-content:center;font-size:14px}
 #lab .numbers div+div{border-left:1px solid #cbd2db}
 #lab .numbers b{display:block;color:var(--r);font-size:clamp(22px,2.15vw,32px);letter-spacing:-.04em;line-height:1.15}
 #lab .icon{width:36px;stroke:#37445b;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #capabilities{padding:54px 0 44px}
-#lab h2{font-size:clamp(26px,2.5vw,37px);letter-spacing:-.04em;line-height:1.16;margin:10px 0 23px}
-#lab .explorer{display:grid;grid-template-columns:24% 1fr;grid-template-rows:repeat(4,1fr);border:1px solid #dfe3e8;border-radius:7px;overflow:hidden;position:relative}
+#lab h2{font-size:var(--fs-h2);letter-spacing:-.02em;line-height:1.18;margin:10px 0 23px}
+#lab .explorer{display:grid;grid-template-columns:24% 1fr;grid-template-rows:repeat(4,1fr);border:1px solid #dfe3e8;border-radius:var(--radius);overflow:hidden;position:relative}
 #lab .explorer input{position:absolute;opacity:0;width:1px;height:1px}
 #lab label{grid-column:1;display:flex;align-items:center;gap:12px;padding:14px 18px;font:bold 14px/1.35 Arial;color:#495361;border-right:1px solid #e0e4e9;cursor:pointer}
 #lab label~label{border-top:1px solid #e0e4e9}
@@ -105,16 +105,16 @@
 #lab .machine{position:relative;inset:auto;width:100%;height:min(54vw,285px);mask-image:linear-gradient(#000 70%,transparent)}
 #lab .panel-copy{width:100%;padding:0 18px 22px}#lab .steps{grid-template-columns:1fr 1fr;gap:18px}
 #lab .step b{font-size:14px}#lab .step span{font-size:13px}#lab .process{padding-bottom:32px}}
-@media(max-width:359px){.nav .nav-inner{gap:6px;padding:0 9px}.nav .logo-img{height:26px}.nav .nav-actions{gap:5px}#lab .numbers .icon{width:21px}}
-@media(max-width:359px){.nav .nav-inner{padding:0 6px}.nav .nav-actions{gap:2px}.nav .nav-actions a{padding-inline:10px}#lab label{padding-inline:5px;gap:5px;font-size:11px}#lab .metric small{display:block;margin:6px 0 0}}
+@media(max-width:359px){#lab .numbers .icon{width:21px}}
+@media(max-width:359px){#lab label{padding-inline:5px;gap:5px;font-size:11px}#lab .metric small{display:block;margin:6px 0 0}}
 
 /* Hero text and sizes matched to the Customers page */
 #lab .copy{padding:clamp(18px,3vw,44px) 0 clamp(18px,2.5vw,36px)}
-#lab .copy h1{font:700 clamp(2rem,3.6vw,3.6rem)/1.06 Arial,sans-serif;letter-spacing:-.03em;margin:14px 0 16px}
+#lab .copy h1{font:700 var(--fs-landing)/1.1 Arial,sans-serif;letter-spacing:-.03em;margin:14px 0 16px}
 #lab .copy p{font-size:var(--fs-lede);line-height:1.55;max-width:30em;margin:0 0 24px}
 #lab .copy .links{gap:14px;margin-top:0}
 #lab .copy .links a{padding:13px 22px;border-radius:var(--radius);font-size:14px}
-#lab .numbers{margin:4px 0 40px;padding:18px 0;border-radius:14px}
+#lab .numbers{margin:4px 0 40px;padding:18px 0;border-radius:var(--radius)}
 #lab .numbers div{gap:18px;font-size:14px;line-height:1.3}
 #lab .numbers b{font-size:28px;line-height:1.05;letter-spacing:-.02em}
 #lab .numbers .icon{width:42px}

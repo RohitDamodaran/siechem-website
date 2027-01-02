@@ -45,7 +45,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png">
   <title>Solar Cables — Siechem</title>
   <meta name="description" content="Siechem solar cables for photovoltaic installations — UV and weather resistant, halogen-free, and rated for the full service life of a PV plant.">
-  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/theme.css?v=3">
   <style>
     .product-hero {
       display: grid;
@@ -63,7 +63,7 @@
       max-width: 520px;
       margin: 0 auto;
     }
-    .product-hero-visual svg { width: 100%; height: 100%; filter: drop-shadow(0 20px 60px rgba(224,0,0,0.18)); }
+    .product-hero-visual svg { width: 100%; height: 100%;  }
 
     .tabs {
       display: flex;
@@ -97,7 +97,7 @@
     }
     .spec-table tr { border-bottom: 1px solid var(--border); }
     .spec-table td { padding: 14px 16px; }
-    .spec-table td:first-child { color: var(--text-faint); font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; width: 38%; }
+    .spec-table td:first-child { color: var(--text-muted); font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; width: 38%; }
     .spec-table td:last-child { font-weight: 500; }
     .spec-table tr:hover { background: rgba(255,255,255,0.02); }
 
@@ -142,9 +142,9 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .related-card:hover {background: var(--bg-card-hover); border-color: var(--border-strong);}
-    .related-card .icon { width: 40px; height: 40px; border-radius:0; background: rgba(224,0,0,0.1); display: flex; align-items: center; justify-content: center; color: var(--accent-2); flex-shrink: 0; }
+    .related-card .icon { width: 40px; height: 40px; border-radius:0; background: var(--bg-soft); display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; }
     .related-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-    .related-card p { font-size: 12px; color: var(--text-faint); font-family: var(--mono); }
+    .related-card p { font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
 
     .download-card {
       display: flex; align-items: center; gap: 16px;
@@ -155,10 +155,19 @@
       transition: all 0.15s;
     }
     .download-card:hover {background: var(--bg-card-hover); border-color: var(--border-strong);}
-    .download-card .doc-icon { width: 44px; height: 56px; border-radius:0; background: var(--accent-soft); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .download-card .doc-icon { width: 44px; height: 56px; border-radius:0; background: var(--bg-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .download-card .doc-meta { flex: 1; }
     .download-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-    .download-card p { font-size: 12px; color: var(--text-faint); font-family: var(--mono); }
+    .download-card p { font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
+  
+    /* Specification tables stack on tablets and phones instead of running off the screen */
+    @media (max-width: 940px) {
+      #panel-specs .grid-2, #panel-construction .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      #panel-specs .grid-2 > *, #panel-construction .grid-2 > * { min-width: 0; }
+      #panel-specs .spec-table, #panel-construction .spec-table { min-width: 0; }
+      #panel-specs .spec-table td, #panel-construction .spec-table td { padding: 11px 12px; font-size: 14px; overflow-wrap: anywhere; }
+      #panel-specs .spec-table td:first-child, #panel-construction .spec-table td:first-child { font-size: 13px; }
+    }
   </style>
   <link rel="canonical" href="https://www.siechem.in/products/product-detail">
   <meta property="og:title" content="Solar Cables — Siechem">
@@ -673,11 +682,11 @@
         <h2 class="section-title">You Might Also Need</h2>
       </div>
       <div class="grid grid-4">
-        <a href="/products/product-detail" class="related-card">
+        <a href="/products/product-family#f=wind" class="related-card">
           <div class="icon"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="5"/><line x1="11" y1="2" x2="11" y2="5"/><line x1="11" y1="17" x2="11" y2="20"/></svg></div>
           <div><h4>Wind Energy Cables</h4><p>DNV-GL · IEC 60228</p></div>
         </a>
-        <a href="/products/product-detail" class="related-card">
+        <a href="/products/product-family#f=battery" class="related-card">
           <div class="icon"><svg viewBox="0 0 22 22" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="16" height="10" rx="1"/></svg></div>
           <div><h4>Battery Cables</h4><p>UL 1283 · SAE J1127</p></div>
         </a>
@@ -720,6 +729,6 @@
       });
     });
   </script>
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js" defer></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js?v=2" defer></script>
 </body>
 </html>

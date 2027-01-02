@@ -41,7 +41,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-icon-180x180.png">
   <title>AERO 55 Cable Configurator — Siechem</title>
   <meta name="description" content="Configure AERO 55 aerospace cable to your exact requirement — select conductor, insulation, screening and jacket options and generate the matching Siechem part number.">
-  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/theme.css?v=3">
   <style>
   /* ── Search ── */
   .search-top { position: relative; margin-bottom: 32px; }
@@ -95,10 +95,10 @@
   }
   .step-num.done { background: #22c55e; }
   .step-name {
-    font-size: 13px; font-weight: 700; color: var(--text);
+    font-size: 14px; font-weight: 700; color: var(--text);
     line-height: 1.3;
   }
-  .step-hint { font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
+  .step-hint { font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
 
   .step-options {
     flex: 1; padding: 16px 20px;
@@ -115,15 +115,15 @@
   }
   .opt-icon { font-size: 18px; flex-shrink: 0; }
   .opt-text { display: flex; flex-direction: column; gap: 2px; }
-  .opt-label { font-size: 13px; font-weight: 600; color: var(--text); }
-  .opt-sub   { font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
+  .opt-label { font-size: 14px; font-weight: 600; color: var(--text); }
+  .opt-sub   { font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
   .opt:hover:not(.disabled) { border-color: var(--accent); background: var(--accent-soft); }
   .opt.selected {
     border-color: var(--accent); background: var(--accent); color: #fff;
   }
   .opt.selected .opt-label { color: #fff; }
-  .opt.selected .opt-sub   { color: rgba(255,255,255,.65); }
-  .opt.disabled { opacity: .25; pointer-events: none; }
+  .opt.selected .opt-sub   { color: #fff; }
+  .opt.disabled { opacity: .4; pointer-events: none; }
 
   /* AWG tiles */
   .awg-wrap { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px; }
@@ -134,7 +134,7 @@
     background: var(--bg-soft); min-width: 68px; text-align: center;
   }
   .awg-main { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text); }
-  .awg-sub  { font-size: 10px; color: var(--text-faint); margin-top: 2px; }
+  .awg-sub  { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
   .awg-tile:hover:not(.disabled) { border-color: var(--accent); background: var(--accent-soft); }
   .awg-tile.selected { border-color: var(--accent); background: var(--accent); }
   .awg-tile.selected .awg-main, .awg-tile.selected .awg-sub { color: #fff; }
@@ -165,19 +165,19 @@
     background: #141926;
     border-radius:0; border: 1px solid rgba(255,255,255,.08);
   }
-  .r-empty { text-align: center; padding: 48px 0; color: rgba(255,255,255,.3); }
+  .r-empty { text-align: center; padding: 48px 0; color: #C8CDD6; }
   .r-empty-icon { font-size: 36px; margin-bottom: 12px; }
   .r-progress { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .r-step {
-    padding: 4px 12px; border-radius:0; font-size: 11px;
+    padding: 4px 12px; border-radius:0; font-size: 12px;
     font-weight: 600; font-family: var(--mono);
-    border: 1px dashed rgba(255,255,255,.2); color: rgba(255,255,255,.25);
+    border: 1px dashed rgba(255,255,255,.35); color: #C8CDD6;
   }
   .r-step.done { border-color: rgba(34,197,94,.4); color: #4ade80; background: rgba(34,197,94,.08); }
 
   .r-pn { font-family: var(--mono); font-size: 30px; font-weight: 700; color: #fff; letter-spacing: .06em; }
   .r-pn span { color: var(--accent); }
-  .r-desc { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 4px; margin-bottom: 16px; }
+  .r-desc { font-size: 13px; color: #C8CDD6; margin-top: 4px; margin-bottom: 16px; }
   .r-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
   .rb { padding: 3px 9px; border-radius:0; font-size: 11px; font-weight: 600; font-family: var(--mono); }
   .rb-g { background:rgba(34,197,94,.12); color:#4ade80; border:1px solid rgba(34,197,94,.2); }
@@ -187,26 +187,26 @@
 
   .specs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
   .sg { background: rgba(255,255,255,.05); border-radius:0; padding: 14px 16px; }
-  .sg-l { font-size: 10px; font-family: var(--mono); color: rgba(255,255,255,.38); text-transform: uppercase; margin-bottom: 5px; }
+  .sg-l { font-size: 12px; font-family: var(--mono); color: #AEB4BF; text-transform: uppercase; margin-bottom: 5px; }
   .sg-v { font-size: 18px; font-weight: 700; color: #fff; }
-  .sg-u { font-size: 11px; color: rgba(255,255,255,.45); margin-left: 2px; }
+  .sg-u { font-size: 11px; color: #AEB4BF; margin-left: 2px; }
 
   .std-box { padding: 14px 16px; background: rgba(255,255,255,.04); border-radius:0; margin-bottom: 20px; }
-  .std-l { font-size: 10px; font-family: var(--mono); color: rgba(255,255,255,.38); text-transform: uppercase; margin-bottom: 8px; }
+  .std-l { font-size: 12px; font-family: var(--mono); color: #AEB4BF; text-transform: uppercase; margin-bottom: 8px; }
   .std-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .std-pill { padding: 3px 9px; border-radius:0; font-size: 11px; font-weight: 600; font-family: var(--mono); background: rgba(255,255,255,.07); color: rgba(255,255,255,.55); }
+  .std-pill { padding: 3px 9px; border-radius:0; font-size: 12px; font-weight: 600; font-family: var(--mono); background: rgba(255,255,255,.07); color: #D5D9E0; }
 
   .r-cta { display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.07); padding-top: 20px; margin-top: 4px; }
   .btn-q { padding: 12px 28px; background: var(--accent); color: #fff; border: none; border-radius:0; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .15s; }
   .btn-q:hover {background: var(--accent-light);}
-  .btn-rst { padding: 12px 22px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.12); border-radius:0; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-rst { padding: 12px 22px; background: rgba(255,255,255,.07); color: #E5E7EB; border: 1px solid rgba(255,255,255,.12); border-radius:0; font-size: 13px; font-weight: 600; cursor: pointer; }
   .btn-rst:hover {background: rgba(255,255,255,.12);}
 
   /* Quote modal */
   .modal-bd { position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;display:none;align-items:center;justify-content:center; }
   .modal-bd.open { display: flex; }
   .modal { background:var(--bg);border:1px solid var(--border);border-radius:0;padding:36px;width:100%;max-width:480px;margin:20px; }
-  .modal h3 { font-size:22px;font-weight:800;margin-bottom:6px; }
+  .modal h3 { font-size:22px;font-weight:700;margin-bottom:6px; }
   .modal-sub { color:var(--text-muted);font-size:14px;margin-bottom:18px; }
   .modal-pn { font-family:var(--mono);font-size:15px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:10px 16px;border-radius:0;margin-bottom:16px; }
   .fr { margin-bottom:12px; }
@@ -222,7 +222,7 @@
     .specs-grid { grid-template-columns: repeat(2,1fr); }
   }
   @media (max-width: 560px) {
-    .opt { min-width: 130px; }
+    .opt { min-width: 130px; padding: 11px 13px; }
     .specs-grid { grid-template-columns: repeat(2,1fr); }
   }
   </style>
@@ -323,9 +323,10 @@
         <a href="/company/contact" class="nav-link">Contact Us</a>
       </div>
       <a href="/company/contact" class="nav-cta">Request Quote →</a>
-      <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
+  </nav>
+    <div class="mobile-menu" id="mobile-menu">
       <div class="mobile-menu-links">
         <div>
       <button class="mobile-company-toggle" onclick="var s=document.getElementById('mob-co-links');s.classList.toggle('open');this.querySelector('.mobile-company-toggle-arrow').style.transform=s.classList.contains('open')?'rotate(180deg)':'';" aria-expanded="false">Company <svg class="mobile-company-toggle-arrow" width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -360,7 +361,6 @@
         <a href="/company/contact">Contact Us</a>
       </div>
     </div>
-  </nav>
 
   <!-- Hero -->
   <section class="page-hero">
@@ -573,7 +573,7 @@
     </div>
   </div>
 
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js" defer></script><script src="/assets/quote-modal.js" defer></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/nav-mobile.js?v=2" defer></script><script src="/assets/quote-modal.js" defer></script>
   <script>
   // ── DATA ─────────────────────────────────────────────────────────────────
   const AWG_MM  = {30:.051,28:.08,26:.13,24:.20,22:.33,20:.52,18:.82,16:1.31,14:2.08,12:3.31,10:5.26};

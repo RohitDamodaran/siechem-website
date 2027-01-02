@@ -25,7 +25,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.siechem.in/products/product-family">
-  <link rel="stylesheet" href="/theme.css?v=2">
+  <link rel="stylesheet" href="/theme.css?v=3">
   <style>
     /* ── Filter Strip ─────────────────────────── */
     .filter-strip {
@@ -40,20 +40,20 @@
     }
     .filter-group { display: flex; flex-direction: column; gap: 8px; }
     .filter-label {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint);
+      font-family: var(--mono); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);
     }
     .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .fpill {
       padding: 7px 14px; border-radius:0;
-      border: 1.5px solid var(--border); background: var(--bg-soft);
-      font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+      border: 1px solid var(--border); background: var(--bg-soft);
+      font-size: 13px; font-weight: 600; color: var(--text-muted);
       cursor: pointer; transition: all 0.15s; white-space: nowrap;
     }
     .fpill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .fpill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .result-count {
-      font-family: var(--mono); font-size: 12px; color: var(--text-faint);
+      font-family: var(--mono); font-size: 12px; color: var(--text-muted);
       padding: 8px 0; letter-spacing: 0.04em;
     }
 
@@ -76,15 +76,14 @@
       display: flex; flex-direction: column; gap: 0;
       width: 100%; max-width: 320px;
       margin: 0 auto;
-      background: var(--bg-card); border: 1.5px solid var(--border);
+      background: var(--bg-card); border: 1px solid var(--border);
       border-radius:0; overflow: hidden;
       transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
       cursor: pointer;
       text-decoration: none; color: inherit;
     }
     .prod-card:hover {
-      box-shadow: 0 8px 32px rgba(224,0,0,0.10);
-      transform: translateY(-2px); border-color: var(--accent-border);}
+       border-color: var(--border-strong);}
     .prod-card-head {
       padding: 18px 20px 14px;
       border-bottom: 1px solid var(--border);
@@ -97,7 +96,7 @@
     .prod-card-badges { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .badge {
       padding: 3px 9px; border-radius:0; font-family: var(--mono);
-      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
     }
     .badge-voltage { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
     .badge-shielded { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
@@ -120,18 +119,18 @@
     }
     .prod-card-media img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
     .prod-spec { display: flex; flex-direction: column; gap: 1px; }
-    .prod-spec-label { font-family: var(--mono); font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
-    .prod-spec-val { font-size: 13px; font-weight: 600; color: var(--text); }
+    .prod-spec-label { font-family: var(--mono); font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .prod-spec-val { font-size: 14px; font-weight: 600; color: var(--text); }
     .prod-card-cat { font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.06em; }
     .prod-card-footer {
       padding: 12px 20px;
       border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
     }
-    .prod-card-awg { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
+    .prod-card-awg { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
     .prod-card-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12.5px; font-weight: 700; color: var(--accent);
+      font-size: 12.5px; font-weight: 700; color: var(--accent-2);
       background: var(--accent-soft); border: 1px solid var(--accent-border);
       border-radius:0; padding: 6px 12px;
       transition: background 0.15s, color 0.15s;
@@ -141,7 +140,7 @@
     /* ── Spec Sheet Modal ────────────────────── */
     .spec-overlay {
       position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+      background: rgba(0,0,0,0.55); 
       display: flex; align-items: flex-start; justify-content: center;
       padding: 24px 16px; overflow-y: auto;
       opacity: 0; visibility: hidden;
@@ -165,7 +164,7 @@
       display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
     }
     .spec-sheet-cat { font-family: var(--mono); font-size: 11px; color: var(--accent-2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-    .spec-sheet-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); }
+    .spec-sheet-title { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; color: var(--text); }
     .spec-close {
       width: 32px; height: 32px; border-radius:0;
       background: var(--bg-soft); border: 1.5px solid var(--border);
@@ -177,11 +176,11 @@
     .spec-sheet-body { padding: 24px 28px; overflow-y: auto; max-height: 70vh; }
     .spec-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
     @media (max-width: 640px) { .spec-two-col { grid-template-columns: 1fr; } }
-    .spec-block h4 { font-size: 12px; font-weight: 700; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); margin-bottom: 10px; }
+    .spec-block h4 { font-size: 12px; font-weight: 700; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 10px; }
     .spec-kv { display: flex; flex-direction: column; gap: 0; }
     .spec-kv-row { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
     .spec-kv-row:last-child { border-bottom: none; }
-    .spec-kv-row .k { color: var(--text-faint); min-width: 140px; font-family: var(--mono); font-size: 12px; flex-shrink: 0; }
+    .spec-kv-row .k { color: var(--text-muted); min-width: 140px; font-family: var(--mono); font-size: 12px; flex-shrink: 0; }
     .spec-kv-row .v { font-weight: 500; color: var(--text); }
     .standards-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
     .std-chip {
@@ -218,8 +217,8 @@
     .part-table thead tr { background: var(--bg-soft); }
     .part-table th {
       padding: 10px 12px; text-align: left; font-family: var(--mono);
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
-      text-transform: uppercase; color: var(--text-faint);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--text-muted);
       white-space: nowrap; border-bottom: 1px solid var(--border);
     }
     .part-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -249,7 +248,7 @@
     /* ── Quote Modal ─────────────────────────── */
     .quote-overlay {
       position: fixed; inset: 0; z-index: 300;
-      background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.6); 
       display: flex; align-items: center; justify-content: center; padding: 16px;
       opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
     }
@@ -263,12 +262,12 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .quote-overlay.open .quote-box { transform: scale(1); }
-    .quote-box h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 6px; }
+    .quote-box h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 6px; }
     .quote-box .sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+    .field label { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); }
     .field input, .field textarea, .field select {
       background: #fff; border: 1.5px solid var(--border); border-radius:0;
       padding: 11px 13px; color: var(--text); font-family: inherit;
@@ -284,8 +283,21 @@
     .q-error { background: #FFF1F2; border: 1px solid #FFB3B8; color: #BE123C; }
 
     /* ── Mobile tweaks ───────────────────────── */
+    @media (max-width: 700px) {
+      .prod-grid { gap: 14px; }
+      .prod-card { width: 100%; max-width: none; }
+      .prod-card-head { min-height: 0; padding: 14px 16px 12px; }
+      .prod-card-body { padding: 14px 16px; }
+      .prod-card-specs { gap: 9px; }
+      .prod-card-footer { padding: 12px 16px; }
+      .prod-card-bodyimg { grid-template-columns: minmax(0, 1fr) 130px; }
+      .prod-card-media { width: 130px; height: 130px; }
+      .prod-spec-val { overflow-wrap: anywhere; }
+    }
     @media (max-width: 640px) {
-      .filter-strip { gap: 14px 20px; padding: 16px; }
+      .filter-strip { gap: 12px 20px; padding: 14px; }
+      .filter-group { gap: 6px; }
+      .fpill { min-height: 38px; }
       .spec-sheet-body { padding: 18px; }
       .spec-sheet-header { padding: 18px; }
       .quote-box { padding: 22px; }
@@ -817,8 +829,8 @@
   init();
   </script>
 
-  <script src="/nav-mobile.js" defer></script>
-  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js" defer></script>
+  <script src="/nav-mobile.js?v=2" defer></script>
+  <script src="/assets/lenis.min.js" defer></script><script src="/assets/smooth-scroll.js" defer></script><script src="/animations.js?v=2" defer></script>
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l5-5 5 5"/></svg></button>
   <script>(function(){var b=document.getElementById('backToTop');if(!b)return;window.addEventListener('scroll',function(){b.classList.toggle('btt-visible',window.scrollY>400);},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})()</script>
 </body>
